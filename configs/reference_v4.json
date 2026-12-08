@@ -1,0 +1,87 @@
+{
+    "_note":  "Values confirmed in v4. Stages s0 and s1 check against them. Source: v4 configs/reference_v3.json (commit 1f7016e) and the v4 S0/S1 check results.",
+    "s0":  {
+               "v4_raw_dir":  "data/raw",
+               "zip_bytes":  333841436,
+               "zip_sha256":  "4d535da19795d85376ae1397d161329e3b06fc47d9a5a68cd9be2cd7ecee0f2a",
+               "csv_bytes":  {
+                                 "Monday-WorkingHours.csv":  208244807,
+                                 "Tuesday-WorkingHours.csv":  178453210,
+                                 "Wednesday-WorkingHours.csv":  291529516,
+                                 "Thursday-WorkingHours.csv":  187707525,
+                                 "Friday-WorkingHours.csv":  282607319
+                             },
+               "versions":  {
+                                "torch":  "2.14.0+cu130",
+                                "flwr":  "1.38.0",
+                                "numpy":  "2.5.3",
+                                "pandas":  "3.0.5",
+                                "sklearn":  "1.9.0"
+                            },
+               "gpu_count":  4
+           },
+    "s1":  {
+               "merged_rows":  2100814,
+               "merged_cols":  85,
+               "r1_removed":  793,
+               "r2_removed":  2922,
+               "cleaned_rows":  2097099,
+               "label_counts":  {
+                                    "BENIGN":  1654376,
+                                    "PortScan":  159023,
+                                    "DoS Hulk":  158281,
+                                    "DDoS":  95098,
+                                    "DoS GoldenEye":  7562,
+                                    "DoS slowloris":  4001,
+                                    "FTP-Patator":  3969,
+                                    "SSH-Patator":  2978,
+                                    "DoS Slowhttptest":  1742,
+                                    "Bot":  738,
+                                    "Web Attack - Brute Force":  151,
+                                    "Infiltration":  31,
+                                    "Web Attack - XSS":  27,
+                                    "Web Attack - Sql Injection":  12,
+                                    "Heartbleed":  7
+                                },
+               "empty_shell":  {
+                                   "BENIGN":  [
+                                                  413412,
+                                                  138056
+                                              ],
+                                   "PortScan":  [
+                                                    158877,
+                                                    158876
+                                                ],
+                                   "DoS slowloris":  [
+                                                         728,
+                                                         0
+                                                     ],
+                                   "DoS Slowhttptest":  [
+                                                            334,
+                                                            0
+                                                        ],
+                                   "DoS Hulk":  [
+                                                    13,
+                                                    0
+                                                ],
+                                   "Infiltration":  [
+                                                        1,
+                                                        0
+                                                    ],
+                                   "FTP-Patator":  [
+                                                       0,
+                                                       0
+                                                   ],
+                                   "SSH-Patator":  [
+                                                       0,
+                                                       0
+                                                   ],
+                                   "Bot":  [
+                                               0,
+                                               0
+                                           ]
+                               },
+               "v4_cleaned":  "data/interim/cleaned_reference.pkl",
+               "_source":  "v4 configs/reference_v3.json s1 (confirmed by the v4 S1 checks, 43 PASS; identical values to v3)"
+           }
+}

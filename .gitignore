@@ -1,0 +1,13 @@
+# experiment run: data, models and results (several GB)
+/work/
+
+# dataset (not redistributed, see data/README.md)
+/data/raw/
+
+# files written by the checks of reproduce.py and paper/make_all.py
+/paper/outputs/_check/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

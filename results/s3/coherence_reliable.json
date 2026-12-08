@@ -1,0 +1,23 @@
+{
+ "76": [
+  "Bot",
+  "DDoS",
+  "DoS GoldenEye",
+  "DoS Hulk",
+  "DoS Slowhttptest",
+  "DoS slowloris",
+  "FTP-Patator",
+  "SSH-Patator"
+ ],
+ "12": [
+  "Bot",
+  "DDoS",
+  "DoS GoldenEye",
+  "DoS Hulk",
+  "DoS Slowhttptest",
+  "DoS slowloris",
+  "FTP-Patator",
+  "SSH-Patator"
+ ],
+ "rule": "5-fold mean test attack pass >= 0.94 and benign TCP rejected >= 0.95 in every fold"
+}

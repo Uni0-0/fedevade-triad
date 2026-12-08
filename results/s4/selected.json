@@ -1,0 +1,16 @@
+{
+ "mlp": "mlp_L2_W128",
+ "cnn": "cnn_C3_F32",
+ "specs": {
+  "mlp": {
+   "kind": "mlp",
+   "L": 2,
+   "W": 128
+  },
+  "cnn": {
+   "kind": "cnn",
+   "C": 3,
+   "F": 32
+  }
+ }
+}

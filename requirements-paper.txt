@@ -1,0 +1,4 @@
+# Versions used to make the paper's figures (Python 3.14.7). The PNGs reproduce pixel-identically with these.
+numpy==2.5.4
+pandas==3.1.1
+matplotlib==3.11.2

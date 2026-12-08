@@ -1,0 +1,2742 @@
+{
+ "fold": 3,
+ "kept": [
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "le",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "SYN Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "FWD Init Win Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Fwd Seg Size Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Active Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Active Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Active Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Idle Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Idle Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "Idle Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Bwd packets",
+   "b": "Bwd Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Bwd packets",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Total Length of Fwd Packet",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Max",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Max",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Max",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Min",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Min",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Min",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Min",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Min",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Mean",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Mean",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "eq",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packet Length Mean",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Std",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Std",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet Length Std",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packet Length Max",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packet Length Min",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packet Length Mean",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packet Length Std",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Total Length of Bwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Packet Length Variance"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Bwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Subflow Bwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow Bytes/s",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Mean",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Mean",
+   "b": "Flow IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Std",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow IAT Std",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Max",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Flow IAT Min",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Flow IAT Min",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Total",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Total",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Mean",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Mean",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Std",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Std",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Std",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Max",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Max",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Max",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Min",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Min",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd IAT Min",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Min",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Min",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd IAT Min",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd IAT Total",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd IAT Mean",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd IAT Std",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd IAT Max",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd IAT Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "Flow IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd PSH Flags",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd PSH Flags",
+   "b": "PSH Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd PSH Flags",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd PSH Flags",
+   "b": "PSH Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Fwd PSH Flags"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "PSH Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd URG Flags",
+   "b": "FWD Init Win Bytes"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Flow Packets/s"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Fwd Packets/s"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "Bwd Packets/s"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "PSH Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd URG Flags",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "SYN Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "FWD Init Win Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Fwd Seg Size Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Active Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Active Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Active Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Idle Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Idle Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "Idle Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Header Length",
+   "b": "Bwd Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Header Length",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packets/s",
+   "b": "Flow Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "SYN Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Subflow Fwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "FWD Init Win Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Fwd Seg Size Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Active Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Active Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Active Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Active Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Idle Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Idle Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Idle Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "Idle Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Total Bwd packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Total Length of Bwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packets/s",
+   "b": "Flow Packets/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd IAT Total"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd IAT Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd IAT Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd IAT Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Down/Up Ratio"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Subflow Bwd Packets"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Subflow Bwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Bwd Packets/s",
+   "b": "Bwd Init Win Bytes"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Min",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Min",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Min",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Min",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Total Length of Bwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Flow Bytes/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Packet Length Variance"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Bwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Subflow Bwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Max",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Total Length of Bwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Flow Bytes/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Packet Length Min"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Mean",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Packet Length Variance"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Mean",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "eq",
+   "a": "Packet Length Mean",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Bwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Subflow Bwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Packet Length Mean",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Packet Length Std",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "FIN Flag Count",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "FIN Flag Count",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "SYN Flag Count",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "PSH Flag Count",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "zero",
+   "a": "PSH Flag Count",
+   "b": "Fwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "PSH Flag Count",
+   "b": "Bwd PSH Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "PSH Flag Count",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "PSH Flag Count",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "PSH Flag Count",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Flow Bytes/s"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "ACK Flag Count",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Flow IAT Std"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Flow IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "URG Flag Count",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "URG Flag Count",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "FIN Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "PSH Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "URG Flag Count",
+   "b": "Fwd Seg Size Min"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "CWR Flag Count",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "ECE Flag Count",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "ECE Flag Count",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "ECE Flag Count",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Down/Up Ratio",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Down/Up Ratio",
+   "b": "Total Bwd packets"
+  },
+  {
+   "kind": "le",
+   "a": "Down/Up Ratio",
+   "b": "Flow IAT Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Down/Up Ratio",
+   "b": "Bwd URG Flags"
+  },
+  {
+   "kind": "le",
+   "a": "Down/Up Ratio",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Down/Up Ratio",
+   "b": "Bwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Down/Up Ratio",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Down/Up Ratio",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Total Length of Bwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Packet Length Min"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Flow Bytes/s"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Packet Length Min"
+  },
+  {
+   "kind": "le",
+   "a": "Average Packet Size",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Average Packet Size",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Packet Length Std"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Packet Length Variance"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Segment Size Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Bwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Subflow Bwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Average Packet Size",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Segment Size Avg",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Min"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet Length Std"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Segment Size Avg",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Subflow Fwd Bytes"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Segment Size Avg",
+   "b": "Fwd Act Data Pkts"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Segment Size Avg",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Bytes/Bulk Avg",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Packet/Bulk Avg",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Bwd Packet/Bulk Avg",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Fwd IAT Total"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Fwd IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Fwd IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Packets",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Fwd Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Fwd Packet Length Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Fwd Bytes",
+   "b": "Fwd Segment Size Avg"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Packets",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Packets",
+   "b": "Flow Packets/s"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Packets",
+   "b": "Flow IAT Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Packets",
+   "b": "Bwd Packets/s"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Bytes",
+   "b": "Packet Length Max"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Bytes",
+   "b": "Packet Length Mean"
+  },
+  {
+   "kind": "le",
+   "a": "Subflow Bwd Bytes",
+   "b": "Average Packet Size"
+  },
+  {
+   "kind": "zero",
+   "a": "FWD Init Win Bytes",
+   "b": "Fwd URG Flags"
+  },
+  {
+   "kind": "zero",
+   "a": "FWD Init Win Bytes",
+   "b": "CWR Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "FWD Init Win Bytes",
+   "b": "ECE Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "Total Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "Total Length of Fwd Packet"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "Flow IAT Max"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Act Data Pkts",
+   "b": "ACK Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Act Data Pkts",
+   "b": "Fwd Bytes/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Act Data Pkts",
+   "b": "Fwd Packet/Bulk Avg"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Act Data Pkts",
+   "b": "Fwd Bulk Rate Avg"
+  },
+  {
+   "kind": "le",
+   "a": "Fwd Seg Size Min",
+   "b": "Fwd Header Length"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Seg Size Min",
+   "b": "URG Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Seg Size Min",
+   "b": "FWD Init Win Bytes"
+  },
+  {
+   "kind": "le",
+   "a": "Active Mean",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Active Std",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Active Max",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Active Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Idle Mean",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Idle Std",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Idle Max",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "le",
+   "a": "Idle Min",
+   "b": "Flow Duration"
+  },
+  {
+   "kind": "mod",
+   "a": "Fwd Header Length",
+   "k": 2
+  },
+  {
+   "kind": "mod",
+   "a": "Fwd Header Length",
+   "k": 4
+  },
+  {
+   "kind": "mod",
+   "a": "URG Flag Count",
+   "k": 2
+  }
+ ],
+ "dropped": [
+  {
+   "kind": "zero",
+   "a": "Total Fwd Packet",
+   "b": "FIN Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Header Length",
+   "b": "FIN Flag Count"
+  },
+  {
+   "kind": "zero",
+   "a": "Fwd Packets/s",
+   "b": "FIN Flag Count"
+  },
+  {
+   "kind": "le",
+   "a": "FIN Flag Count",
+   "b": "Fwd Header Length"
+  }
+ ]
+}
