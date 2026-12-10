@@ -1,26 +1,16 @@
-"""Publication figure style for matplotlib.
+"""Matplotlib style shared by fig2.py, fig3.py and fig4.py.
 
-Vendor this file next to the figure scripts that import it, so a figure stays
-reproducible after the session that made it ends.
-
-    from style import COLUMN, PALETTE, figure, save, use_style
-
-    use_style()
-    fig, ax = figure(width=COLUMN)
-    ax.plot(x, y, color=PALETTE["blue"])
-    save(fig, "figs/loss_curve")
+use_style() sets the rcParams, PALETTE holds the Okabe-Ito colors, save() writes the PNG and prints layout notes to
+stderr (the notes never change the image).
 """
 
 from __future__ import annotations
 
-import math
 import os
 import sys
-import warnings
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-import numpy as np
 
 # Final printed widths in inches. Build every figure at the size it will be
 # printed at: rescaling in LaTeX rescales the text with it.
@@ -42,24 +32,6 @@ PALETTE = {
     "black": "#000000",
 }
 CYCLE = [PALETTE[k] for k in ("blue", "orange", "green", "red", "purple", "cyan")]
-
-# Reference elements (baselines, chance level, targets) are grey, never a
-# palette color: the colors belong to the things being compared. BASELINE is
-# the line weight of grey; MUTED is the fill weight, light enough that a dark
-# edge still reads as the outline.
-BASELINE = "#7F7F7F"
-MUTED = "#CFCFCF"
-
-SEQUENTIAL = "viridis"
-DIVERGING = "RdBu_r"
-
-# Two-sided 95% t critical values by degrees of freedom. Seed counts are small
-# enough that the normal approximation understates the interval.
-_T95 = {
-    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365,
-    8: 2.306, 9: 2.262, 10: 2.228, 12: 2.179, 15: 2.131, 20: 2.086, 30: 2.042,
-    40: 2.021, 60: 2.000, 120: 1.980,
-}
 
 
 # Figure text is sans by default. It is what Nature and Science require in
@@ -146,39 +118,6 @@ def use_style(family: str = "sans") -> None:
     })
 
 
-def figure(width: float = COLUMN, ratio: float = 0.68, **kwargs):
-    """One axes at a final printed size. `ratio` is height/width."""
-    fig, ax = plt.subplots(figsize=(width, width * ratio), layout="constrained", **kwargs)
-    return fig, ax
-
-
-def figure_grid(nrows: int = 1, ncols: int = 2, width: float = TEXT, ratio: float = 0.4, **kwargs):
-    """A panel grid at a final printed size, sharing one constrained layout."""
-    fig, axes = plt.subplots(
-        nrows, ncols, figsize=(width, width * ratio), layout="constrained", **kwargs
-    )
-    return fig, axes
-
-
-def panel_labels(axes, labels=None, weight: str = "bold", pad: float = 2.0):
-    """Label panels (a), (b), ... above each axes' top-left corner.
-
-    Panel letters are how prose names a part of a figure ("as Fig. 2b shows").
-    Without them a multi-panel figure can only be referred to by position,
-    which breaks the moment a panel moves.
-    """
-    flat = np.ravel(np.asarray(axes, dtype=object)).tolist()
-    labels = labels or [f"({chr(ord('a') + i)})" for i in range(len(flat))]
-    for ax, text in zip(flat, labels):
-        ax.annotate(
-            text,
-            xy=(0, 1), xycoords="axes fraction",
-            xytext=(0, pad), textcoords="offset points",
-            ha="left", va="bottom", fontweight=weight,
-            fontsize=mpl.rcParams["axes.labelsize"],
-        )
-
-
 def _looks_numeric(label: str) -> bool:
     try:
         float(label.replace("\u2212", "-").replace("%", "").rstrip("kMBT"))
@@ -188,7 +127,7 @@ def _looks_numeric(label: str) -> bool:
 
 
 def _audit(fig) -> list[str]:
-    """Check a figure against the rules the references make non-negotiable."""
+    """Check a figure for common layout problems (font embedding, width, titles, axis labels, text size, overlaps)."""
     problems = []
     if mpl.rcParams["pdf.fonttype"] != 42:
         problems.append("use_style() was never called: fonts will embed as Type 3, which arXiv rejects")
@@ -350,7 +289,7 @@ def save(fig, stem: str, formats=("pdf", "svg"), close: bool = True) -> list[str
     # Printed, not raised: a hard failure mid-analysis loses the figure, but a
     # silent pass is how an unpublishable figure reaches the paper.
     if problems:
-        print(f"FIGURE AUDIT {stem}: {len(problems)} problem(s) — fix before using", file=sys.stderr)
+        print(f"layout notes {stem}: {len(problems)} (informational; the image is unchanged)", file=sys.stderr)
         for problem in problems:
             print(f"  - {problem}", file=sys.stderr)
     else:
@@ -358,202 +297,3 @@ def save(fig, stem: str, formats=("pdf", "svg"), close: bool = True) -> list[str
     return paths
 
 
-def mean_ci(runs, confidence: float = 0.95):
-    """Mean and 95% t-interval across seeds. `runs` is (n_seeds, n_points).
-
-    Returns `(mean, lo, hi)`. Report the interval, not the standard deviation:
-    a band of +/- 1 SD says how spread the seeds are, not how well the mean is
-    resolved.
-    """
-    if confidence != 0.95:
-        raise ValueError("only the 95% interval is tabulated; use scipy for others")
-    runs = np.asarray(runs, dtype=float)
-    n = runs.shape[0]
-    mean = runs.mean(axis=0)
-    if n < 2:
-        warnings.warn(
-            "one seed: the band is a line, not an interval — say 'single seed' in the caption",
-            stacklevel=2,
-        )
-        return mean, mean, mean
-    sem = runs.std(axis=0, ddof=1) / math.sqrt(n)
-    crit = _t95(n - 1)
-    return mean, mean - crit * sem, mean + crit * sem
-
-
-def family(name: str, n: int, lightest: float = 0.55) -> list[str]:
-    """`n` shades of one palette color, lightest first.
-
-    Hue names the method family, shade names the variant within it, so a
-    reader separates "prior work" from "ours" before reading the legend.
-    """
-    base = np.array(mpl.colors.to_rgb(PALETTE[name]))
-    if n == 1:
-        return [mpl.colors.to_hex(base)]
-    steps = np.linspace(lightest, 0.0, n)
-    return [mpl.colors.to_hex(base + (1.0 - base) * step) for step in steps]
-
-
-def pareto_front(x, y, minimize_x: bool = True, maximize_y: bool = True):
-    """Indices of the non-dominated points, ordered along the frontier.
-
-    A point is on the frontier when no other point is at least as good on both
-    axes and strictly better on one.
-    """
-    x = np.asarray(x, dtype=float)
-    y = np.asarray(y, dtype=float)
-    cost_x = x if minimize_x else -x
-    cost_y = -y if maximize_y else y
-    best = np.inf
-    front = []
-    for i in np.lexsort((cost_y, cost_x)):
-        if cost_y[i] < best:
-            front.append(i)
-            best = cost_y[i]
-    return np.array(front, dtype=int)
-
-
-def _t95(df: int) -> float:
-    # Round the degrees of freedom down, never to the nearest key: a smaller df
-    # gives a larger t, so the interval errs wide rather than overstating how
-    # well a handful of seeds resolves the mean.
-    covered = [k for k in _T95 if k <= df]
-    return _T95[max(covered)] if covered else _T95[1]
-
-
-def diff_ci(treatment, baseline):
-    """Mean difference (treatment - baseline) and its 95% Welch interval.
-
-    An ablation claims a difference, so the figure has to show the interval of
-    the difference. Two overlapping per-variant intervals do not mean the
-    difference is indistinguishable from zero.
-    """
-    treatment = np.asarray(treatment, dtype=float)
-    baseline = np.asarray(baseline, dtype=float)
-    delta = treatment.mean() - baseline.mean()
-    n_t, n_b = treatment.size, baseline.size
-    if n_t < 2 or n_b < 2:
-        warnings.warn(
-            "one seed per arm: the difference has no interval — say so in the caption",
-            stacklevel=2,
-        )
-        return delta, delta, delta
-    var_t = treatment.var(ddof=1) / n_t
-    var_b = baseline.var(ddof=1) / n_b
-    sem = math.sqrt(var_t + var_b)
-    if sem == 0:
-        return delta, delta, delta  # every seed identical: the interval is a point
-    df = (var_t + var_b) ** 2 / (var_t**2 / (n_t - 1) + var_b**2 / (n_b - 1))
-    half = _t95(int(df)) * sem
-    return delta, delta - half, delta + half
-
-
-def band(ax, x, runs, label=None, color=None, **kwargs):
-    """Plot the seed mean as a line with its 95% interval as a matching band."""
-    mean, lo, hi = mean_ci(runs)
-    (line,) = ax.plot(x, mean, label=label, color=color, **kwargs)
-    ax.fill_between(x, lo, hi, color=line.get_color(), alpha=0.18, linewidth=0)
-    return line
-
-
-def label_ends(ax, lines, labels, pad: float = 3.0, min_gap: float = 7.0, **kwargs):
-    """Label each line at its right end, in the line's own color.
-
-    Direct labels beat a legend up to ~5 series: the reader never has to match
-    a color to a key. Labels whose lines converge are nudged apart by `min_gap`
-    points so they stay readable, and the right x-limit is extended by exactly
-    the width the labels need.
-    """
-    ax.figure.canvas.draw()  # constrained layout settles the transform at draw
-    renderer = ax.figure.canvas.get_renderer()
-    pad_px = pad * ax.figure.dpi / 72
-
-    labels = list(labels)
-    if not labels:
-        return
-    size = kwargs.pop("fontsize", mpl.rcParams["legend.fontsize"])
-    widths, heights = [], []
-    for text in labels:
-        probe = ax.text(0, 0, text, fontsize=size)
-        extent = probe.get_window_extent(renderer)
-        widths.append(extent.width)
-        heights.append(extent.height)
-        probe.remove()
-    # Separate by the labels' own height, not a fixed point value: the right
-    # gap depends on the font, and a constant tuned for one is wrong for another.
-    gap_px = max(min_gap * ax.figure.dpi / 72, max(heights) * 1.15)
-    # Setting xlim changes the data-to-pixel scale, so the room cannot be
-    # measured in the old scale: solve for the limit at which the original span
-    # occupies (axes width - label width) pixels.
-    x_lo, x_hi = ax.get_xlim()
-    need = max(widths) + 2 * pad_px
-    axes_px = ax.bbox.width
-    if need < axes_px:
-        scale = ax.xaxis.get_transform()
-        s_lo, s_hi = scale.transform([x_lo, x_hi])
-        room = scale.inverted().transform(
-            [s_lo + (s_hi - s_lo) * axes_px / (axes_px - need)]
-        )[0]
-        ax.set_xlim(x_lo, room)
-
-    ends = []
-    for line, text in zip(lines, labels):
-        xy = (line.get_xdata()[-1], line.get_ydata()[-1])
-        ends.append([ax.transData.transform(xy)[1], xy, line, text])
-    ends.sort(key=lambda end: end[0])
-    for i in range(1, len(ends)):
-        ends[i][0] = max(ends[i][0], ends[i - 1][0] + gap_px)
-    for y_px, xy, line, text in ends:
-        offset = (y_px - ax.transData.transform(xy)[1]) * 72 / ax.figure.dpi
-        ax.annotate(
-            text,
-            xy=xy,
-            xytext=(pad, offset),
-            textcoords="offset points",
-            color=line.get_color(),
-            va="center",
-            fontsize=size,
-            clip_on=False,
-            **kwargs,
-        )
-
-
-def si_ticks(ax, which: str = "x") -> None:
-    """Format ticks as 1.2k / 340M / 7B instead of 1.2e3 / 3.4e8.
-
-    Call it after the limits are final. On a log axis spanning less than a
-    decade the minor ticks carry the labels, so they get the same format —
-    otherwise matplotlib prints them as `1.85 x 10^0`.
-    """
-
-    def fmt(value, _pos):
-        for scale, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "k")):
-            if abs(value) >= scale:
-                trimmed = f"{value / scale:.1f}".rstrip("0").rstrip(".")
-                return f"{trimmed}{suffix}"
-        return f"{value:g}"
-
-    axis = ax.xaxis if which == "x" else ax.yaxis
-    axis.set_major_formatter(mpl.ticker.FuncFormatter(fmt))
-    scale = ax.get_xscale() if which == "x" else ax.get_yscale()
-    lo, hi = sorted(ax.get_xlim() if which == "x" else ax.get_ylim())
-    if scale == "log" and lo > 0 and hi / lo < 10:
-        axis.set_minor_formatter(mpl.ticker.FuncFormatter(fmt))
-
-
-def annotate_matrix(ax, values, fmt: str = "{:.2f}", image=None, threshold: float = 0.6) -> None:
-    """Write each cell's value on a heatmap, in whichever of black or white
-    stays legible against that cell."""
-    values = np.asarray(values, dtype=float)
-    image = ax.images[-1] if image is None else image
-    norm, cmap = image.norm, image.cmap
-    for (row, col), value in np.ndenumerate(values):
-        if not np.isfinite(value):
-            continue
-        rgba = cmap(norm(value))
-        luminance = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
-        ax.text(
-            col, row, fmt.format(value),
-            ha="center", va="center", fontsize=6,
-            color="black" if luminance > threshold else "white",
-        )

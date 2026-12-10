@@ -61,11 +61,10 @@ paper/            tables and figures from the results
 Notes: `attack` trains nothing, and its data split was checked to be byte-identical to the paper's. `full` retrains,
 so small `DIFF`s are expected (GPU training is not bit-exact). Stage `s3_folds` always reports two known failed checks
 (zero-variance features in folds 2 and 4), which `reproduce.py` accepts. The scripts assume 2 GPUs (`SLOTS` in
-`src/s8_fedevade_triad.py` and `src/s9_without_correction.py`). Single stages: `src/README.md`.
+the files of s5, s6, s8 and s9). Single stages: `src/README.md`.
 
 ## 5. Notes
 
 - Dataset: CIC-IDS2017 as corrected by Engelen et al. (2021), not redistributed. Not included either: the per-cell
   attack files of s8 (about 20 GB); the values Figures 3-4 need from them are in `paper/inputs/`.
 - `src/lib/external/` holds the needed parts of FedArtML, tabularbench and A2PM (MIT), with their licenses.
-- Some log messages of the experiment are in Korean.

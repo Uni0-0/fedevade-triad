@@ -36,7 +36,7 @@ def pick_main_attacks(df, ck):
                      "nonfunctional": lab in NONFUNCTIONAL,
                      "tcp_rows": int((g["Protocol"] == 6).sum())})
     t = pd.DataFrame(rows).sort_values("rows", ascending=False)
-    print("table 1 (data composition):\n" + t.to_string(index=False))
+    print("data composition:\n" + t.to_string(index=False))
     t.to_csv(OUT / "data_composition.csv", index=False)
     ck.eq("attacks passing valid >= 500 == design 8", sorted(MAIN8), sorted(t.loc[t["included"], "label"]))
     m = t.set_index("label").loc[MAIN8]

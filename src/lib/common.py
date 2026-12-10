@@ -76,7 +76,7 @@ class Checker:
 
         env = {}
         for k, v in os.environ.items():
-            if k.startswith("ORX_"):
+            if k.startswith("FEDEVADE_"):
                 env[k] = v
 
         write_json(out, {"stage": self.stage,

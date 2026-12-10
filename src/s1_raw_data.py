@@ -22,7 +22,7 @@ def run():
         src = src_dir / name
         dst = RAW / name
         if dst.exists() and dst.stat().st_size == src.stat().st_size:
-            print(f"exists {dst} (복사 생략, sha256 으로 확인)")
+            print(f"exists {dst} (not copied again; checked by SHA-256)")
         else:
             print(f"copy {src} -> {dst}")
             shutil.copy2(src, dst)

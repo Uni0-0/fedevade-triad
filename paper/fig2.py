@@ -1,6 +1,6 @@
 """Figure 2: evasion success rate AS = |E|/|T| and indicator retention rate RES = |V|/|E| of target point M1,
 per attack, IID, (a) MLP and (b) 1D-CNN. Values = Table 3 and Table 5 "C3 passed" (fold mean ± SD of the per-fold insider mean).
-Input: ../results/tables.csv (written by tables.py). Output: outputs/fig2.png.
+Input: ../results/tables.csv (the shipped output of tables.py; always read from results/). Output: outputs/fig2.png.
 """
 import csv
 

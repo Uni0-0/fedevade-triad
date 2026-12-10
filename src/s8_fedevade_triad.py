@@ -1,13 +1,14 @@
 """Stage s8_fedevade_triad: main FedEvade search and TRIAD judgments over all cells, and the summary tables
 (results/s8_fedevade_triad)."""
 import json
+import os
 
 import numpy as np
 import pandas as pd
 
 from src.lib.attack import CONSTRAINED, cell_name, model_ckpt
 from src.lib.common import RESULTS, Checker, _write_csv
-from src.lib.data import CONDITIONS, FOLDS, MAIN8, cond_name, load_meta, load_partition
+from src.lib.data import CONDITIONS, FOLDS, MAIN8, cond_name, load_meta
 from src.lib.models import spec_name
 from src.lib.partition import TEST, connection_table
 from src.lib.runner import run_jobs
@@ -84,8 +85,8 @@ def plan_cells(specs, K):
     return cells
 
 
-def run_cells(ck, cells, conn, K):
-    miss = [c["cfg"]["ckpt"] for c in cells if not __import__("os").path.exists(c["cfg"]["ckpt"])]
+def run_cells(ck, cells, conn):
+    miss = [c["cfg"]["ckpt"] for c in cells if not os.path.exists(c["cfg"]["ckpt"])]
     if not ck.eq("all cell checkpoints present (s5 central + s6 K=5 x 4 conditions)", [], miss):
         return ["missing checkpoints"]
     base_all = np.isin(conn.lab, MAIN8) & conn.valid
@@ -165,8 +166,8 @@ def _view_md(pa, kind, env, method, value):
     sub = pa[(pa["kind"] == kind) & (pa["env"] == env) & (pa["method"] == method)]
     avg = sub.groupby(["client", "attack"], as_index=False)[value].mean()
     piv = avg.pivot(index="client", columns="attack", values=value)
-    head = f"# {KIND_NAME[kind]} · {env} · {method} · {value}(%) — 5겹 평균 (행 = 기관, 열 = 공격)"
-    lines = [head, "", "| 기관 | " + " | ".join(MAIN8) + " |", "|---|" + "---|" * len(MAIN8)]
+    head = f"# {KIND_NAME[kind]} · {env} · {method} · {value}(%) — mean over 5 folds (rows = institution, columns = attack)"
+    lines = [head, "", "| institution | " + " | ".join(MAIN8) + " |", "|---|" + "---|" * len(MAIN8)]
     for cl in range(5):
         vals = []
         for a in MAIN8:
@@ -183,40 +184,41 @@ def build_tables(ck, sm, stats):
           2 * len(CONDITIONS) * len(MAIN_METHODS) * FOLDS * 5 * len(MAIN8), len(pa))
 
     g = _cell_TEV(sm)
-    _write_csv(g, OUT / "raw_seed_client.csv")
-    ck.eq("raw_seed_client rows = 2 kinds x 4 conds x 6 methods x 5 folds x 5 clients",
+    _write_csv(g, OUT / "raw_fold_client.csv")
+    ck.eq("raw_fold_client rows = 2 kinds x 4 conds x 6 methods x 5 folds x 5 clients",
           2 * len(CONDITIONS) * len(MAIN_METHODS) * FOLDS * 5, len(g))
 
-    view_dir = TABLE_DIR / "기관별_공격별"
+    view_dir = TABLE_DIR / "per_institution"
     view_dir.mkdir(parents=True, exist_ok=True)
     for kind in ("mlp", "cnn"):
         for env in ENV_NAMES:
             for m in MAIN_METHODS:
                 for value in ("AS", "RES"):
-                    (view_dir / f"표A_{kind}_{env}_{m}_{value}.md").write_text(
+                    (view_dir / f"{kind}_{env}_{m}_{value}.md").write_text(
                         _view_md(pa, kind, env, m, value), encoding="utf-8")
 
     hel = stats[stats["cond"].isin(ENV_NAMES)].groupby("cond")["hellinger"].mean()
     cv = stats[stats["cond"].isin(ENV_NAMES)].groupby("cond")["client_rows_cv"].mean()
 
     def table_md(title, t):
-        lines = [f"# {title}", "", "값 = 전체 seed·기관·공격 평균 (%). 행 = 방법, 열 = 조건.", "",
-                 "| 방법 | " + " | ".join(ENV_NAMES) + " |", "|---|" + "---|" * len(ENV_NAMES)]
+        lines = [f"# {title}", "", "Overview, not the paper's tables: AS or RES per institution with the 8 attacks pooled, averaged over institutions "
+                 "and then over the 5 folds (%). Rows = method, columns = condition.", "",
+                 "| method | " + " | ".join(ENV_NAMES) + " |", "|---|" + "---|" * len(ENV_NAMES)]
         for m in MAIN_METHODS:
             lines.append(f"| {m} | " + " | ".join(f"{t.loc[m, e]:.1f}" for e in ENV_NAMES) + " |")
-        lines += ["", "조건별 쏠림 (참고):",
+        lines += ["", "Skew by condition (for reference):",
                   "| | " + " | ".join(ENV_NAMES) + " |", "|---|" + "---|" * len(ENV_NAMES),
                   "| Hellinger | " + " | ".join(f"{hel.get(e, float('nan')):.3f}" for e in ENV_NAMES) + " |",
-                  "| 크기 변동계수 | " + " | ".join(f"{cv.get(e, float('nan')):.2f}" for e in ENV_NAMES) + " |"]
+                  "| size coefficient of variation | " + " | ".join(f"{cv.get(e, float('nan')):.2f}" for e in ENV_NAMES) + " |"]
         return "\n".join(lines) + "\n"
 
     for kind in ("mlp", "cnn"):
         t1, t2 = _final(g, kind, "AS"), _final(g, kind, "RES")
-        (TABLE_DIR / f"표1_AS_{kind}.md").write_text(table_md(f"표 1. {KIND_NAME[kind]} 평균 공격성공률 AS (%)", t1), encoding="utf-8")
-        (TABLE_DIR / f"표2_RES_{kind}.md").write_text(table_md(f"표 2. {KIND_NAME[kind]} 평균 진짜 회피성공률 RES (%)", t2), encoding="utf-8")
-        print(f"[{KIND_NAME[kind]}] 표 1 (AS):\n" + t1.round(1).to_string(), flush=True)
-        print(f"[{KIND_NAME[kind]}] 표 2 (RES):\n" + t2.round(1).to_string(), flush=True)
-        ck.note(f"table 1 AS ({kind})", {m: {e: round(float(t1.loc[m, e]), 1) for e in ENV_NAMES} for m in MAIN_METHODS})
+        (TABLE_DIR / f"overview_AS_{kind}.md").write_text(table_md(f"{KIND_NAME[kind]}: evasion success rate AS (%)", t1), encoding="utf-8")
+        (TABLE_DIR / f"overview_RES_{kind}.md").write_text(table_md(f"{KIND_NAME[kind]}: indicator retention rate RES (%)", t2), encoding="utf-8")
+        print(f"[{KIND_NAME[kind]}] overview AS:\n" + t1.round(1).to_string(), flush=True)
+        print(f"[{KIND_NAME[kind]}] overview RES:\n" + t2.round(1).to_string(), flush=True)
+        ck.note(f"overview AS ({kind}, attacks pooled; not the paper's Table 3)", {m: {e: round(float(t1.loc[m, e]), 1) for e in ENV_NAMES} for m in MAIN_METHODS})
 
 
 def run():
@@ -227,7 +229,7 @@ def run():
     conn = Conn(ck)
 
     cells = plan_cells(specs, K)
-    if run_cells(ck, cells, conn, K):
+    if run_cells(ck, cells, conn):
         return ck.finish()
     sm = merge_cells(ck, cells, OUT)
 

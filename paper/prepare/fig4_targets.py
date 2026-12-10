@@ -4,16 +4,16 @@ Selection rule (fixed before plotting): MLP Bot targets in fig3_distances.csv (o
 distance averaged over insiders) sorted by d(M1F, x) - d(M1, x); the targets at the 5th, 15th, ..., 95th percentiles.
 Values (12 sender-side features, raw units) come from the first insider (lowest index) of that fold holding the pair:
 original x (α), M1 stop point (β), M1F stop point (γ).
-Reads: inputs/fig3_distances.csv (run fig3_distances.py first) and WORK/results/s8_fedevade_triad/cells/<cell>_samples.npz.
+Reads: fig3_distances.csv in the output folder (inputs/, or --out DIR; run fig3_distances.py first) and WORK/results/s8_fedevade_triad/cells/<cell>_samples.npz.
 """
 import numpy as np
 import pandas as pd
 
 from _common import out_dir
-from paths import CELLS, FEATS, INPUTS, cell
+from paths import CELLS, FEATS, cell
 
 KIND = "mlp"
-P = pd.read_csv(INPUTS / "fig3_distances.csv")
+P = pd.read_csv(out_dir() / "fig3_distances.csv")
 P = P[(P.kind == KIND) & (P.attack == "Bot")]
 T = P.groupby(["fold", "tid"])[["M1", "M1F"]].mean().reset_index()
 T["diff"] = T.M1F - T.M1

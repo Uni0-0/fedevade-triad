@@ -1,11 +1,12 @@
 """Regenerate the paper's result figures (Figures 2-4) as PNG in outputs/.
 
     python figures.py              # figures only, from inputs/ and ../results/tables.csv (no raw results needed)
-    python figures.py --prepare    # first rebuild inputs/ from the raw experiment results (needs a new run in work/, or FEDEVADE_WORK)
+    python figures.py --prepare    # first rebuild inputs/ (Figures 3-4) from a new run in work/ (or FEDEVADE_WORK)
     python figures.py --check      # rebuild inputs/ into outputs/_check and compare with the snapshots (no overwrite)
 
 Figure 1 is a hand-drawn diagram and has no code. Tables 3-5: python tables.py
 """
+import os
 import pathlib
 import subprocess
 import sys
@@ -17,14 +18,12 @@ FIGURES = ["fig2", "fig3", "fig4"]
 
 def run(folder, name, *args):
     print(f"--- {folder}/{name}.py", flush=True)
-    env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8", "MPLBACKEND": "Agg",
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "MPLBACKEND": "Agg",
            "PYTHONPATH": str(HERE)}
     subprocess.run([sys.executable, f"{name}.py", *args], cwd=HERE / folder, env=env, check=True)
 
 
 def check():
-    import filecmp
-
     import pandas as pd
     out = HERE / "outputs" / "_check"
     for p in PREPARE:
@@ -32,16 +31,13 @@ def check():
     bad = 0
     for f in sorted((HERE / "inputs").iterdir()):
         g = out / f.name
-        if f.suffix == ".md":
-            ok = filecmp.cmp(f, g, shallow=False)
-        else:
-            a, b = pd.read_csv(f), pd.read_csv(g)
-            text = [c for c in a.columns if not pd.api.types.is_numeric_dtype(a[c])]
-            key = text + [c for c in ("fold", "client", "tid", "sample") if c in a.columns and c not in text]
-            a, b = a.sort_values(key).reset_index(drop=True), b.sort_values(key).reset_index(drop=True)
-            num = a.select_dtypes("number").columns
-            ok = a.shape == b.shape and a.drop(columns=num).equals(b.drop(columns=num)) and \
-                float((a[num] - b[num]).abs().max().max()) < 1e-9
+        a, b = pd.read_csv(f), pd.read_csv(g)
+        text = [c for c in a.columns if not pd.api.types.is_numeric_dtype(a[c])]
+        key = text + [c for c in ("fold", "client", "tid", "sample") if c in a.columns and c not in text]
+        a, b = a.sort_values(key).reset_index(drop=True), b.sort_values(key).reset_index(drop=True)
+        num = a.select_dtypes("number").columns
+        ok = a.shape == b.shape and a.drop(columns=num).equals(b.drop(columns=num)) and \
+            float((a[num] - b[num]).abs().max().max()) < 1e-9
         bad += not ok
         print(f"{'MATCH' if ok else 'DIFF '}  {f.name}")
     sys.exit(1 if bad else 0)

@@ -89,7 +89,7 @@ def mean_count(rr, c):
 
 
 def rate(rr, n, d, with_count=None):
-    """{"mean", "sd", "nfold", "text"}; text as printed in the paper's tables."""
+    """{"mean", "sd", "nfold", "count", "text"}; text as printed in the paper's tables."""
     fm = fold_means(rr, n, d)
     r = {"mean": None, "sd": None, "nfold": len(fm), "count": None}
     if with_count:

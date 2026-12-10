@@ -14,9 +14,9 @@ Options:
     --dry-run     attack / full: print what would run, run nothing
 
 Every check prints MATCH or DIFF; the exit code is 0 only if all checks match.
-attack and full were not run end to end with this script (no GPU where it was written); the stages they call are the
-ones that produced the paper's results. src/s8_fedevade_triad.py and src/s9_without_correction.py spread the cells over
-2 GPUs (SLOTS).
+figures rewrites paper/outputs/fig*.png before comparing them. The attack and full levels have not been tested end to
+end through this script; the stages they call are the ones that produced the paper's results. Stages s5, s6, s8 and s9
+spread their jobs over 2 GPUs (SLOTS in each file).
 """
 import argparse
 import hashlib
@@ -125,7 +125,7 @@ def verify(work):
             report(f"{rel} vs shipped", ok, detail)
         else:
             print(f"skip   {rel} (not in {res})")
-    if (res / "s8_fedevade_triad" / "summary.csv").exists():
+    if all((res / rel).exists() for rel in ["s8_fedevade_triad/summary.csv", "s9_without_correction/summary.csv"]):
         tables(res)
     if (res / "s8_fedevade_triad" / "cells").exists():
         rc = run([sys.executable, "figures.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
@@ -198,7 +198,7 @@ def main():
         verify(work)
     else:
         experiment(a.level, work, raw, not a.no_rq2, a.dry_run)
-    if a.dry_run:
+    if a.dry_run and a.level in ("attack", "full"):
         return
     n_ok = sum(RESULTS_LOG)
     print(f"\n{n_ok}/{len(RESULTS_LOG)} checks match")

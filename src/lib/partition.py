@@ -87,14 +87,14 @@ def write_partition_record(rows, stage, extra=None):
     out.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows)
     df.to_csv(out / "partition_clients.csv", index=False)
-    s0 = load_reference()["s1_raw_data"]
+    raw_ref = load_reference()["s1_raw_data"]
     manifest = {
         "stage": stage,
-        "dataset": "CIC-IDS2017 (Engelen 2021 라벨판) - Attempted 포함",
-        "raw_dir": s0["raw_dir"],
-        "zip_sha256": s0["zip_sha256"], "zip_bytes": s0["zip_bytes"], "csv_bytes": s0["csv_bytes"],
-        "seed_rule": "seed = 겹 번호 k (0~4)", "fold_seed": 42,
-        "partition_method": "NIID-Bench 라벨별 Dir(alpha), IID = 라벨마다 1/K",
+        "dataset": "CIC-IDS2017 (Engelen et al. 2021 relabelled version), Attempted labels included",
+        "raw_dir": raw_ref["raw_dir"],
+        "zip_sha256": raw_ref["zip_sha256"], "zip_bytes": raw_ref["zip_bytes"], "csv_bytes": raw_ref["csv_bytes"],
+        "seed_rule": "seed = fold number k (0-4)", "fold_seed": 42,
+        "partition_method": "NIID-Bench per-label Dir(alpha); IID = 1/K per label",
         "conditions": sorted(df["cond"].unique().tolist()), "K": sorted(int(x) for x in df["K"].unique()),
         "n_client_rows": len(df),
         "assign_hash_by_cond_fold_client": {

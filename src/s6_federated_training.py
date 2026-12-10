@@ -1,7 +1,6 @@
 """Stage s6_federated_training: federated MLP vs 1D-CNN (K = 5) and the choice of the main model."""
 import json
 
-import numpy as np
 import pandas as pd
 import torch
 
@@ -94,7 +93,7 @@ def run():
     t3 = pd.DataFrame(rows)
     t3.to_csv(OUT / "test_scores.csv", index=False)
     cols = ["best_round", "test_f1", "test_precision", "test_recall", "test_fpr", "test_mcc"] + [f"test_detect_{a}" for a in MAIN8]
-    print("table 3 federated (test, mean over 5 folds):\n" + t3.groupby(["kind", "cond"])[cols].mean().T.round(4).to_string(),
+    print("federated test scores (mean over 5 folds):\n" + t3.groupby(["kind", "cond"])[cols].mean().T.round(4).to_string(),
           flush=True)
     late = t3[t3["late_best_round"]][["fold", "kind", "cond", "best_round"]]
     ck.note("runs with best round in 181-200 (possibly under-trained)", late.to_dict("records") or "none")

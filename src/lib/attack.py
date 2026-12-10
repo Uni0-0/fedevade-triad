@@ -1,8 +1,10 @@
 """One attack cell (environment x fold k x K x insider c): the FedEvade search and the TRIAD judgments.
 Stages s8_fedevade_triad (main run) and s9_without_correction use the same code.
 
-Usage: python -m src.lib.attack '<json: {"env", "fold", "K", "client", "ckpt", "out_dir", "name",
-       "methods" (optional), "part_dir" (optional, default "partitions")}>'"""
+Usage: python -m src.lib.attack '<json: {"env", "fold", "name", "K" (default 1), "client" (default 0),
+       "ckpt" (optional, default from results/s6_federated_training/main_model.json), "out_dir" (optional),
+       "methods" (optional), "part_dir" (optional, default "partitions"), "shared_targets" (optional, default false),
+       "rules_d13" (optional, default true), "m1_goal" (optional, "port" or "all_benign", default "port")}>'"""
 import json
 import os
 import sys
@@ -29,8 +31,9 @@ FUNC_RULES = {"brute-force": ["F1", "F2", "F6"], "slow-DoS": ["F1", "F3", "F4"],
               "volumetric-DoS": ["F1", "F5"], "botnet": ["F1", "F2"]}
 F_ALL = ["F1", "F2", "F3", "F4", "F5", "F6"]
 METHODS = ["M1", "M2", "M2F", "M3", "M4", "M5", "M1F", "M3F", "M1N", "M2N", "M3N"]
+# N methods: same clipping and rounding as their base method, correction off (NOREPAIR)
 CONSTRAINED = {"M1": True, "M2": True, "M2F": True, "M3": True, "M4": False, "M5": True, "M1F": True, "M3F": True,
-               "M1N": False, "M2N": False, "M3N": False}
+               "M1N": True, "M2N": True, "M3N": True}
 NOREPAIR = {"M1N", "M2N", "M3N"}
 NOREPAIR_BASE = {"M1N": "M1", "M2N": "M2", "M3N": "M3"}
 MIN_PORT = 30
@@ -59,7 +62,7 @@ SUMMARY_COLS = ["env", "fold", "K", "client", "attack", "method", "insider_test_
 
 def parse_env(env):
     if isinstance(env, str):
-        if env in ("central", "iid") or env.startswith("q") or env.startswith("h"):
+        if env in ("central", "iid"):
             return env
         return float(env[1:]) if env.startswith("a") else float(env)
     return float(env)
@@ -74,16 +77,9 @@ def model_ckpt(kind, spec, fold, env, K):
     env = parse_env(env)
     if env == "central":
         return CKPT / "s5_model_selection" / f"{central_name(spec_name(spec), fold)}.pt"
-    tag = f"{kind}_f{fold}_{cond_name(env)}_K{K}"
-    if isinstance(env, str) and env.startswith("q"):
-        stage = "s8_fedevade_triad"
-    elif int(K) == 5:
-        stage = "s6_federated_training"
-    elif int(K) in (10, 20, 40):
-        stage = "s7_institution_count"
-    else:
+    if int(K) != 5:
         raise ValueError(f"no checkpoint location for K={K}")
-    return CKPT / stage / f"{tag}_best.pt"
+    return CKPT / "s6_federated_training" / f"{kind}_f{fold}_{cond_name(env)}_K{K}_best.pt"
 
 
 def cell_name(kind, fold, env, K, client):
@@ -106,7 +102,6 @@ def _rate(a, b):
 class Cell:
     def __init__(self, cfg):
         t0 = time.time()
-        self.cfg = cfg
         self.env = parse_env(cfg["env"])
         self.central = self.env == "central"
         self.k, self.K, self.c = int(cfg["fold"]), int(cfg.get("K", 1)), int(cfg.get("client", 0))
@@ -684,7 +679,7 @@ class Cell:
 def run_cell(cfg):
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     cell = Cell(cfg)
-    return cell.run(cfg.get("out_dir", str(RESULTS / "s8_fedevade_triad")), cfg["name"])
+    return cell.run(cfg.get("out_dir", str(RESULTS / "s8_fedevade_triad" / "cells")), cfg["name"])
 
 
 if __name__ == "__main__":

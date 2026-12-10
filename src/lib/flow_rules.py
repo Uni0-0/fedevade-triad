@@ -186,7 +186,7 @@ class FlowRules:
         zero_if_one = OrConstraint([LessEqualConstraint(C(2), N),
                                     EqualConstraint(tot, C(0)) & EqualConstraint(imx, C(0)) & EqualConstraint(imn, C(0))])
         eq_if_one = OrConstraint([LessEqualConstraint(C(2), N), EqualConstraint(mn, mx) & EqualConstraint(mx, L)])
-        rel = [LessConstraint(C(0), L),                                                    # C3
+        rel = [LessConstraint(C(0), L),                                                    # code flag c3 (value format)
                LessEqualConstraint(tot, F("Flow Duration") + C(e)), LessEqualConstraint(imn, imx + C(e)),
                LessEqualConstraint(imx, tot + C(e)), LessEqualConstraint((N - C(1)) * imn - C(1), tot),
                LessEqualConstraint(tot, (N - C(1)) * imx + C(1)), zero_if_one,

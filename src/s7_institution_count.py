@@ -1,4 +1,5 @@
-"""Stage s7_institution_count: records the number of clients, K = 5."""
+"""Stage s7_institution_count: records the number of institutions, K = 5 (selected_K.json), and summarises the main
+model's K = 5 runs by condition (validation_by_condition.csv, test_by_fold.csv)."""
 import json
 
 import pandas as pd

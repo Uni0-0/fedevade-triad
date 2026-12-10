@@ -16,14 +16,12 @@ REPO = HERE.parent
 WORK = pathlib.Path(os.environ.get("FEDEVADE_WORK", REPO / "work"))
 SHIPPED = REPO / "results"
 RESULTS = WORK / "results" if (WORK / "results" / "s8_fedevade_triad" / "summary.csv").exists() else SHIPPED
-CELLS = WORK / "results" / "s8_fedevade_triad" / "cells"              # main search (M1~M3, M1F~M3F), one file set per cell
-RQ2 = RESULTS / "s9_without_correction"                              # search without correction (M1N~M3N)
+CELLS = WORK / "results" / "s8_fedevade_triad" / "cells"              # per-cell files of s8; prepare/ reads the IID K = 5 cells
 INPUTS = HERE / "inputs"
 OUTPUTS = HERE / "outputs"
 OUTPUTS.mkdir(exist_ok=True)
 sys.path.insert(0, str(HERE))
 
-ATTACKS = ["Bot", "SSH-Patator", "DoS slowloris", "DoS Slowhttptest", "FTP-Patator", "DoS GoldenEye", "DoS Hulk", "DDoS"]
 FEATS = ["Flow Duration", "Total Fwd Packet", "Total Length of Fwd Packet", "Fwd Packet Length Max",
          "Fwd Packet Length Min", "Fwd IAT Total", "Fwd IAT Max", "Fwd IAT Min", "Fwd PSH Flags",
          "Fwd Header Length", "FWD Init Win Bytes", "Fwd Act Data Pkts"]      # the 12 sender-side features

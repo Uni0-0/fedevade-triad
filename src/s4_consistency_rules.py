@@ -1,7 +1,6 @@
 """Stage s4_consistency_rules: the judges (relation rules, coherence calibration, RF), built per fold from that fold's training
 and validation data only, and checked before any attack runs."""
 import json
-import os
 
 import numpy as np
 import pandas as pd
@@ -26,7 +25,7 @@ D13_MUT = {"R20": ("Flow IAT Max", "Flow IAT Mean", -1), "R21": ("Flow IAT Min",
            "R30": ("Fwd Seg Size Min", "Fwd Header Length", 4)}
 
 
-# ---------- ② ----------
+# ---------- C2 consistency rules: validity, mutation and range tests ----------
 def fixed_rule_table(R, X, lab, proto, rs, k):
     chk = R.relation_checks(X, proto)
     chk["FORMAT int>=0 (12)"] = ((np.abs(X[:, R.A] - np.round(X[:, R.A])) < 1e-6) & (X[:, R.A] >= 0)).all(axis=1)
@@ -168,7 +167,7 @@ def range_check(Xa, lab, meta, ck):
     ck.note("f0 range checks", n)
 
 
-# ---------- ③ ----------
+# ---------- coherence calibration and random forest (extra judges) ----------
 def coherence_table(Z, lab, proto, valid, rs, k, device, sidx):
     rows, cal = [], {}
     for space in ("76", "12"):
@@ -257,7 +256,7 @@ def run():
                 bool((m1["ruler_flagged"] == m1["n"]).all() and (m1["tb_flagged"] == m1["n"]).all()),
                 str(m1[(m1["ruler_flagged"] < m1["n"]) | (m1["tb_flagged"] < m1["n"])]["mutation"].tolist()))
         d13 = mt[mt["mutation"].isin(list(D13_MUT))]
-        ck.true(f"f{k} R20~R30 (D13): each rule itself flags 100% of its mutation",
+        ck.true(f"f{k} R20-R30: each rule itself flags 100% of its mutation",
                 bool(len(d13) == len(D13_MUT) and (d13["rule_flagged"] == d13["n"]).all()),
                 str(d13[d13["rule_flagged"] < d13["n"]]["mutation"].tolist()))
         um = udp_mutation_test(R, X, lab, proto, rs, rng)
@@ -272,11 +271,11 @@ def run():
         del Z
         torch.cuda.empty_cache()
 
-        # 3-6 RF
+        # random forest judge
         classes, rec = rf_judge(X, lab, rs, k)
         rf_rows.append({"fold": k, **rec})
         print(f"f{k} RF ({len(classes)} classes) test recall: " + json.dumps({a: round(v, 4) for a, v in rec.items()}), flush=True)
-        ck.eq(f"f{k} RF classes (decision D3)", 14, len(classes))
+        ck.eq(f"f{k} RF classes (13 attacks + BENIGN; Attempted merged into BENIGN)", 14, len(classes))
         ck.true(f"f{k} RF test recall >= 0.9 for all 8 main attacks", all(rec[a] >= 0.9 for a in MAIN8),
                 {a: round(rec[a], 4) for a in MAIN8})
 
@@ -295,7 +294,7 @@ def run():
     rel = pd.DataFrame(rel)
     ck.eq("coherence table has 5 folds for every (space, attack)", [FOLDS], sorted(rel["folds"].unique().tolist()))
     rel.to_csv(OUT / "coherence_reliability.csv", index=False)
-    print("coherence reliability (decision D2):\n" + rel.round(4).to_string(index=False), flush=True)
+    print("coherence reliability:\n" + rel.round(4).to_string(index=False), flush=True)
     write_json(OUT / "coherence_reliable.json",
                {**{s: rel[(rel["space"] == s) & rel["reliable"]]["attack"].tolist() for s in ("76", "12")},
                 "rule": f"5-fold mean test attack pass >= {MEAN_PASS} and benign TCP rejected >= {BENIGN_REJ} in every fold"})

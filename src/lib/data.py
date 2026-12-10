@@ -1,4 +1,4 @@
-"""Data constants and readers for the stage s3_folds outputs, kept in one place so that s4 and later stages use the
+"""Data constants and readers for the stage s3_folds outputs, kept in one place so that s4_consistency_rules and later stages use the
 same definitions."""
 import json
 

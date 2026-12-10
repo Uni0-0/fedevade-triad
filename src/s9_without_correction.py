@@ -8,8 +8,7 @@ import pandas as pd
 
 from src.lib.attack import cell_name, model_ckpt
 from src.lib.common import RESULTS, Checker, _write_csv
-from src.lib.data import FOLDS, MAIN8, cond_name
-from src.lib.models import spec_name
+from src.lib.data import FOLDS, MAIN8
 from src.lib.partition import TEST
 from src.lib.runner import run_jobs
 from src.s8_fedevade_triad import Conn, load_inputs
@@ -20,7 +19,6 @@ CELLS = OUT / "cells"
 METHODS_N = ["M1N", "M2N", "M3N"]
 SLOTS = [0, 0, 1, 1]
 CELL_TIMEOUT = 12 * 3600
-IID = cond_name("iid")                               # "iid"
 
 
 def plan_cells(specs, K):
@@ -64,9 +62,9 @@ def merge_and_tabulate(ck, cells):
     _write_csv(sm, OUT / "summary.csv")
 
     sane = sm[sm["method"].isin(METHODS_N)]
-    ck.eq("no-repair methods change only the 12 sender features (inv_c2 == 0)", 0, int(sane["inv_c2"].sum()))
-    ck.eq("no-repair methods keep values in range (inv_range == 0)", 0, int(sane["inv_range"].sum()))
-    ck.eq("no-repair methods keep integer format (inv_c3 == 0)", 0, int(sane["inv_c3"].sum()))
+    ck.eq("without-correction methods (M1N-M3N) change only the 12 sender features (inv_c2 == 0)", 0, int(sane["inv_c2"].sum()))
+    ck.eq("without-correction methods (M1N-M3N) keep values in range (inv_range == 0)", 0, int(sane["inv_range"].sum()))
+    ck.eq("without-correction methods (M1N-M3N) keep integer format (inv_c3 == 0)", 0, int(sane["inv_c3"].sum()))
 
     by_fold = (sane.groupby(["kind", "method", "attack", "fold"], as_index=False)[["passed", "inv_c4", "success"]].sum())
     by_fold["c2_violation_rate"] = np.where(by_fold["passed"] > 0, 100.0 * by_fold["inv_c4"] / by_fold["passed"], np.nan)
@@ -82,7 +80,7 @@ def merge_and_tabulate(ck, cells):
         mt = tab[tab["method"] == m]
         tot_p, tot_v = int(mt["passed"].sum()), int(mt["inv_c4"].sum())
         rate = 100.0 * tot_v / tot_p if tot_p else float("nan")
-        print(f"[{m}] C1 통과 {tot_p:,} | 그중 C2(특징 간 관계) 위반 {tot_v:,} = {rate:.1f}%", flush=True)
+        print(f"[{m}] passed C1 {tot_p:,} | of these broke C2 {tot_v:,} = {rate:.1f}% (CVR)", flush=True)
     return tab
 
 
