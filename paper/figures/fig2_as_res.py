@@ -5,7 +5,7 @@ Input: ../results/tables_iid.csv (written by tables.py). Output: outputs/fig2_as
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-from _tables import load_tables
+from _fig2_values import load_tables
 from paths import OUTPUTS
 import figstyle as st
 

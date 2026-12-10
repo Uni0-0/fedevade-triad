@@ -3,7 +3,7 @@
 One row per (model, fold, insider, attack, target): distance to the original x of the M1 stop point (column M1) and
 of the M1F stop point (column M1F). Distance = the `l2` column the search code records (Euclidean, model-input scale
 = log1p + fold standardization, 12 sender-side features). Used by Figure 3 and for choosing the targets of Figure 4.
-Reads: WORK/results/s8/cells/<cell>_targets.csv (IID, both models, 5 folds x 5 insiders).
+Reads: WORK/results/s8_fedevade_triad/cells/<cell>_targets.csv (IID, both models, 5 folds x 5 insiders).
 """
 import pandas as pd
 

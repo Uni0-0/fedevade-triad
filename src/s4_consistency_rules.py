@@ -1,4 +1,4 @@
-"""Stage s3: the judges (relation rules, coherence calibration, RF), built per fold from that fold's training
+"""Stage s4_consistency_rules: the judges (relation rules, coherence calibration, RF), built per fold from that fold's training
 and validation data only, and checked before any attack runs."""
 import json
 import os
@@ -7,13 +7,14 @@ import numpy as np
 import pandas as pd
 import torch
 
-from src.lib.rules3 import ALPHA, ConformalCoherence
+from src.lib.coherence import ALPHA, ConformalCoherence
 from src.lib.common import CKPT, PROCESSED, RESULTS, Checker, write_json
 from src.lib.data import CONDITIONS, FOLDS, KS, MAIN8, SENDER12, cond_name, load_features, load_meta, load_partition, load_scaler
 from src.lib.partition import TEST, TRAIN, VAL
-from src.lib.rules2 import DERIVED, TCP, UDP, FlowRules, filter_invariants, inv_holds, local_range, mine_invariants
+from src.lib.flow_rules import DERIVED, TCP, UDP, FlowRules, filter_invariants, inv_holds, local_range, mine_invariants
 
-OUT = RESULTS / "s3"
+STAGE = "s4_consistency_rules"
+OUT = RESULTS / STAGE
 N_JOBS = 24
 RS = 0
 MEAN_PASS, BENIGN_REJ = 0.94, 0.95
@@ -189,7 +190,7 @@ def coherence_table(Z, lab, proto, valid, rs, k, device, sidx):
             print(f"  f{k} {space}-d {a}: test attack pass {rows[-1]['test_attack_pass']:.3f}, "
                   f"benign TCP rejected {rows[-1]['benign_tcp_rejected']:.3f}, all benign rejected {rows[-1]['benign_all_rejected']:.3f}",
                   flush=True)
-    np.savez(CKPT / "s3" / f"coherence_cal_f{k}.npz", **cal)
+    np.savez(CKPT / STAGE / f"coherence_cal_f{k}.npz", **cal)
     return pd.DataFrame(rows)
 
 
@@ -200,7 +201,7 @@ def rf_judge(X, lab, rs, k):
     tr = rs == TRAIN
     rf = RandomForestClassifier(n_estimators=100, max_depth=20, class_weight="balanced", n_jobs=N_JOBS, random_state=k)
     rf.fit(X[tr], y15[tr])
-    dump(rf, CKPT / "s3" / f"rf_f{k}.joblib", compress=3)
+    dump(rf, CKPT / STAGE / f"rf_f{k}.joblib", compress=3)
     te = rs == TEST
     pred = rf.predict(X[te])
     rec = {a: float((pred[y15[te] == a] == a).mean()) for a in MAIN8}
@@ -210,9 +211,9 @@ def rf_judge(X, lab, rs, k):
 
 def run():
     torch.set_num_threads(N_JOBS)
-    ck = Checker("s3")
+    ck = Checker(STAGE)
     OUT.mkdir(parents=True, exist_ok=True)
-    (CKPT / "s3").mkdir(parents=True, exist_ok=True)
+    (CKPT / STAGE).mkdir(parents=True, exist_ok=True)
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     df, feat = load_features()
     meta = load_meta()

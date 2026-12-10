@@ -1,4 +1,4 @@
-"""Stage s2: attack selection, connection-level 5-fold split, scalers and federated client partitions."""
+"""Stage s3_folds: attack selection, connection-level 5-fold split, scalers and federated client partitions."""
 import numpy as np
 import pandas as pd
 
@@ -9,6 +9,8 @@ from src.lib.partition import (TEST, TRAIN, VAL, client_rows, connection_table, 
 from src.lib.external.fedartml_hd import hellinger_distance
 
 FOLD_SEED = 42
+STAGE = "s3_folds"
+OUT = RESULTS / STAGE
 MIN_VALID = 10 * FOLDS * 10
 SHARE_TOL = 0.02
 
@@ -35,7 +37,7 @@ def pick_main_attacks(df, ck):
                      "tcp_rows": int((g["Protocol"] == 6).sum())})
     t = pd.DataFrame(rows).sort_values("rows", ascending=False)
     print("table 1 (data composition):\n" + t.to_string(index=False))
-    t.to_csv(RESULTS / "s2_table1_data.csv", index=False)
+    t.to_csv(OUT / "data_composition.csv", index=False)
     ck.eq("attacks passing valid >= 500 == design 8", sorted(MAIN8), sorted(t.loc[t["included"], "label"]))
     m = t.set_index("label").loc[MAIN8]
     ck.true("all 8 main attacks are TCP-only", bool((m["tcp_rows"] == m["rows"]).all()))
@@ -161,7 +163,7 @@ def make_folds_and_scalers(df, feat, ck):
         meta[f"dup_f{k}"] = dup
         ck.note(f"f{k} rows train/val/test", [int((rs == p).sum()) for p in (TRAIN, VAL, TEST)])
         ck.note(f"f{k} test rows identical to a train row", f"{int(dup.sum())}/{int((rs == TEST).sum())}")
-    pd.concat(fold_tabs).to_csv(RESULTS / "s2_fold_shares.csv", index=False)
+    pd.concat(fold_tabs).to_csv(OUT / "fold_shares.csv", index=False)
     del X
     return meta, conn, row_conn, splits
 
@@ -194,8 +196,8 @@ def partition_into_clients(df, conn, splits, row_conn, meta, ck):
             f"min={int(st['client_rows_min'].min())}")
     ck.true(f"all {len(CONDITIONS) * len(KS) * FOLDS} label-skew/IID partitions made, every client >= 10 train connections",
             bool(len(st) == len(CONDITIONS) * len(KS) * FOLDS and (st["train_conn_min"] >= 10).all()))
-    st.to_csv(RESULTS / "s2_partition_stats.csv", index=False)
-    rec = write_partition_record(client_record, "s2")
+    st.to_csv(OUT / "partition_stats.csv", index=False)
+    rec = write_partition_record(client_record, STAGE)
     ck.eq("client record rows == conds x K x folds x K-clients",
           len(CONDITIONS) * len(KS) * FOLDS * sum(KS), len(rec))
     tr_cols = [c for c in rec.columns if c.startswith("train_n_")]
@@ -216,8 +218,8 @@ def partition_into_clients(df, conn, splits, row_conn, meta, ck):
 
 
 def run():
-    ck = Checker("s2")
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    ck = Checker(STAGE)
+    OUT.mkdir(parents=True, exist_ok=True)
     (PROCESSED / "partitions").mkdir(parents=True, exist_ok=True)
     df, feat = load_features()
     ck.eq("feature count", 76, len(feat))

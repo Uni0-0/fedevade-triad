@@ -1,7 +1,7 @@
 # The rules of TRIAD: all 49 consistency rules (C2) and the indicator rules (C3)
 
 The paper's Table 1 summarises the 49 consistency rules of C2 and Table 2 the indicator rules F1-F6 of C3. This page
-lists every rule as the code checks it. C2 consistency rules: `FlowRules` in `src/lib/rules2.py`. C3 indicator rules:
+lists every rule as the code checks it. C2 consistency rules: `FlowRules` in `src/lib/flow_rules.py`. C3 indicator rules:
 `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py`.
 
 Notation: x is the original record (the target) and x′ the modified record that is judged. N = Total Fwd Packet
@@ -97,16 +97,16 @@ U1-U3 instead (header length = 8 · N, no PSH flags, window = 0); they are not a
 ### Value range (not counted among the 49): code flag `range`
 
 Each of the 12 sender-side features of x′ lies within the minimum and maximum of that feature over the insider's own
-training records of the same attack type (`local_range` in `src/lib/rules2.py`).
+training records of the same attack type (`local_range` in `src/lib/flow_rules.py`).
 
 x′ passes C2 only if all 49 rules and the value range hold (`c2 & c3 & c4 & range` in the code).
 
 ### How the rules were checked
 
-Stage s3 (`src/s3_rulers.py`) checks that every real flow of the dataset passes the rules and that deliberately broken
+Stage s4 (`src/s4_consistency_rules.py`) checks that every real flow of the dataset passes the rules and that deliberately broken
 flows fail them (`fixed_rule_table`, `mutation_test`). The rules are also written a second time in the constraint
 language of tabularbench (`FlowRules.tb_constraints`), and every attack cell records how often the two agree
-(`tb_n`, `tb_agree` in `results/s8/summary_all.csv`).
+(`tb_n`, `tb_agree` in `results/s8_fedevade_triad/summary_all.csv`).
 
 ## C3: the indicator rules F1-F6
 

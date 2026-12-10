@@ -1,7 +1,7 @@
-"""Stage s4: centralized candidate models (6 MLP, 4 1D-CNN) x 5 folds; one per family is chosen by mean
+"""Stage s5_model_selection: centralized candidate models (6 MLP, 4 1D-CNN) x 5 folds; one per family is chosen by mean
 validation F1.
 
-Worker: python -m src.s4_central '<json: {"fold": k, "spec": {...}, "tag": "..."}>'"""
+Worker: python -m src.s5_model_selection '<json: {"fold": k, "spec": {...}, "tag": "..."}>'"""
 import json
 import os
 import sys
@@ -21,7 +21,8 @@ from src.lib.train import EPOCHS, THR, fold_data, metrics_from_pred, scores, set
 MLP_SPECS = [{"kind": "mlp", "L": L, "W": W} for L in (2, 3) for W in (64, 128, 256)]
 CNN_SPECS = [{"kind": "cnn", "C": C, "F": F} for C in (2, 3) for F in (32, 64)]
 REPEAT = [{"kind": "mlp", "L": 2, "W": 64}, {"kind": "cnn", "C": 2, "F": 32}]
-OUT, CK = RESULTS / "s4", CKPT / "s4"
+STAGE = "s5_model_selection"
+OUT, CK = RESULTS / STAGE, CKPT / STAGE
 SLOTS = [0, 1]
 TIMEOUT = 3 * 3600
 LATE = int(0.9 * EPOCHS)
@@ -64,7 +65,7 @@ def test_metrics(pred, y, lab):
 
 
 def run():
-    ck = Checker("s4")
+    ck = Checker(STAGE)
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = []
     for spec in MLP_SPECS + CNN_SPECS:
@@ -72,7 +73,7 @@ def run():
             jobs.append((spec, k, False))
     jobs += [(sp, 0, True) for sp in REPEAT]
     js = [{"name": tag(sp, k, r), "done": OUT / f"{tag(sp, k, r)}_summary.json", "log": OUT / "logs" / f"{tag(sp, k, r)}.log",
-           "args": ["-m", "src.s4_central", json.dumps({"fold": k, "spec": sp, "tag": tag(sp, k, r)})]} for sp, k, r in jobs]
+           "args": ["-m", "src.s5_model_selection", json.dumps({"fold": k, "spec": sp, "tag": tag(sp, k, r)})]} for sp, k, r in jobs]
     failed = run_jobs(js, SLOTS, TIMEOUT, retries=1)
     ck.eq("all 52 central trainings completed", [], failed)
     if failed:

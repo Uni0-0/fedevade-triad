@@ -1,11 +1,12 @@
-"""Stage s8: main FedEvade search and TRIAD judgments over all cells, and the summary tables (results/s8)."""
+"""Stage s8_fedevade_triad: main FedEvade search and TRIAD judgments over all cells, and the summary tables
+(results/s8_fedevade_triad)."""
 import json
 
 import numpy as np
 import pandas as pd
 
 from src.lib.attack import CONSTRAINED, cell_name, model_ckpt
-from src.lib.common import REPO, RESULTS, Checker, _write_csv
+from src.lib.common import RESULTS, Checker, _write_csv
 from src.lib.data import CONDITIONS, FOLDS, MAIN8, cond_name, load_meta, load_partition
 from src.lib.models import spec_name
 from src.lib.partition import TEST, connection_table
@@ -40,18 +41,18 @@ class Conn:
             if not (s[self.row_conn] == self.rs[k]).all() or (s < 0).any():
                 bad.append(k)
             self.conn_split[k] = s
-        ck.eq("split is connection-level in every fold (S2 rule)", [], bad)
+        ck.eq("split is connection-level in every fold (s3_folds rule)", [], bad)
 
 
 def load_inputs(ck):
-    sel = json.loads((RESULTS / "s4" / "selected.json").read_text(encoding="utf-8"))
+    sel = json.loads((RESULTS / "s5_model_selection" / "selected.json").read_text(encoding="utf-8"))
     specs = sel["specs"]                                # {"mlp": {...}, "cnn": {...}}
-    K = int(json.loads((RESULTS / "s6" / "selected_K.json").read_text(encoding="utf-8"))["K"])
+    K = int(json.loads((RESULTS / "s7_institution_count" / "selected_K.json").read_text(encoding="utf-8"))["K"])
     ck.note("both models and K (inputs)", {k: spec_name(v) for k, v in specs.items()} | {"K": K})
     return specs, K
 
 
-STAGE = "s8"
+STAGE = "s8_fedevade_triad"
 OUT = RESULTS / STAGE
 CELLS = OUT / "cells"
 SLOTS = [0, 0, 1, 1]
@@ -60,11 +61,10 @@ MAIN_METHODS = ["M1", "M2", "M3", "M1F", "M2F", "M3F"]
 RUN_METHODS = MAIN_METHODS + ["M4", "M5"]
 CONS = [m for m in RUN_METHODS if CONSTRAINED[m]]
 TABLE_DIR = OUT / "tables"
-V4_SUMMARY = REPO / "configs" / "v4_s8_summary_all.csv"
 ENV_NAMES = [cond_name(c) for c in CONDITIONS]           # ["iid","a1.0","a0.5","a0.1"]
 
 
-def plan_cells_s10(specs, K):
+def plan_cells(specs, K):
     cells = []
     for kind, spec in specs.items():
         for c in CONDITIONS:
@@ -86,7 +86,7 @@ def plan_cells_s10(specs, K):
 
 def run_cells(ck, cells, conn, K):
     miss = [c["cfg"]["ckpt"] for c in cells if not __import__("os").path.exists(c["cfg"]["ckpt"])]
-    if not ck.eq("all cell checkpoints present (S4 central + S5 K=5 x 4 conditions)", [], miss):
+    if not ck.eq("all cell checkpoints present (s5 central + s6 K=5 x 4 conditions)", [], miss):
         return ["missing checkpoints"]
     base_all = np.isin(conn.lab, MAIN8) & conn.valid
     exp = {}
@@ -106,7 +106,7 @@ def run_cells(ck, cells, conn, K):
     return failed
 
 
-def merge_cells_s10(ck, cells, out_dir):
+def merge_cells(ck, cells, out_dir):
     names = [c["name"] for c in cells]
     kind_of = {c["name"]: c["kind"] for c in cells}
     cj = {n: json.loads((CELLS / f"{n}_cell.json").read_text(encoding="utf-8")) for n in names}
@@ -130,26 +130,6 @@ def merge_cells_s10(ck, cells, out_dir):
     ck.eq("true_success <= success, main / strict", [0, 0],
           [int((sm["true_success"] > sm["success"]).sum()), int((sm["true_success_strict"] > sm["success_strict"]).sum())])
     return sm
-
-
-def regression_check(ck, sm):
-    ck.note("regression vs v4 disabled (v6 shared-target design differs from v4/v5 by design)", "disabled")
-    return
-    if not V4_SUMMARY.exists():
-        ck.note("regression vs v4 skipped (no configs/v4_s8_summary_all.csv)", str(V4_SUMMARY))
-        return
-    keys = ["env", "fold", "client", "attack", "method"]
-    vals = ["caught", "success", "true_success"]
-    conds, methods = ["iid", "a0.5", "a0.1"], ["M1", "M2", "M2F", "M3"]
-    v4 = pd.read_csv(V4_SUMMARY, dtype={"env": str})
-    pick = lambda d: d[d["env"].isin(conds) & d["method"].isin(methods)][keys + vals].sort_values(keys).reset_index(drop=True)
-    a, b = pick(sm), pick(v4)
-    ck.eq("regression: same (env,fold,client,attack,method) rows vs v4", len(b), len(a))
-    if len(a) == len(b):
-        same = a.merge(b, on=keys, suffixes=("", "_v4"))
-        diff = same[(same[vals].values != same[[f"{v}_v4" for v in vals]].values).any(axis=1)]
-        ck.eq("regression: caught/success/true_success identical to v4 (reused 3 conds, old 4 methods)",
-              0, len(diff))
 
 
 def _per_attack(sm):
@@ -246,12 +226,11 @@ def run():
     specs, K = load_inputs(ck)
     conn = Conn(ck)
 
-    cells = plan_cells_s10(specs, K)
+    cells = plan_cells(specs, K)
     if run_cells(ck, cells, conn, K):
         return ck.finish()
-    sm = merge_cells_s10(ck, cells, OUT)
+    sm = merge_cells(ck, cells, OUT)
 
-    regression_check(ck, sm)
-    stats = pd.read_csv(RESULTS / "s2_partition_stats.csv", dtype={"cond": str})
+    stats = pd.read_csv(RESULTS / "s3_folds" / "partition_stats.csv", dtype={"cond": str})
     build_tables(ck, sm, stats)
     return ck.finish()

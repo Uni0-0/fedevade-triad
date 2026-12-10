@@ -1,4 +1,4 @@
-"""Stage s0: copy the raw data, check its SHA-256 and record the environment."""
+"""Stage s1_raw_data: copy the raw data, check its SHA-256 and record the environment."""
 import os
 import platform
 import shutil
@@ -9,10 +9,10 @@ from src.lib.common import RAW, Checker, load_reference, sha256
 
 
 def run():
-    ref = load_reference()["s0"]
-    ck = Checker("s0")
+    ref = load_reference()["s1_raw_data"]
+    ck = Checker("s1_raw_data")
 
-    src_dir = Path(os.environ.get("V6_RAW", ref["v4_raw_dir"]))
+    src_dir = Path(os.environ.get("FEDEVADE_RAW", ref["raw_dir"]))
 
     csv_names = sorted(ref["csv_bytes"])
     names = ["dataset.zip"] + csv_names
@@ -32,7 +32,7 @@ def run():
         h_copy = sha256(RAW / name)
         h_src = sha256(src_dir / name)
         hashes[name] = h_copy
-        ck.eq(f"{name} sha256 == v4", h_src, h_copy)
+        ck.eq(f"{name} sha256 of the copy == source", h_src, h_copy)
     ck.note("sha256", hashes)
 
     ck.eq("zip bytes", ref["zip_bytes"], (RAW / "dataset.zip").stat().st_size)
@@ -50,13 +50,13 @@ def run():
     for k, v_old in ref["versions"].items():
         if pkgs[k] != v_old:
             diff[k] = (v_old, pkgs[k])
-    ck.note("versions differing from v4 (v4, v5)", diff or "none")
+    ck.note("versions differing from the paper's run (paper, now)", diff or "none")
 
     n_gpu = torch.cuda.device_count()
     ck.note("cuda available", torch.cuda.is_available())
     gpu_names = [torch.cuda.get_device_name(i) for i in range(n_gpu)]
     ck.note("gpu", gpu_names)
     if n_gpu != ref["gpu_count"]:
-        ck.note("gpu count differs from v4", (ref["gpu_count"], n_gpu))
+        ck.note("gpu count differs from the paper's run", (ref["gpu_count"], n_gpu))
 
     return ck.finish()

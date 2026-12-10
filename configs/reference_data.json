@@ -1,7 +1,7 @@
 {
-    "_note":  "Values confirmed in v4. Stages s0 and s1 check against them. Source: v4 configs/reference_v3.json (commit 1f7016e) and the v4 S0/S1 check results.",
-    "s0":  {
-               "v4_raw_dir":  "data/raw",
+    "_note":  "Expected raw-data files and cleaning counts of the paper's run. Stages s1_raw_data and s2_cleaning check against them.",
+    "s1_raw_data":  {
+               "raw_dir":  "data/raw",
                "zip_bytes":  333841436,
                "zip_sha256":  "4d535da19795d85376ae1397d161329e3b06fc47d9a5a68cd9be2cd7ecee0f2a",
                "csv_bytes":  {
@@ -20,7 +20,7 @@
                             },
                "gpu_count":  4
            },
-    "s1":  {
+    "s2_cleaning":  {
                "merged_rows":  2100814,
                "merged_cols":  85,
                "r1_removed":  793,
@@ -81,7 +81,7 @@
                                                0
                                            ]
                                },
-               "v4_cleaned":  "data/interim/cleaned_reference.pkl",
-               "_source":  "v4 configs/reference_v3.json s1 (confirmed by the v4 S1 checks, 43 PASS; identical values to v3)"
+               "cleaned_reference":  "data/interim/cleaned_reference.pkl",
+               "_source":  "counts confirmed by the stage checks of earlier runs"
            }
 }

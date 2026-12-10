@@ -1,5 +1,5 @@
-"""Supplementary RQ2: are samples that only evade detection (no repair, M1N-M3N) still valid traffic?
-Counts violations of the C2 feature relations (results/sup_rq2)."""
+"""Stage s9_without_correction (RQ2): are records that only evade detection (correction off, M1N-M3N) still consistent
+flows? Counts violations of the C2 consistency rules (results/s9_without_correction)."""
 import json
 import os
 
@@ -12,9 +12,9 @@ from src.lib.data import FOLDS, MAIN8, cond_name
 from src.lib.models import spec_name
 from src.lib.partition import TEST
 from src.lib.runner import run_jobs
-from src.s8_tables import Conn, load_inputs
+from src.s8_fedevade_triad import Conn, load_inputs
 
-STAGE = "sup_rq2"
+STAGE = "s9_without_correction"
 OUT = RESULTS / STAGE
 CELLS = OUT / "cells"
 METHODS_N = ["M1N", "M2N", "M3N"]
@@ -39,7 +39,7 @@ def plan_cells(specs, K):
 
 def run_cells(ck, cells, conn):
     miss = [c["cfg"]["ckpt"] for c in cells if not os.path.exists(c["cfg"]["ckpt"])]
-    if not ck.eq("all cell checkpoints present (s4/s5)", [], miss):
+    if not ck.eq("all cell checkpoints present (s6 K=5)", [], miss):
         return ["missing checkpoints"]
     base_all = np.isin(conn.lab, MAIN8) & conn.valid
     exp = {c["name"]: int((base_all & (conn.rs[c["fold"]] == TEST)).sum()) for c in cells}

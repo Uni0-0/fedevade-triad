@@ -1,6 +1,6 @@
 """Common paths for the paper's figure and table code.
 
-WORK     : work folder of a new experiment run (work/, i.e. V6_ROOT). Override with FEDEVADE_WORK.
+WORK     : work folder of a new experiment run (work/). Override with FEDEVADE_WORK.
 SHIPPED  : results of the paper's run, shipped with this repository (results/).
 RESULTS  : WORK/results when a new run exists there, otherwise SHIPPED.
 CELLS    : per-cell attack files (WORK only; about 20 GB, not shipped). Read by prepare/p1-p3.
@@ -15,9 +15,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent
 WORK = pathlib.Path(os.environ.get("FEDEVADE_WORK", REPO / "work"))
 SHIPPED = REPO / "results"
-RESULTS = WORK / "results" if (WORK / "results" / "s8" / "summary_all.csv").exists() else SHIPPED
-CELLS = WORK / "results" / "s8" / "cells"              # main search (M1~M3, M1F~M3F), one file set per cell
-RQ2 = RESULTS / "sup_rq2"                              # search without correction (M1N~M3N)
+RESULTS = WORK / "results" if (WORK / "results" / "s8_fedevade_triad" / "summary_all.csv").exists() else SHIPPED
+CELLS = WORK / "results" / "s8_fedevade_triad" / "cells"              # main search (M1~M3, M1F~M3F), one file set per cell
+RQ2 = RESULTS / "s9_without_correction"                              # search without correction (M1N~M3N)
 INPUTS = HERE / "inputs"
 OUTPUTS = HERE / "outputs"
 OUTPUTS.mkdir(exist_ok=True)

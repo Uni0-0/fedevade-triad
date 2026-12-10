@@ -40,7 +40,7 @@ for t in GRID:
 return None                                                           # evasion failed
 ```
 
-`correct(z)`, as in this code (`FlowRules.project` in `src/lib/rules2.py`):
+`correct(z)`, as in this code (`FlowRules.project` in `src/lib/flow_rules.py`):
 
 1. clip each controlled feature to `[min, max]` of the insider's training records of type `a`;
 2. round to non-negative integers;

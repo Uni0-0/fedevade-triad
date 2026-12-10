@@ -3,7 +3,7 @@
 Same target set as p1 (Bot targets that are indicator-retaining evasions under both M1 and M1F).
 Aggregation: per cell, median |x' - x| per feature -> mean over insiders of a fold -> mean ± SD over folds.
 Gives the numbers in Section 5.4 ("Fwd IAT Min: M1 509.9 μs, M1F 13.3 μs", MLP).
-Reads: WORK/results/s8/cells/<cell>_targets.csv and <cell>_samples.npz.
+Reads: WORK/results/s8_fedevade_triad/cells/<cell>_targets.csv and <cell>_samples.npz.
 """
 import numpy as np
 import pandas as pd

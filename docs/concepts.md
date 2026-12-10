@@ -173,4 +173,3 @@ Other words:
 | `GRID` | the 81 values of t |
 | coherence test, RF judge, `*_strict` | extra judges recorded in every cell but **not** used for the paper's metrics: a conformal test of whether a record still looks like its attack class, a random-forest attack classifier, and C2 with extra relations mined from data |
 | FedArtML, tabularbench, A2PM | published tools whose needed parts are in `src/lib/external/`: label-skew measurement, an independent checker for feature constraints (used to cross-check C2), and value ranges |
-| v4, v5, v6 (`V6_ROOT`, `reference_v4.json`) | internal version tags of the code base; they carry no meaning for the method |

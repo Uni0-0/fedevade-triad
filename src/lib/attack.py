@@ -1,5 +1,5 @@
 """One attack cell (environment x fold k x K x insider c): the FedEvade search and the TRIAD judgments.
-Stage s8 (main run) and sup_rq2 use the same code.
+Stages s8_fedevade_triad (main run) and s9_without_correction use the same code.
 
 Usage: python -m src.lib.attack '<json: {"env", "fold", "K", "client", "ckpt", "out_dir", "name",
        "methods" (optional), "part_dir" (optional, default "partitions")}>'"""
@@ -17,11 +17,11 @@ from src.lib.common import CKPT, REPO, RESULTS, _write_csv, write_json
 
 sys.path.insert(0, str(REPO / "src" / "lib" / "external"))
 
-from src.lib.rules3 import ALPHA, nn_dist
+from src.lib.coherence import ALPHA, nn_dist
 from src.lib.data import GROUPS, MAIN8, cond_name, load_features, load_meta, load_partition, load_scaler
 from src.lib.models import make_model, spec_name
 from src.lib.partition import TEST, TRAIN
-from src.lib.rules2 import TCP, FlowRules, local_range
+from src.lib.flow_rules import TCP, FlowRules, local_range
 from src.lib.train import THR
 
 GRID = np.concatenate([[0.0], np.geomspace(1e-5, 1.0, 80)])
@@ -73,14 +73,14 @@ def env_name(env):
 def model_ckpt(kind, spec, fold, env, K):
     env = parse_env(env)
     if env == "central":
-        return CKPT / "s4" / f"f{fold}_{spec_name(spec)}.pt"
+        return CKPT / "s5_model_selection" / f"f{fold}_{spec_name(spec)}.pt"
     tag = f"{kind}_f{fold}_{cond_name(env)}_K{K}"
     if isinstance(env, str) and env.startswith("q"):
-        stage = "s8"
+        stage = "s8_fedevade_triad"
     elif int(K) == 5:
-        stage = "s5"
+        stage = "s6_federated_training"
     elif int(K) in (10, 20, 40):
-        stage = "s6"
+        stage = "s7_institution_count"
     else:
         raise ValueError(f"no checkpoint location for K={K}")
     return CKPT / stage / f"{tag}_best.pt"
@@ -145,7 +145,7 @@ class Cell:
 
         self.shared_targets = bool(cfg.get("shared_targets", False))
 
-        inv = json.loads((RESULTS / "s3" / f"f{self.k}_invariants.json").read_text(encoding="utf-8"))["kept"]
+        inv = json.loads((RESULTS / "s4_consistency_rules" / f"f{self.k}_invariants.json").read_text(encoding="utf-8"))["kept"]
         self.d13 = bool(cfg.get("rules_d13", True))
         self.m1_goal = cfg.get("m1_goal", "port")
         assert self.m1_goal in ("port", "all_benign"), self.m1_goal
@@ -157,7 +157,7 @@ class Cell:
         main = None
         ck_path = cfg.get("ckpt")
         if not ck_path:
-            main = json.loads((RESULTS / "s5" / "main_model.json").read_text(encoding="utf-8"))
+            main = json.loads((RESULTS / "s6_federated_training" / "main_model.json").read_text(encoding="utf-8"))
             ck_path = model_ckpt(main["kind"], main["spec"], self.k, self.env, self.K)
         self.ckpt_path = str(ck_path)
         ck = torch.load(self.ckpt_path, map_location=self.dev)
@@ -172,10 +172,10 @@ class Cell:
         self.model.eval()
         self.ck_round = int(ck.get("round", ck.get("epoch", -1)))
 
-        self.cal = np.load(CKPT / "s3" / f"coherence_cal_f{self.k}.npz")
-        self.reliable = json.loads((RESULTS / "s3" / "coherence_reliable.json").read_text(encoding="utf-8"))
+        self.cal = np.load(CKPT / "s4_consistency_rules" / f"coherence_cal_f{self.k}.npz")
+        self.reliable = json.loads((RESULTS / "s4_consistency_rules" / "coherence_reliable.json").read_text(encoding="utf-8"))
         from joblib import load as jl_load
-        self.rf = jl_load(CKPT / "s3" / f"rf_f{self.k}.joblib")
+        self.rf = jl_load(CKPT / "s4_consistency_rules" / f"rf_f{self.k}.joblib")
         try:
             self.rf.set_params(n_jobs=int(os.environ.get("OMP_NUM_THREADS", "4")))
         except ValueError:
@@ -684,7 +684,7 @@ class Cell:
 def run_cell(cfg):
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     cell = Cell(cfg)
-    return cell.run(cfg.get("out_dir", str(RESULTS / "s8")), cfg["name"])
+    return cell.run(cfg.get("out_dir", str(RESULTS / "s8_fedevade_triad")), cfg["name"])
 
 
 if __name__ == "__main__":

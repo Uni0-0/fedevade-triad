@@ -4,7 +4,7 @@ Selection rule (fixed before plotting): MLP Bot targets in m1_m1f_v_pairs_l2.csv
 distance averaged over insiders) sorted by d(M1F, x) - d(M1, x); the targets at the 5th, 15th, ..., 95th percentiles.
 Values (12 sender-side features, raw units) come from the first insider (lowest index) of that fold holding the pair:
 original x (α), M1 stop point (β), M1F stop point (γ).
-Reads: inputs/m1_m1f_v_pairs_l2.csv (run p1 first) and WORK/results/s8/cells/<cell>_samples.npz.
+Reads: inputs/m1_m1f_v_pairs_l2.csv (run p1 first) and WORK/results/s8_fedevade_triad/cells/<cell>_samples.npz.
 """
 import numpy as np
 import pandas as pd

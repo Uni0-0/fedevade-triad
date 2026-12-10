@@ -1,4 +1,4 @@
-"""Stage s6: records the number of clients, K = 5."""
+"""Stage s7_institution_count: records the number of clients, K = 5."""
 import json
 
 import pandas as pd
@@ -12,8 +12,9 @@ from src.lib.train import THR, fold_data, metrics_from_pred, scores
 
 K, ROUNDS = 5, 200
 LATE = int(0.9 * ROUNDS)
-OUT = RESULTS / "s6"
-S5_OUT, S5_CK = RESULTS / "s5", CKPT / "s5"
+STAGE = "s7_institution_count"
+OUT = RESULTS / STAGE
+S5_OUT, S5_CK = RESULTS / "s6_federated_training", CKPT / "s6_federated_training"
 
 
 def tag(kind, k, cond):
@@ -21,14 +22,14 @@ def tag(kind, k, cond):
 
 
 def run():
-    ck = Checker("s6")
+    ck = Checker(STAGE)
     OUT.mkdir(parents=True, exist_ok=True)
     main = json.loads((S5_OUT / "main_model.json").read_text(encoding="utf-8"))
     kind, spec = main["kind"], main["spec"]
-    ck.note("S5 main model (input)", {"kind": kind, "model": spec_name(spec)})
+    ck.note("s6_federated_training main model (input)", {"kind": kind, "model": spec_name(spec)})
 
     need = [S5_OUT / f"{tag(kind, k, c)}_done.json" for k in range(FOLDS) for c in CONDITIONS]
-    ck.eq(f"S5 K=5 runs of main model present ({FOLDS * len(CONDITIONS)})", [], [p.name for p in need if not p.exists()])
+    ck.eq(f"s6_federated_training K=5 runs of main model present ({FOLDS * len(CONDITIONS)})", [], [p.name for p in need if not p.exists()])
     if not all(p.exists() for p in need):
         return ck.finish()
 
@@ -45,11 +46,11 @@ def run():
     t4 = pd.DataFrame({"val_f1_mean": g["val_f1"].mean(), "val_f1_sd": g["val_f1"].std(),
                        "best_round_mean": g["best_round"].mean(), "best_round_max": g["best_round"].max(),
                        "late_best_round_n": g["best_round"].apply(lambda s: int((s > LATE).sum()))})
-    st = pd.read_csv(RESULTS / "s2_partition_stats.csv")
+    st = pd.read_csv(RESULTS / "s3_folds" / "partition_stats.csv")
     st = st[(st["K"] == K) & st["cond"].isin([cond_name(c) for c in CONDITIONS])]
     s2cols = (["hellinger", "client_rows_min", "clients_benign_lt_1000", "targets_mean_all8"]
               + [f"targets_mean_{a}" for a in MAIN8] + [f"targets_zero_{a}" for a in MAIN8])
-    ck.eq("S2 stats rows for (K=5, cond, fold) used in table 4", len(CONDITIONS) * FOLDS, len(st))
+    ck.eq("s3_folds stats rows for (K=5, cond, fold)", len(CONDITIONS) * FOLDS, len(st))
     t4 = t4.join(st.groupby(["K", "cond"])[s2cols].mean()).reset_index()
     t4.to_csv(OUT / "table4.csv", index=False)
     print("table 4 K=5 (mean over 5 folds):\n" + t4.set_index(["K", "cond"]).T.round(4).to_string(), flush=True)

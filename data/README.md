@@ -27,6 +27,6 @@ data/
 Check them before a long run (Linux/macOS: `sha256sum data/raw/*`; Windows PowerShell:
 `Get-FileHash data\raw\*`).
 
-Stage `s0` copies the files from `data/raw/` (or the folder in `V6_RAW`, or `reproduce.py --raw DIR`) into
-`work/data/raw/` and checks the sizes and the hash of `dataset.zip` against `configs/reference_v4.json`. Stage `s1`
+Stage `s1` copies the files from `data/raw/` (or the folder in `FEDEVADE_RAW`, or `reproduce.py --raw DIR`) into
+`work/data/raw/` and checks the sizes and the hash of `dataset.zip` against `configs/reference_data.json`. Stage `s2`
 checks the row and label counts after cleaning against the same file (2,097,099 flows).

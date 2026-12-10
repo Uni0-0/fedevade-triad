@@ -9,15 +9,15 @@ from src.lib.common import REPO, ROOT
 sys.path.insert(0, str(REPO / "src" / "lib" / "external"))
 
 STAGES = {
-    "s0": "src.s0_prepare",
-    "s1": "src.s1_clean",
-    "s2": "src.s2_split",
-    "s3": "src.s3_rulers",
-    "s4": "src.s4_central",
-    "s5": "src.s5_fl_model",
-    "s6": "src.s6_fl_k",
-    "s8": "src.s8_tables",
-    "sup_rq2": "src.sup_rq2",
+    "s1_raw_data": "src.s1_raw_data",
+    "s2_cleaning": "src.s2_cleaning",
+    "s3_folds": "src.s3_folds",
+    "s4_consistency_rules": "src.s4_consistency_rules",
+    "s5_model_selection": "src.s5_model_selection",
+    "s6_federated_training": "src.s6_federated_training",
+    "s7_institution_count": "src.s7_institution_count",
+    "s8_fedevade_triad": "src.s8_fedevade_triad",
+    "s9_without_correction": "src.s9_without_correction",
 }
 
 
@@ -26,7 +26,7 @@ def main(cfg_path):
     cfg = json.loads(open(cfg_path, encoding="utf-8-sig").read())
 
     print("config:", json.dumps(cfg, ensure_ascii=False))
-    print(f"python={platform.python_version()} V6_ROOT={ROOT}")
+    print(f"python={platform.python_version()} FEDEVADE_WORK={ROOT}")
 
     total_fail = 0
 

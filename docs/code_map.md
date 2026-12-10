@@ -8,7 +8,7 @@ the file (for example `def search` in `src/lib/attack.py`).
 | Paper | Code | Notes |
 |---|---|---|
 | global model f, score, threshold τ = 0.5 | `Cell.probs` in `src/lib/attack.py`; `THR` in `src/lib/train.py` | input transform `Cell.to_in`: `log1p`, then the fold's scaler |
-| the insider's data | `Cell.__init__`: `self.own = partition == client` | the client partition comes from stage s2 |
+| the insider's data | `Cell.__init__`: `self.own = partition == client` | the institution partition comes from stage s3_folds |
 | targets T | `Cell.run`: `te_idx`, `caught = p0 >= THR` | test records of the attack that f detects; shared by all insiders (`shared_targets`) |
 | sender-side features A (12) | `SENDER12` in `src/lib/data.py`; `self.A` | the only features the search moves |
 | distance for "closest" | `Cell.to_in_A`, `Cell.nearest` | Euclidean distance on the 12 features after the model's scaling |
@@ -19,18 +19,18 @@ the file (for example `def search` in `src/lib/attack.py`).
 | M2F, M3F | `Cell.nearest_functional` | nearest among the candidates that follow the indicator rules |
 | M1N-M3N (correction off) | `NOREPAIR`, `NOREPAIR_BASE`; `search(..., repair=False)` | same target points as M1-M3 |
 | line search over 81 values of t | `GRID`, `Cell.search` | stops at the first t that passes C1 and C2 |
-| clip to range, round, correction | `FlowRules.project` → `FlowRules.fix_relations`, `FlowRules.recompute_B` in `src/lib/rules2.py` | the 14 derived features are recomputed in `recompute_B` |
-| value range of each attack | `local_range` in `src/lib/rules2.py`, called in `Cell.run` | min/max of the insider's training records of that attack (checked against A2PM) |
+| clip to range, round, correction | `FlowRules.project` → `FlowRules.fix_relations`, `FlowRules.recompute_B` in `src/lib/flow_rules.py` | the 14 derived features are recomputed in `recompute_B` |
+| value range of each attack | `local_range` in `src/lib/flow_rules.py`, called in `Cell.run` | min/max of the insider's training records of that attack (checked against A2PM) |
 
 ## 2. TRIAD (paper section 4)
 
 | Paper | Code | Notes |
 |---|---|---|
 | C1 passing the model | `Cell.search`: `self.probs(X) < THR` | |
-| C2 flow-feature consistency | `FlowRules.ruler` in `src/lib/rules2.py` | returns **four** flags, see the warning below |
+| C2 flow-feature consistency | `FlowRules.ruler` in `src/lib/flow_rules.py` | returns **four** flags, see the warning below |
 | Table 1 rules R1-R30, TCP, bounds (full list: `rules.md`) | `FlowRules.relation_checks` | `DUR_MAX = 120e6` μs, `PKT_MAX = 65535` |
 | derived-feature formulas | `FlowRules.derived_ok`, `FlowRules.recompute_B` | |
-| C2 rules checked on real flows | `fixed_rule_table`, `mutation_test` in `src/s3_rulers.py` | every real flow must pass; broken flows must fail |
+| C2 rules checked on real flows | `fixed_rule_table`, `mutation_test` in `src/s4_consistency_rules.py` | every real flow must pass; broken flows must fail |
 | C2 cross-check with tabularbench | `FlowRules.tb_constraints`, `tb_checker` | agreement recorded as `tb_agree` / `tb_n` |
 | C3 indicator rules F1-F6 | `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py` | attack groups: `GROUPS` in `src/lib/data.py` |
 | F5 minimum rate | `Cell.run`: `rmin` | from all clients' training records of the fold, not only the insider's |
@@ -79,13 +79,13 @@ returns `I0`, `I1`, ...; those are not part of the paper's C2.
 | AS = \|E\| / \|T\| (Table 3) | `paper/tables.py`: `success / caught` |
 | RES = \|V\| / \|E\| (Table 5, C3 passed) | `paper/tables.py`: `true_success / success` |
 | joint rate \|V\| / \|T\| (Table 5, C1-C3 passed) | `paper/tables.py`: `true_success / caught` |
-| CVR = \|P \ E\| / \|P\| (Table 4) | `paper/tables.py`: `inv_c4 / passed` for M1N-M3N. Without correction only `c4` can fail (`src/sup_rq2.py` checks that `inv_c2`, `inv_c3` and `inv_range` are 0), so this equals `invalid / passed` |
+| CVR = \|P \ E\| / \|P\| (Table 4) | `paper/tables.py`: `inv_c4 / passed` for M1N-M3N. Without correction only `c4` can fail (`src/s9_without_correction.py` checks that `inv_c2`, `inv_c3` and `inv_range` are 0), so this equals `invalid / passed` |
 | per-insider → per-fold mean → mean ± SD over folds | `fold_means` and `rate` in `paper/tables.py`. Cells with a zero denominator are left out |
 | "Total (8 attacks)": add counts first, then divide | `runs` in `paper/tables.py` (`TOTAL`) |
 
-## 4. Columns of `results/s8/summary_all.csv`
+## 4. Columns of `results/s8_fedevade_triad/summary_all.csv`
 
-One row per cell × attack × method (13,440 rows). `results/sup_rq2/summary_all.csv` has the same columns.
+One row per cell × attack × method (13,440 rows). `results/s9_without_correction/summary_all.csv` has the same columns.
 
 Identifying columns:
 
@@ -123,8 +123,8 @@ Recorded but **not used in the paper**:
 
 | Columns | What they are |
 |---|---|
-| `*_strict` | the same search judged with extra mined invariants (`results/s3/f*_invariants.json`) |
-| `coh76_ok`, `coh12_ok`, `reliable76`, `reliable12` | conformal coherence test (`src/lib/rules3.py`) |
+| `*_strict` | the same search judged with extra mined invariants (`results/s4_consistency_rules/f*_invariants.json`) |
+| `coh76_ok`, `coh12_ok`, `reliable76`, `reliable12` | conformal coherence test (`src/lib/coherence.py`) |
 | `evasion_rate`, `true_rate`, `det_*` | pooled rates of this row (the paper averages per insider and fold instead) |
 | `t_median`, `l2_median`, `l0_median` | median step t, L2 and L0 change of the successes |
 | `tb_n`, `tb_agree` | agreement of C2 with tabularbench's checker |
@@ -134,11 +134,11 @@ Recorded but **not used in the paper**:
 
 | Paper | Code |
 |---|---|
-| cleaning, labels (5.1.1) | `src/s1_clean.py` |
-| attack selection (≥ 500 valid connections) | `MIN_VALID` in `src/s2_split.py` |
+| cleaning, labels (5.1.1) | `src/s2_cleaning.py` |
+| attack selection (≥ 500 valid connections) | `MIN_VALID` in `src/s3_folds.py` |
 | connection-level 5-fold split | `src/lib/partition.py` |
-| IID / Dirichlet client partitions | `src/lib/partition.py`, `src/s2_split.py` |
+| IID / Dirichlet client partitions | `src/lib/partition.py`, `src/s3_folds.py` |
 | MLP and 1D-CNN | `make_mlp`, `CNN1D`, `make_model` in `src/lib/models.py` |
-| central candidates, choice by validation F1 | `src/s4_central.py` (`MLP_SPECS`, `CNN_SPECS`) |
-| FedAvg, 200 rounds, best validation loss | `src/lib/fl_worker.py`, `src/s5_fl_model.py` |
+| central candidates, choice by validation F1 | `src/s5_model_selection.py` (`MLP_SPECS`, `CNN_SPECS`) |
+| FedAvg, 200 rounds, best validation loss | `src/lib/fl_worker.py`, `src/s6_federated_training.py` |
 | deterministic training | `src/lib/train.py` |

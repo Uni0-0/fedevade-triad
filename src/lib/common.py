@@ -7,7 +7,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 
-ROOT = Path(os.environ.get("V6_ROOT", str(REPO / "work")))
+ROOT = Path(os.environ.get("FEDEVADE_WORK", str(REPO / "work")))
 
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
@@ -17,7 +17,7 @@ RESULTS = ROOT / "results"
 
 
 def load_reference():
-    text = (REPO / "configs" / "reference_v4.json").read_text(encoding="utf-8")
+    text = (REPO / "configs" / "reference_data.json").read_text(encoding="utf-8")
     return json.loads(text)
 
 

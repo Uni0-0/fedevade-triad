@@ -76,12 +76,12 @@ fedevade-triad/
 │   ├── code_map.md         where each part of the paper is in the code, and what the output columns mean
 │   └── reimplementation.md how to re-implement FedEvade and TRIAD, with pseudocode
 │
-├── src/                    the experiment (stages s0-s6, s8 and sup_rq2), see src/README.md
+├── src/                    the experiment: nine stages s1-s9, one file each, see src/README.md
 ├── configs/                which stages to run, and the expected sizes and hashes of the dataset
 ├── data/                   put the CIC-IDS2017 files here (not included), see data/README.md
 │
-├── checkpoints/            trained models, judges and input scalers from the paper's run (19 MB)
-├── results/                results of the paper's run, and Tables 3-5 (tables_iid.md), see results/README.md
+├── checkpoints/            trained models, judges and input scalers from the paper's run, one folder per stage (19 MB)
+├── results/                results of the paper's run, one folder per stage, and Tables 3-5 (tables_iid.md)
 ├── paper/                  code that turns results into the paper's figures and tables, see paper/README.md
 │
 └── work/                   created when you run the experiment: your own data, models and results (not in git)
@@ -98,7 +98,7 @@ Where to look for what:
 | find the code for M1, the line search, C2, C3, AS, ... | `docs/code_map.md` |
 | re-implement it on my own data or model | `docs/reimplementation.md` |
 | know what a column in `summary_all.csv` means | `docs/code_map.md`, section 4 |
-| read the attack code itself | `src/lib/attack.py` (search and checks), `src/lib/rules2.py` (C2 rules) |
+| read the attack code itself | `src/lib/attack.py` (search and checks), `src/lib/flow_rules.py` (C2 rules) |
 
 ---
 
@@ -127,9 +127,9 @@ Good to know:
   byte-identical to the one used in the paper.
 - Level 4 retrains the models. GPU training is not bit-exact across machines and library versions, so small `DIFF`s
   are expected there.
-- `src/s8_tables.py` and `src/sup_rq2.py` assume 2 GPUs (`SLOTS = [0, 0, 1, 1]`, two jobs per GPU). Edit that line
-  for another number of GPUs.
-- Stage `s2` always reports two failed checks: two features have zero variance in the training part of folds 2 and
+- `src/s8_fedevade_triad.py` and `src/s9_without_correction.py` assume 2 GPUs (`SLOTS = [0, 0, 1, 1]`, two jobs per
+  GPU). Edit that line for another number of GPUs.
+- Stage `s3_folds` always reports two failed checks: two features have zero variance in the training part of folds 2 and
   4. They were reviewed when the split was built; `reproduce.py` accepts exactly these two.
 - Levels 3 and 4 were not run end to end with `reproduce.py` itself (it was written on a machine without a GPU);
   they call the same stages that produced the paper's results.
@@ -144,15 +144,17 @@ Good to know:
 | Paper item | Produced by | Checked by |
 |---|---|---|
 | Figure 1 (overview) | hand-drawn | – |
-| Table 1 (49 C2 rules; full list in `docs/rules.md`) | `src/lib/rules2.py` (`FlowRules`); checked on real flows in `src/s3_rulers.py` | – |
+| Table 1 (49 C2 rules; full list in `docs/rules.md`) | `src/lib/flow_rules.py` (`FlowRules`); checked on real flows in stage `s4_consistency_rules` | – |
 | Table 2 (F1-F6 per attack group) | `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py` | – |
-| Table 3 (AS, RQ1) | stage `s8` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
-| Table 4 (CVR of M1N-M3N, RQ2) | stage `sup_rq2` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
-| Table 5 (RES and C1-C3 passed, RQ3) | stage `s8` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| Table 3 (AS, RQ1) | stage `s8_fedevade_triad` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| Table 4 (CVR of M1N-M3N, RQ2) | stage `s9_without_correction` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| Table 5 (RES and C1-C3 passed, RQ3) | stage `s8_fedevade_triad` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
 | per-attack values of M2, M3, M2F, M3F (promised in the paper) | `results/tables_iid.md`, section "Per-attack values for every target point" | `reproduce.py tables` |
 | Figure 2 (AS and RES of M1) | `paper/figures/fig2_as_res.py` | `reproduce.py figures` |
 | Figures 3-4 (Bot case study) | `paper/figures/fig3_bot_scatter.py`, `fig4_bot_10targets.py` | `reproduce.py figures` |
-| Section 5.1.2 (model choice; test F1 and false positive rate) | stages `s4`, `s5` (`results/s4/selected.json`, `results/s5/main_model.json`; test scores per fold in `results/s5/table3_fl_by_fold.csv`, IID rows: mean and sample SD of `test_f1`, mean of `test_fpr`) | – |
+| Section 5.1.1 (8 attacks with at least 500 valid connections; PortScan 147) | stage `s3_folds` → `results/s3_folds/data_composition.csv` | – |
+| Section 5.1.2 (model choice) | stage `s5_model_selection` → `results/s5_model_selection/selected.json` | – |
+| Section 5.1.2 (test F1 and false positive rate) | stage `s6_federated_training` → `results/s6_federated_training/test_scores_by_fold.csv` (IID rows: mean and sample SD of `test_f1`, mean of `test_fpr`) | – |
 
 ---
 
@@ -162,5 +164,5 @@ Good to know:
 - `src/lib/external/` contains the needed parts of FedArtML, tabularbench and A2PM (all MIT), with their licenses;
   see its README.
 - Some log messages of the experiment are in Korean.
-- Not included: the dataset, the cleaned and split data, and the per-cell attack files of `s8` (about 20 GB). The
+- Not included: the dataset, the cleaned and split data, and the per-cell attack files of `s8_fedevade_triad` (about 20 GB). The
   values that Figures 3-4 need from those files are in `paper/inputs/`.

@@ -1,4 +1,4 @@
-"""Stage s1: merge the five days, clean and label (-> data/interim/cleaned.pkl)."""
+"""Stage s2_cleaning: merge the five days, clean and label (-> data/interim/cleaned.pkl)."""
 import os
 from pathlib import Path
 
@@ -46,8 +46,8 @@ def clean(df, ck):
 
 
 def run():
-    ref = load_reference()["s1"]
-    ck = Checker("s1")
+    ref = load_reference()["s2_cleaning"]
+    ck = Checker("s2_cleaning")
 
     merged = merge()
     ck.eq("merged rows", ref["merged_rows"], len(merged))
@@ -66,16 +66,16 @@ def run():
     tmp.replace(out)
     print(f"saved {out}")
 
-    v4_path = Path(os.environ.get("V6_V4_CLEANED", ref["v4_cleaned"]))
-    if v4_path.exists():
-        v4 = pd.read_pickle(v4_path)
-        ck.eq("same shape as v4 cleaned.pkl", list(v4.shape), list(df.shape))
-        ck.eq("same columns as v4", list(v4.columns), list(df.columns))
-        ck.eq("same dtypes as v4", [str(t) for t in v4.dtypes], [str(t) for t in df.dtypes])
-        ck.true("identical values to v4 cleaned.pkl", v4.reset_index(drop=True).equals(df))
-        del v4
+    ref_path = Path(os.environ.get("FEDEVADE_CLEANED_REFERENCE", ref["cleaned_reference"]))
+    if ref_path.exists():
+        old = pd.read_pickle(ref_path)
+        ck.eq("same shape as the reference cleaned.pkl", list(old.shape), list(df.shape))
+        ck.eq("same columns as the reference", list(old.columns), list(df.columns))
+        ck.eq("same dtypes as the reference", [str(t) for t in old.dtypes], [str(t) for t in df.dtypes])
+        ck.true("identical values to the reference cleaned.pkl", old.reset_index(drop=True).equals(df))
+        del old
     else:
-        ck.note("v4 cleaned.pkl comparison skipped (file not on this server)", str(v4_path))
+        ck.note("reference cleaned.pkl comparison skipped (file not on this machine)", str(ref_path))
 
     counts = df["Label"].value_counts()
     print("label counts:\n" + counts.to_string())

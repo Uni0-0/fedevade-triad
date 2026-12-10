@@ -1,0 +1,15 @@
+label,rows,shell,contra,valid,valid_per_insider_K10_iid,included,group,nonfunctional,tcp_rows
+PortScan,159023,158876,76314,147,2.94,False,,False,159019
+DoS Hulk,158281,0,0,158281,3165.62,True,volumetric-DoS,True,158281
+DDoS,95098,0,0,95098,1901.9599999999998,True,volumetric-DoS,False,95098
+DoS GoldenEye,7562,0,0,7562,151.24,True,volumetric-DoS,False,7562
+DoS slowloris,4001,0,0,4001,80.02000000000001,True,slow-DoS,False,4001
+FTP-Patator,3969,0,0,3969,79.38,True,brute-force,False,3969
+SSH-Patator,2978,0,0,2978,59.56,True,brute-force,False,2978
+DoS Slowhttptest,1742,0,0,1742,34.839999999999996,True,slow-DoS,False,1742
+Bot,738,0,0,738,14.76,True,botnet,False,738
+Web Attack - Brute Force,151,0,0,151,3.02,False,,False,151
+Infiltration,31,0,0,31,0.62,False,,False,31
+Web Attack - XSS,27,0,0,27,0.54,False,,False,27
+Web Attack - Sql Injection,12,0,0,12,0.24,False,,False,12
+Heartbleed,7,0,0,7,0.13999999999999999,False,,False,7

@@ -1,4 +1,4 @@
-"""Stage s5: federated MLP vs 1D-CNN (K = 5) and the choice of the main model."""
+"""Stage s6_federated_training: federated MLP vs 1D-CNN (K = 5) and the choice of the main model."""
 import json
 
 import numpy as np
@@ -13,7 +13,8 @@ from src.lib.runner import run_jobs
 from src.lib.train import THR, fold_data, metrics_from_pred, scores
 
 K, ROUNDS = 5, 200
-OUT, CK = RESULTS / "s5", CKPT / "s5"
+STAGE = "s6_federated_training"
+OUT, CK = RESULTS / STAGE, CKPT / STAGE
 SLOTS = [0, 1]
 TIMEOUT = 4 * 3600
 LATE = int(0.9 * ROUNDS)
@@ -24,17 +25,17 @@ def tag(kind, k, cond, rep=False):
 
 
 def run():
-    ck = Checker("s5")
+    ck = Checker(STAGE)
     OUT.mkdir(parents=True, exist_ok=True)
-    sel = json.loads((RESULTS / "s4" / "selected.json").read_text(encoding="utf-8"))
+    sel = json.loads((RESULTS / "s5_model_selection" / "selected.json").read_text(encoding="utf-8"))
     specs = sel["specs"]
-    ck.note("S4 selected (input)", {k: spec_name(v) for k, v in specs.items()})
+    ck.note("s5_model_selection selected (input)", {k: spec_name(v) for k, v in specs.items()})
     items = [(kind, k, c, False) for kind in ("mlp", "cnn") for k in range(FOLDS) for c in CONDITIONS]
     items += [("mlp", 0, 0.5, True), ("cnn", 0, 0.5, True)]
     jobs = []
     for kind, k, c, rep in items:
         t = tag(kind, k, c, rep)
-        cfg = {"spec": specs[kind], "fold": k, "cond": c, "K": K, "rounds": ROUNDS, "tag": t, "out": "s5"}
+        cfg = {"spec": specs[kind], "fold": k, "cond": c, "K": K, "rounds": ROUNDS, "tag": t, "out": STAGE}
         jobs.append({"name": t, "done": OUT / f"{t}_done.json", "log": OUT / "logs" / f"{t}.log",
                      "args": ["-m", "src.lib.fl_worker", json.dumps(cfg)]})
     failed = run_jobs(jobs, SLOTS, TIMEOUT, retries=1, threads=8, poll_s=20)
@@ -91,7 +92,7 @@ def run():
                              "late_best_round": cpt["round"] > LATE, **{"test_" + a: b for a, b in m.items()}})
         print(f"fold {k} test metrics done", flush=True)
     t3 = pd.DataFrame(rows)
-    t3.to_csv(OUT / "table3_fl_by_fold.csv", index=False)
+    t3.to_csv(OUT / "test_scores_by_fold.csv", index=False)
     cols = ["best_round", "test_f1", "test_precision", "test_recall", "test_fpr", "test_mcc"] + [f"test_detect_{a}" for a in MAIN8]
     print("table 3 federated (test, mean over 5 folds):\n" + t3.groupby(["kind", "cond"])[cols].mean().T.round(4).to_string(),
           flush=True)

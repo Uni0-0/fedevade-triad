@@ -1,21 +1,22 @@
 """One entry point for reproducing the paper's results.
 
     python reproduce.py figures   Figures 2-4 from the shipped inputs; checks the PNGs against the paper's (CPU, ~1 min)
-    python reproduce.py tables    Tables 3-5 from the shipped s8 / sup_rq2 summaries; checks them (CPU, seconds)
-    python reproduce.py attack    rebuild the data split (s0-s2) from data/raw, then rerun the attack (s8, sup_rq2) with
+    python reproduce.py tables    Tables 3-5 from the shipped s8 / s9 summaries; checks them (CPU, seconds)
+    python reproduce.py attack    rebuild the data split (s1-s3) from data/raw, then rerun the attack (s8, s9) with
                                   the shipped models, then verify (GPU, many hours)
-    python reproduce.py full      everything from data/raw (s0-s6, s8, sup_rq2), then verify (GPU, days)
+    python reproduce.py full      everything from data/raw (s1-s9), then verify (GPU, days)
     python reproduce.py verify    compare a finished run in the work folder with the shipped results
 
 Options:
     --work DIR    work folder of the experiment (default: work/)
     --raw DIR     folder with the CIC-IDS2017 files (default: data/raw; see data/README.md)
-    --no-rq2      attack / full: skip sup_rq2 (Table 4)
+    --no-rq2      attack / full: skip s9_without_correction (Table 4)
     --dry-run     attack / full: print what would run, run nothing
 
 Every check prints MATCH or DIFF; the exit code is 0 only if all checks match.
 attack and full were not run end to end with this script (no GPU where it was written); the stages they call are the
-ones that produced the paper's results. src/s8_tables.py and src/sup_rq2.py spread the cells over 2 GPUs (SLOTS).
+ones that produced the paper's results. src/s8_fedevade_triad.py and src/s9_without_correction.py spread the cells over
+2 GPUs (SLOTS).
 """
 import argparse
 import hashlib
@@ -42,11 +43,12 @@ EXPECTED_PNG = {
 FIGURE_VERSIONS = {"numpy": "2.5.4", "pandas": "3.1.1", "matplotlib": "3.11.2"}
 
 # Check failures that are expected in every run (features with zero variance in the training part of folds 2 and 4).
-KNOWN_FAILURES = {("s2", "f2 zero-std features in train"), ("s2", "f4 zero-std features in train")}
+KNOWN_FAILURES = {("s3_folds", "f2 zero-std features in train"), ("s3_folds", "f4 zero-std features in train")}
 
 # Outputs of the paper's run that the attack level reuses instead of retraining.
-REUSE_CKPT = ["s3", "s4", "s5"]
-REUSE_RESULTS = ["s3", "s4", "s5", "s6", "s2_partition_stats.csv"]
+REUSE_CKPT = ["s4_consistency_rules", "s5_model_selection", "s6_federated_training"]
+REUSE_RESULTS = ["s4_consistency_rules", "s5_model_selection", "s6_federated_training", "s7_institution_count",
+                 "s3_folds/partition_stats.csv"]
 
 RESULTS_LOG = []
 
@@ -117,15 +119,15 @@ def tables(results_dir):
 
 def verify(work):
     res = work / "results"
-    for rel in ["s8/summary_all.csv", "sup_rq2/summary_all.csv"]:
+    for rel in ["s8_fedevade_triad/summary_all.csv", "s9_without_correction/summary_all.csv"]:
         if (res / rel).exists():
             ok, detail = same_csv(res / rel, SHIPPED_RESULTS / rel)
             report(f"{rel} vs shipped", ok, detail)
         else:
             print(f"skip   {rel} (not in {res})")
-    if (res / "s8" / "summary_all.csv").exists():
+    if (res / "s8_fedevade_triad" / "summary_all.csv").exists():
         tables(res)
-    if (res / "s8" / "cells").exists():
+    if (res / "s8_fedevade_triad" / "cells").exists():
         rc = run([sys.executable, "make_all.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
         report("figure inputs rebuilt from s8/cells (make_all.py --check)", rc == 0)
 
@@ -143,17 +145,18 @@ def stage_failures(work, stages):
 
 
 def experiment(level, work, raw, rq2, dry):
-    ref = json.loads((REPO / "configs" / "reference_v4.json").read_text(encoding="utf-8"))["s0"]
+    ref = json.loads((REPO / "configs" / "reference_data.json").read_text(encoding="utf-8"))["s1_raw_data"]
     need = ["dataset.zip"] + sorted(ref["csv_bytes"])
     missing = [n for n in need if not (raw / n).exists()]
     if missing and not dry:
         sys.exit(f"missing in {raw}: {missing} (see data/README.md)")
     if level == "attack":
-        stages = ["s0", "s1", "s2", "s8"]
+        stages = ["s1_raw_data", "s2_cleaning", "s3_folds", "s8_fedevade_triad"]
     else:
-        stages = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s8"]
+        stages = ["s1_raw_data", "s2_cleaning", "s3_folds", "s4_consistency_rules", "s5_model_selection",
+                  "s6_federated_training", "s7_institution_count", "s8_fedevade_triad"]
     if rq2:
-        stages.append("sup_rq2")
+        stages.append("s9_without_correction")
     print(f"level {level}: stages {stages}\n  work = {work}\n  raw  = {raw}", flush=True)
     if level == "attack":
         print(f"  reuse the shipped checkpoints/ {REUSE_CKPT} and results/ {REUSE_RESULTS}")
@@ -169,10 +172,10 @@ def experiment(level, work, raw, rq2, dry):
             shutil.copytree(src, dst, dirs_exist_ok=True) if src.is_dir() else shutil.copy2(src, dst)
     cfg = work / f"reproduce_{level}.json"
     cfg.write_text(json.dumps({"stages": stages}), encoding="utf-8")
-    env = {"V6_ROOT": str(work), "V6_RAW": str(raw), "PYTHONPATH": str(REPO), "PYTHONHASHSEED": "0"}
+    env = {"FEDEVADE_WORK": str(work), "FEDEVADE_RAW": str(raw), "PYTHONPATH": str(REPO), "PYTHONHASHSEED": "0"}
     run([sys.executable, "-u", "-m", "src.main", cfg], work, env, check=False)   # exit 1 is expected (known s2 checks)
     bad = stage_failures(work, stages)
-    report("stage checks (apart from the 2 known s2 checks)", not bad, "; ".join(bad[:5]))
+    report("stage checks (apart from the 2 known s3_folds checks)", not bad, "; ".join(bad[:5]))
     if level == "full":
         print("note: retraining is not bit-exact across GPUs and library versions; small DIFFs are expected below")
     verify(work)
