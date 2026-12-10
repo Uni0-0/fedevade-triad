@@ -1,6 +1,6 @@
 """One federated training run (model, fold, partition condition, K): Flower (flwr) FedAvg simulation.
 
-Usage: python -m src.lib.fl_worker '<json: {"spec": ..., "fold": k, "cond": "iid"|0.5|0.1, "K": 5, "rounds": 200,
+Usage: python -m src.lib.federated_worker '<json: {"spec": ..., "fold": k, "cond": "iid"|0.5|0.1, "K": 5, "rounds": 200,
        "tag": "...", "out": "s6_federated_training", "part_dir": "partitions" (optional)}>'"""
 import json
 import os

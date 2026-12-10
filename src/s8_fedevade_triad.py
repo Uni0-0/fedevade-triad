@@ -45,7 +45,7 @@ class Conn:
 
 
 def load_inputs(ck):
-    sel = json.loads((RESULTS / "s5_model_selection" / "selected.json").read_text(encoding="utf-8"))
+    sel = json.loads((RESULTS / "s5_model_selection" / "selected_models.json").read_text(encoding="utf-8"))
     specs = sel["specs"]                                # {"mlp": {...}, "cnn": {...}}
     K = int(json.loads((RESULTS / "s7_institution_count" / "selected_K.json").read_text(encoding="utf-8"))["K"])
     ck.note("both models and K (inputs)", {k: spec_name(v) for k, v in specs.items()} | {"K": K})

@@ -1,10 +1,9 @@
 """Figure 4: ten MLP Bot targets, twelve sender-side features in raw units: original x (α), M1 result (β), M1F result (γ).
 
 Targets: 5th, 15th, ..., 95th percentile of d(M1F, x) - d(M1, x) among the MLP Bot targets of Figure 3(a)
-(selection and values made by prepare/p3_bot_10targets.py). Panels whose values span more than two orders of
-magnitude use a log y-axis. Also prints the Section 5.4 numbers on Fwd IAT Min from inputs/bot_feature_abs_change.csv.
-Input: inputs/bot_10targets_mlp_values.csv, inputs/bot_feature_abs_change.csv.
-Output: outputs/fig4_bot_10targets_mlp.png.
+(selection and values made by prepare/fig4_targets.py). Panels whose values span more than two orders of
+magnitude use a log y-axis. Also prints the Section 5.4 numbers on Fwd IAT Min from inputs/fig4_change.csv.
+Input: inputs/fig4_values.csv, inputs/fig4_change.csv. Output: outputs/fig4.png.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -14,16 +13,16 @@ from matplotlib.lines import Line2D
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from paths import FEATS, INPUTS, OUTPUTS, UNIT
-from figstyle import PALETTE, save, use_style
+from style import PALETTE, save, use_style
 
 STYLE = {"α original x": dict(marker="D", color="black", ms=2.8, lw=0.8, ls="-"),
          "β M1": dict(marker="o", color="#8C8C8C", ms=2.8, lw=0.8, ls="--"),
          "γ M1F": dict(marker="s", color=PALETTE["blue"], ms=2.6, lw=0.8, ls="-")}
 
 use_style()
-V = pd.read_csv(INPUTS / "bot_10targets_mlp_values.csv")
+V = pd.read_csv(INPUTS / "fig4_values.csv")
 fig, axes = plt.subplots(3, 4, figsize=(7.0, 0.92 * 3 + 0.32), sharex=True)
 x = np.arange(1, 11)
 for ax, n in zip(axes.flat, FEATS):
@@ -45,8 +44,8 @@ for ax in axes[:, 0]:
 handles = [Line2D([], [], **st, label=lab) for lab, st in STYLE.items()]
 fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 1.0))
 fig.subplots_adjust(left=0.07, right=0.99, top=0.89, bottom=0.12, wspace=0.38, hspace=0.62)
-save(fig, str(OUTPUTS / "fig4_bot_10targets_mlp"), formats=("png",))
+save(fig, str(OUTPUTS / "fig4"), formats=("png",))
 
-C = pd.read_csv(INPUTS / "bot_feature_abs_change.csv").set_index("feature")
+C = pd.read_csv(INPUTS / "fig4_change.csv").set_index("feature")
 r = C.loc["Fwd IAT Min"]
 print(f"Fwd IAT Min |x' - x| (MLP, insider-median, fold mean): M1 {r['MLP M1 mean']:.1f} μs, M1F {r['MLP M1F mean']:.1f} μs")

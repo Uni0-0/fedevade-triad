@@ -1,4 +1,4 @@
-"""inputs/bot_feature_abs_change.csv: per-feature change |x' - x| (raw units) of Bot, M1 vs M1F.
+"""inputs/fig4_change.csv: per-feature change |x' - x| (raw units) of Bot, M1 vs M1F.
 
 Same target set as p1 (Bot targets that are indicator-retaining evasions under both M1 and M1F).
 Aggregation: per cell, median |x' - x| per feature -> mean over insiders of a fold -> mean ± SD over folds.
@@ -41,5 +41,5 @@ for n in FEATS:
             r[f"{label} {meth} mean"], r[f"{label} {meth} sd"], r[f"{label} n_folds"] = fold.mean(), fold.std(ddof=1), len(fold)
     rows.append(r)
 T = pd.DataFrame(rows)
-T.to_csv(out_dir() / "bot_feature_abs_change.csv", index=False)
+T.to_csv(out_dir() / "fig4_change.csv", index=False)
 print(T[["feature", "MLP M1 mean", "MLP M1F mean"]].to_string(index=False))

@@ -1,10 +1,10 @@
-"""inputs/bot_10targets_mlp_selection.csv and bot_10targets_mlp_values.csv: the ten Bot targets of Figure 4.
+"""inputs/fig4_targets.csv and fig4_values.csv: the ten Bot targets of Figure 4.
 
-Selection rule (fixed before plotting): MLP Bot targets in m1_m1f_v_pairs_l2.csv (one row per (fold, target),
+Selection rule (fixed before plotting): MLP Bot targets in fig3_distances.csv (one row per (fold, target),
 distance averaged over insiders) sorted by d(M1F, x) - d(M1, x); the targets at the 5th, 15th, ..., 95th percentiles.
 Values (12 sender-side features, raw units) come from the first insider (lowest index) of that fold holding the pair:
 original x (α), M1 stop point (β), M1F stop point (γ).
-Reads: inputs/m1_m1f_v_pairs_l2.csv (run p1 first) and WORK/results/s8_fedevade_triad/cells/<cell>_samples.npz.
+Reads: inputs/fig3_distances.csv (run fig3_distances.py first) and WORK/results/s8_fedevade_triad/cells/<cell>_samples.npz.
 """
 import numpy as np
 import pandas as pd
@@ -13,7 +13,7 @@ from _common import out_dir
 from paths import CELLS, FEATS, INPUTS, cell
 
 KIND = "mlp"
-P = pd.read_csv(INPUTS / "m1_m1f_v_pairs_l2.csv")
+P = pd.read_csv(INPUTS / "fig3_distances.csv")
 P = P[(P.kind == KIND) & (P.attack == "Bot")]
 T = P.groupby(["fold", "tid"])[["M1", "M1F"]].mean().reset_index()
 T["diff"] = T.M1F - T.M1
@@ -34,7 +34,7 @@ for i, r in S.iterrows():
             rows.append({"sample": i + 1, "series": "α original x", **dict(zip(FEATS, z["X0"][j][ix]))})
         rows.append({"sample": i + 1, "series": lab, **dict(zip(FEATS, z["XA"][j][ix]))})
 d = out_dir()
-S.to_csv(d / f"bot_10targets_{KIND}_selection.csv", index=False)
-pd.DataFrame(rows).to_csv(d / f"bot_10targets_{KIND}_values.csv", index=False)
+S.to_csv(d / "fig4_targets.csv", index=False)
+pd.DataFrame(rows).to_csv(d / "fig4_values.csv", index=False)
 print("targets in pool:", len(T))
 print(S.to_string(index=False))

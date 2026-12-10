@@ -14,7 +14,7 @@ python -m venv .venv                  # Python 3.14 (Windows: py -3.14 -m venv .
 pip install -r requirements-paper.txt
 
 python reproduce.py figures           # Figures 2-4 -> paper/outputs/, compared with the paper's images
-python reproduce.py tables            # Tables 3-5 from the shipped results, compared with results/tables_iid.md
+python reproduce.py tables            # Tables 3-5 from the shipped results, compared with results/tables.md
 ```
 
 Every check prints `MATCH` or `DIFF`; all should say `MATCH`. No dataset and no GPU are needed. With package versions
@@ -26,11 +26,11 @@ other than those in `requirements-paper.txt` the values stay the same, but the f
 |---|---|
 | Table 1 (49 consistency rules, C2) | full list: `docs/rules.md`; code: `src/lib/flow_rules.py`; checked on real flows by stage `s4_consistency_rules` |
 | Table 2 (indicator rules F1-F6, C3) | `docs/rules.md`; code: `FUNC_RULES`, `Cell.functional` in `src/lib/attack.py` |
-| Tables 3-5 (AS, CVR, RES and C1-C3 passed) | `results/tables_iid.md` (also `.csv`), made by `paper/tables.py` |
-| per-attack values of every target point (M2, M3, M2F, M3F) | `results/tables_iid.md`, section "Per-attack values for every target point" |
-| Figures 2-4 | `paper/outputs/*.png`, made by `paper/figures/` |
+| Tables 3-5 (AS, CVR, RES and C1-C3 passed) | `results/tables.md` (also `.csv`), made by `paper/tables.py` |
+| per-attack values of every target point (M2, M3, M2F, M3F) | `results/tables.md`, section "Per-attack values for every target point" |
+| Figures 2-4 | `paper/outputs/*.png`, made by `paper/` |
 | Section 5.1.1 (8 attacks with ≥ 500 valid connections) | `results/s3_folds/data_composition.csv` |
-| Section 5.1.2 (chosen models; test F1 and false positive rate) | `results/s5_model_selection/selected.json`; `results/s6_federated_training/test_scores_by_fold.csv` (IID rows) |
+| Section 5.1.2 (chosen models; test F1 and false positive rate) | `results/s5_model_selection/selected_models.json`; `results/s6_federated_training/test_scores.csv` (IID rows) |
 | Figure 1 | hand-drawn, no code |
 
 ## 3. Folders
@@ -42,7 +42,7 @@ src/              the experiment: stages s1-s9, one file each, and lib/ (attack,
 configs/          stage lists and the expected dataset hashes and counts
 data/             put CIC-IDS2017 here (not included), see data/README.md
 checkpoints/      trained models of the paper's run (19 MB), one folder per stage
-results/          results of the paper's run, one folder per stage, and tables_iid.md
+results/          results of the paper's run, one folder per stage, and tables.md
 paper/            tables and figures from the results
 ```
 

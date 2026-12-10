@@ -1,8 +1,8 @@
 """Regenerate the paper's result figures (Figures 2-4) as PNG in outputs/.
 
-    python make_all.py              # figures only, from inputs/ and ../results/tables_iid.csv (no raw results needed)
-    python make_all.py --prepare    # first rebuild inputs/ from the raw experiment results (needs a new run in work/, or FEDEVADE_WORK)
-    python make_all.py --check      # rebuild inputs/ into outputs/_check and compare with the snapshots (no overwrite)
+    python figures.py              # figures only, from inputs/ and ../results/tables.csv (no raw results needed)
+    python figures.py --prepare    # first rebuild inputs/ from the raw experiment results (needs a new run in work/, or FEDEVADE_WORK)
+    python figures.py --check      # rebuild inputs/ into outputs/_check and compare with the snapshots (no overwrite)
 
 Figure 1 is a hand-drawn diagram and has no code. Tables 3-5: python tables.py
 """
@@ -11,8 +11,8 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-PREPARE = ["p1_m1_m1f_pairs", "p2_bot_feature_change", "p3_bot_10targets"]
-FIGURES = ["fig2_as_res", "fig3_bot_scatter", "fig4_bot_10targets"]
+PREPARE = ["fig3_distances", "fig4_change", "fig4_targets"]
+FIGURES = ["fig2", "fig3", "fig4"]
 
 
 def run(folder, name, *args):
@@ -54,5 +54,5 @@ if __name__ == "__main__":
         for p in PREPARE:
             run("prepare", p)
     for f in FIGURES:
-        run("figures", f)
+        run(".", f)
     print("figures written to", HERE / "outputs")

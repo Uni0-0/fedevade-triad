@@ -104,7 +104,7 @@ def run():
         top = g["val_f1_mean"].max()
         chosen[kind] = g[g["val_f1_mean"] == top].sort_values("params").iloc[0]["model"]
     ck.note("selected (val F1 5-fold mean, family best)", chosen)
-    write_json(OUT / "selected.json", {**chosen, "specs": {kind: next(s for s in MLP_SPECS + CNN_SPECS if spec_name(s) == m)
+    write_json(OUT / "selected_models.json", {**chosen, "specs": {kind: next(s for s in MLP_SPECS + CNN_SPECS if spec_name(s) == m)
                                                             for kind, m in chosen.items()}})
 
     from sklearn.ensemble import RandomForestClassifier

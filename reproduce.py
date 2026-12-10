@@ -36,9 +36,9 @@ CHECK_DIR = PAPER / "outputs" / "_check"  # where the checks write their files
 # SHA-256 of the PNGs of Figures 2-4, the images in the paper.
 # They are reproduced pixel-identically with the versions in requirements-paper.txt.
 EXPECTED_PNG = {
-    "fig2_as_res.png": "9efaeb83dff825a45bd48406e14008d38eb60c01e3dc499d5aa0764136e8d2eb",
-    "fig3_bot_scatter.png": "25e1c989b7eeaa5b1cc051e5f73e7696e59449df512cfb1130ce8f99d3c83b32",
-    "fig4_bot_10targets_mlp.png": "1bb60f02e2e54d66c4bb394d97dd455d57ea10464cf3d3f850e30b400cb8d32c",
+    "fig2.png": "9efaeb83dff825a45bd48406e14008d38eb60c01e3dc499d5aa0764136e8d2eb",
+    "fig3.png": "25e1c989b7eeaa5b1cc051e5f73e7696e59449df512cfb1130ce8f99d3c83b32",
+    "fig4.png": "1bb60f02e2e54d66c4bb394d97dd455d57ea10464cf3d3f850e30b400cb8d32c",
 }
 FIGURE_VERSIONS = {"numpy": "2.5.4", "pandas": "3.1.1", "matplotlib": "3.11.2"}
 
@@ -102,7 +102,7 @@ def figures():
             have = "missing"
         if have != want:
             print(f"note: {pkg} {have} (paper: {want}); the PNGs may differ in pixels but not in values", flush=True)
-    run([sys.executable, "make_all.py"], PAPER)
+    run([sys.executable, "figures.py"], PAPER)
     for name, want in EXPECTED_PNG.items():
         p = PAPER / "outputs" / name
         ok = p.exists() and sha256(p) == want
@@ -110,11 +110,11 @@ def figures():
 
 
 def tables(results_dir):
-    """Tables 3-5 (paper/tables.py) from results_dir, compared with the shipped results/tables_iid.md."""
+    """Tables 3-5 (paper/tables.py) from results_dir, compared with the shipped results/tables.md."""
     CHECK_DIR.mkdir(parents=True, exist_ok=True)
     run([sys.executable, PAPER / "tables.py", "--results", results_dir, "--out", CHECK_DIR], PAPER)
-    ok = (CHECK_DIR / "tables_iid.md").read_bytes() == (SHIPPED_RESULTS / "tables_iid.md").read_bytes()
-    report("Tables 3-5: tables_iid.md", ok, "vs results/tables_iid.md")
+    ok = (CHECK_DIR / "tables.md").read_bytes() == (SHIPPED_RESULTS / "tables.md").read_bytes()
+    report("Tables 3-5: tables.md", ok, "vs results/tables.md")
 
 
 def verify(work):
@@ -128,8 +128,8 @@ def verify(work):
     if (res / "s8_fedevade_triad" / "summary_all.csv").exists():
         tables(res)
     if (res / "s8_fedevade_triad" / "cells").exists():
-        rc = run([sys.executable, "make_all.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
-        report("figure inputs rebuilt from s8/cells (make_all.py --check)", rc == 0)
+        rc = run([sys.executable, "figures.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
+        report("figure inputs rebuilt from s8 cells (figures.py --check)", rc == 0)
 
 
 def stage_failures(work, stages):

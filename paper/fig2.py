@@ -1,13 +1,37 @@
 """Figure 2: evasion success rate AS = |E|/|T| and indicator retention rate RES = |V|/|E| of target point M1,
 per attack, IID, (a) MLP and (b) 1D-CNN. Values = Table 3 and Table 5 "C3 passed" (fold mean ± SD of the per-fold insider mean).
-Input: ../results/tables_iid.csv (written by tables.py). Output: outputs/fig2_as_res.png.
+Input: ../results/tables.csv (written by tables.py). Output: outputs/fig2.png.
 """
+import csv
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-from _fig2_values import load_tables
-from paths import OUTPUTS
-import figstyle as st
+from paths import OUTPUTS, SHIPPED
+import style as st
+
+
+def shown(v):
+    """the value as printed in the tables: 0.0, one decimal, or two/three decimals below 0.1"""
+    if v == 0:
+        return 0.0
+    if abs(v) >= 0.1:
+        return float(f"{v:.1f}")
+    return float(f"{v:.2f}") if round(v, 2) > 0 else float(f"{v:.3f}")
+
+
+def load_tables():
+    """{(kind, metric, attack, method): (mean, sd, n_folds) or None}; kind in mlp/cnn, metric in AS/RES."""
+    out = {}
+    with open(SHIPPED / "tables.csv", encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r["table"], r["metric"]) not in (("3", "AS"), ("S", "AS"), ("5", "RES")):
+                continue
+            n = int(r["nfold"] or 0)
+            out[(r["model"], r["metric"], r["attack"], r["method"])] = (
+                None if n == 0 else (shown(float(r["mean"])), shown(float(r["sd"])) if n > 1 else 0.0, n))
+    return out
+
 
 T = load_tables()
 st.use_style()
@@ -48,4 +72,4 @@ fig.legend(handles=[Patch(color=OR, label="evasion success rate AS = |E|/|T|"),
                     Patch(color=BL, label="function retention rate RES = |V|/|E|")],
            loc="lower center", ncol=2, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 0.0))
 fig.subplots_adjust(bottom=0.25, wspace=0.42, right=0.93, top=0.94)
-st.save(fig, str(OUTPUTS / "fig2_as_res"), formats=("png",))
+st.save(fig, str(OUTPUTS / "fig2"), formats=("png",))

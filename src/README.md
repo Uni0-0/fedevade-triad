@@ -9,7 +9,7 @@ Stages `s1_raw_data.py` ... `s9_without_correction.py`, one file each; what each
 | `flow_rules.py` | C2: the 49 consistency rules, correction, value ranges |
 | `data.py` | the 8 attacks, the 12 sender-side features, attack groups |
 | `partition.py` | connection-level split, institution partitions |
-| `models.py`, `train.py`, `fl_worker.py` | MLP, 1D-CNN, central and federated training |
+| `models.py`, `train.py`, `federated_worker.py` | MLP, 1D-CNN, central and federated training |
 | `runner.py` | runs many cells on the GPUs |
 | `coherence.py` | an extra judge, not used for the paper's metrics |
 | `common.py` | folders (`FEDEVADE_WORK`, default `../work`) and stage checks |

@@ -1,6 +1,6 @@
 """Tables 3-5 of the paper, plus the per-attack values for every target point that the paper leaves to this repository.
 
-    python tables.py                 # reads the results (see paths.py), writes outputs/tables_iid.md and .csv
+    python tables.py                 # reads the results (see paths.py), writes outputs/tables.md and .csv
     python tables.py --out DIR       # write into DIR instead
 
 Inputs (IID rows only):
@@ -198,13 +198,13 @@ def main():
     rq2 = load(os.path.join(a.results, "s9_without_correction", "summary_all.csv"))
     recs = build(s8, rq2)
     os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "tables_iid.md"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(a.out, "tables.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(markdown(recs, s8) + "\n")
-    with open(os.path.join(a.out, "tables_iid.csv"), "w", encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(a.out, "tables.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(recs[0]))
         w.writeheader()
         w.writerows(recs)
-    print("written:", os.path.join(a.out, "tables_iid.md"), "and tables_iid.csv")
+    print("written:", os.path.join(a.out, "tables.md"), "and tables.csv")
 
 
 if __name__ == "__main__":

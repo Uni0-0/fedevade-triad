@@ -3,8 +3,8 @@
 WORK     : work folder of a new experiment run (work/). Override with FEDEVADE_WORK.
 SHIPPED  : results of the paper's run, shipped with this repository (results/).
 RESULTS  : WORK/results when a new run exists there, otherwise SHIPPED.
-CELLS    : per-cell attack files (WORK only; about 20 GB, not shipped). Read by prepare/p1-p3.
-INPUTS   : small CSV snapshots that Figures 3-4 read (shipped). Figure 2 reads SHIPPED/tables_iid.csv.
+CELLS    : per-cell attack files (WORK only; about 20 GB, not shipped). Read by prepare/*.py.
+INPUTS   : small CSV snapshots that Figures 3-4 read (shipped). Figure 2 reads SHIPPED/tables.csv.
 OUTPUTS  : where the figure scripts write their PNGs.
 """
 import os
