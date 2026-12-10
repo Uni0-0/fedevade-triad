@@ -173,7 +173,7 @@ def experiment(level, work, raw, rq2, dry):
     cfg = work / f"reproduce_{level}.json"
     cfg.write_text(json.dumps({"stages": stages}), encoding="utf-8")
     env = {"FEDEVADE_WORK": str(work), "FEDEVADE_RAW": str(raw), "PYTHONPATH": str(REPO), "PYTHONHASHSEED": "0"}
-    run([sys.executable, "-u", "-m", "src.main", cfg], work, env, check=False)   # exit 1 is expected (known s2 checks)
+    run([sys.executable, "-u", "-m", "src.main", cfg], work, env, check=False)   # exit 1 is expected (known s3_folds checks)
     bad = stage_failures(work, stages)
     report("stage checks (apart from the 2 known s3_folds checks)", not bad, "; ".join(bad[:5]))
     if level == "full":

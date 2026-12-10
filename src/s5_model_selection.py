@@ -87,7 +87,7 @@ def run():
         if sp["kind"] == "mlp":
             ck.true(f"reproducible: {spec_name(sp)} f0 run twice -> identical weights", same, f"max |diff| {diff:.2e}")
         else:
-            ck.note(f"1D-CNN reproducibility {spec_name(sp)} f0 (record only, 5-3)", {"identical": same, "max_abs_diff": diff})
+            ck.note(f"1D-CNN reproducibility {spec_name(sp)} f0 (record only)", {"identical": same, "max_abs_diff": diff})
 
     res = pd.DataFrame([json.loads((OUT / f"{tag(sp, k)}_summary.json").read_text(encoding="utf-8"))
                         for sp in MLP_SPECS + CNN_SPECS for k in range(FOLDS)])
@@ -131,11 +131,11 @@ def run():
         rows.append(r)
         print(f"fold {k} test metrics done", flush=True)
     t3 = pd.DataFrame(rows)
-    t3.to_csv(OUT / "table3_by_fold.csv", index=False)
+    t3.to_csv(OUT / "test_scores.csv", index=False)
     cols = ["test_f1", "test_precision", "test_recall", "test_fpr", "test_mcc"] + [f"test_detect_{a}" for a in MAIN8]
     summ = t3.groupby("model")[cols].agg(["mean", "std"])
-    summ.to_csv(OUT / "table3_summary.csv")
-    print("table 3 (test, mean over 5 folds):\n" + t3.groupby("model")[cols].mean().T.round(5).to_string(), flush=True)
+    summ.to_csv(OUT / "test_scores_summary.csv")
+    print("test scores (mean over 5 folds):\n" + t3.groupby("model")[cols].mean().T.round(5).to_string(), flush=True)
     late = t3[t3.get("late_best_epoch", False) == True][["fold", "model", "best_epoch"]]
     ck.note("selected models with best epoch in 181-200 (possibly under-trained)", late.to_dict("records") or "none")
     return ck.finish()

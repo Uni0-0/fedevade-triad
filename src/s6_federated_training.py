@@ -56,7 +56,7 @@ def run():
         if kind == "mlp":
             ck.true("MLP federated run twice (f0, a0.5) -> identical weights and history", same and hist_same, str(detail))
         else:
-            ck.note("1D-CNN federated reproducibility (f0, a0.5) (5-3)", detail)
+            ck.note("1D-CNN federated reproducibility (f0, a0.5) (record only)", detail)
 
     res = pd.DataFrame([json.loads((OUT / f"{tag(kind, k, c)}_done.json").read_text(encoding="utf-8")) | {"kind": kind}
                         for kind, k, c, rep in items if not rep])
