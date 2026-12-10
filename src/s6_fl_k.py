@@ -32,9 +32,9 @@ def run():
     if not all(p.exists() for p in need):
         return ck.finish()
 
-    sel = {"K": K, "kind": kind, "reason": "v4 에서 K 선택 완료, D12 로 K=5 유지 (덜 학습은 한계). v5 재실험 K 고정 (D26)."}
+    sel = {"K": K, "kind": kind, "reason": "K = 5 institutions, fixed before the main run."}
     write_json(OUT / "selected_K.json", sel)
-    ck.note("selected K (fixed, D12)", sel)
+    ck.note("selected K (fixed)", sel)
 
     rows = [json.loads((S5_OUT / f"{tag(kind, k, c)}_done.json").read_text(encoding="utf-8")) | {"kind": kind}
             for k in range(FOLDS) for c in CONDITIONS]

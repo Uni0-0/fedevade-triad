@@ -152,7 +152,7 @@ Good to know:
 | per-attack values of M2, M3, M2F, M3F (promised in the paper) | `results/tables_iid.md`, section "Per-attack values for every target point" | `reproduce.py tables` |
 | Figure 2 (AS and RES of M1) | `paper/figures/fig2_as_res.py` | `reproduce.py figures` |
 | Figures 3-4 (Bot case study) | `paper/figures/fig3_bot_scatter.py`, `fig4_bot_10targets.py` | `reproduce.py figures` |
-| Section 5.1.2 (model choice, test F1) | stages `s4`, `s5` (`results/s4/selected.json`, `results/s5/main_model.json`) | – |
+| Section 5.1.2 (model choice; test F1 and false positive rate) | stages `s4`, `s5` (`results/s4/selected.json`, `results/s5/main_model.json`; test scores per fold in `results/s5/table3_fl_by_fold.csv`, IID rows: mean and sample SD of `test_f1`, mean of `test_fpr`) | – |
 
 ---
 
