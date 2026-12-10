@@ -152,14 +152,14 @@ The code was written before the paper's final wording. These names mean the same
 | repair, `repair=True`, `fix_relations`, `NOREPAIR` | correction (`NOREPAIR` = M1N-M3N, correction turned off) |
 | function, functional, `fn_ok`, `FUNC_RULES`, `fn_fail_F1`... | behavior indicators, indicator rules F1-F6 |
 | `true_success`, "function-preserving evasion" | V, indicator-retaining evasion |
-| "constraint violation", `rq2_c2_violation` | consistency violation |
-| organisation, 기관 (Korean report) | institution, insider |
+| "constraint violation" | consistency violation |
+| organisation, 기관 (Korean log messages) | institution, insider |
 
 Other words:
 
 | Word | Meaning |
 |---|---|
-| fold `k` / `f0`-`f4` | one of the 5 data splits. The Korean report calls a fold a "seed" (시드), because the fold number is also its random seed |
+| fold `k` / `f0`-`f4` | one of the 5 data splits. Korean log messages call a fold a "seed" (시드), because the fold number is also its random seed |
 | client / insider `c` | one of the K = 5 institutions; in a cell, the insider |
 | env / condition | how training data is spread over institutions: `iid`, or Dirichlet `a1.0`, `a0.5`, `a0.1` (each institution gets the attack types in random proportions; smaller α = more uneven); `central` = no FL. The paper reports `iid` |
 | cell | model × condition × fold × insider (see section 5) |

@@ -4,8 +4,8 @@ WORK     : work folder of a new experiment run (work/, i.e. V6_ROOT). Override w
 SHIPPED  : results of the paper's run, shipped with this repository (results/).
 RESULTS  : WORK/results when a new run exists there, otherwise SHIPPED.
 CELLS    : per-cell attack files (WORK only; about 20 GB, not shipped). Read by prepare/p1-p3.
-INPUTS   : small CSV/MD snapshots that the figure scripts read (shipped).
-OUTPUTS  : where the figure scripts write PNG/PDF/SVG.
+INPUTS   : small CSV snapshots that Figures 3-4 read (shipped). Figure 2 reads SHIPPED/tables_iid.csv.
+OUTPUTS  : where the figure scripts write their PNGs.
 """
 import os
 import pathlib
@@ -18,7 +18,6 @@ SHIPPED = REPO / "results"
 RESULTS = WORK / "results" if (WORK / "results" / "s8" / "summary_all.csv").exists() else SHIPPED
 CELLS = WORK / "results" / "s8" / "cells"              # main search (M1~M3, M1F~M3F), one file set per cell
 RQ2 = RESULTS / "sup_rq2"                              # search without correction (M1N~M3N)
-RESULT_MD = SHIPPED / "seed_report_iid.md"   # Tables 3-4: written by seed_report.py from RESULTS/s8
 INPUTS = HERE / "inputs"
 OUTPUTS = HERE / "outputs"
 OUTPUTS.mkdir(exist_ok=True)

@@ -1,5 +1,5 @@
 """One attack cell (environment x fold k x K x insider c): the FedEvade search and the TRIAD judgments.
-Stage s7 (pilot), s8 (main run) and sup_rq2 use the same code.
+Stage s8 (main run) and sup_rq2 use the same code.
 
 Usage: python -m src.lib.attack '<json: {"env", "fold", "K", "client", "ckpt", "out_dir", "name",
        "methods" (optional), "part_dir" (optional, default "partitions")}>'"""

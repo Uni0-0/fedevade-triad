@@ -49,10 +49,9 @@ Every check prints `MATCH` or `DIFF`. Expected output:
 ```
 MATCH  figure fig2_as_res.png  (byte-identical to the paper's image)
 ...
-4/4 checks match
+3/3 checks match
 MATCH  Tables 3-5: tables_iid.md  (vs results/tables_iid.md)
-MATCH  Figure 2 input: seed report (IID)  (vs results/seed_report_iid.md)
-2/2 checks match
+1/1 checks match
 ```
 
 These two steps need no dataset and no GPU: they start from the results of the paper's run, which are included.
@@ -77,9 +76,8 @@ fedevade-triad/
 │   ├── code_map.md         where each part of the paper is in the code, and what the output columns mean
 │   └── reimplementation.md how to re-implement FedEvade and TRIAD, with pseudocode
 │
-├── src/                    the experiment (stages s0-s8 and sup_rq2; s7 is a timing rehearsal, not needed), see src/README.md
+├── src/                    the experiment (stages s0-s6, s8 and sup_rq2), see src/README.md
 ├── configs/                which stages to run, and the expected sizes and hashes of the dataset
-├── scripts/run.ps1         runs the stages of a config on Windows with conda, without the checks of reproduce.py
 ├── data/                   put the CIC-IDS2017 files here (not included), see data/README.md
 │
 ├── checkpoints/            trained models, judges and input scalers from the paper's run (19 MB)
@@ -154,7 +152,6 @@ Good to know:
 | per-attack values of M2, M3, M2F, M3F (promised in the paper) | `results/tables_iid.md`, section "Per-attack values for every target point" | `reproduce.py tables` |
 | Figure 2 (AS and RES of M1) | `paper/figures/fig2_as_res.py` | `reproduce.py figures` |
 | Figures 3-4 (Bot case study) | `paper/figures/fig3_bot_scatter.py`, `fig4_bot_10targets.py` | `reproduce.py figures` |
-| extra figure, not in the paper (M1 vs M1F per attack) | `paper/figures/extra_m1_m1f.py` | `reproduce.py figures` |
 | Section 5.1.2 (model choice, test F1) | stages `s4`, `s5` (`results/s4/selected.json`, `results/s5/main_model.json`) | – |
 
 ---
@@ -164,7 +161,6 @@ Good to know:
 - Dataset: CIC-IDS2017 as corrected by Engelen et al. (2021). It is not redistributed here; see `data/README.md`.
 - `src/lib/external/` contains the needed parts of FedArtML, tabularbench and A2PM (all MIT), with their licenses;
   see its README.
-- The report `results/seed_report_iid.md` and some log messages are in Korean. The report's headings are kept as
-  written because `paper/` reads them.
+- Some log messages of the experiment are in Korean.
 - Not included: the dataset, the cleaned and split data, and the per-cell attack files of `s8` (about 20 GB). The
   values that Figures 3-4 need from those files are in `paper/inputs/`.

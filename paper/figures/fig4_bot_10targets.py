@@ -4,7 +4,7 @@ Targets: 5th, 15th, ..., 95th percentile of d(M1F, x) - d(M1, x) among the MLP B
 (selection and values made by prepare/p3_bot_10targets.py). Panels whose values span more than two orders of
 magnitude use a log y-axis. Also prints the Section 5.4 numbers on Fwd IAT Min from inputs/bot_feature_abs_change.csv.
 Input: inputs/bot_10targets_mlp_values.csv, inputs/bot_feature_abs_change.csv.
-Output: outputs/fig4_bot_10targets_mlp.{png,pdf,svg}.
+Output: outputs/fig4_bot_10targets_mlp.png.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -45,7 +45,7 @@ for ax in axes[:, 0]:
 handles = [Line2D([], [], **st, label=lab) for lab, st in STYLE.items()]
 fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 1.0))
 fig.subplots_adjust(left=0.07, right=0.99, top=0.89, bottom=0.12, wspace=0.38, hspace=0.62)
-save(fig, str(OUTPUTS / "fig4_bot_10targets_mlp"), formats=("png", "pdf", "svg"))
+save(fig, str(OUTPUTS / "fig4_bot_10targets_mlp"), formats=("png",))
 
 C = pd.read_csv(INPUTS / "bot_feature_abs_change.csv").set_index("feature")
 r = C.loc["Fwd IAT Min"]

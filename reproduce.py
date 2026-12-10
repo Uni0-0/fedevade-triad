@@ -32,13 +32,12 @@ SHIPPED_CKPT = REPO / "checkpoints"       # models of the paper's run
 SHIPPED_RESULTS = REPO / "results"        # results of the paper's run
 CHECK_DIR = PAPER / "outputs" / "_check"  # where the checks write their files
 
-# SHA-256 of the PNGs: Figures 2-4 are the images in the paper; extra_m1_m1f is an extra figure that is not in it.
+# SHA-256 of the PNGs of Figures 2-4, the images in the paper.
 # They are reproduced pixel-identically with the versions in requirements-paper.txt.
 EXPECTED_PNG = {
     "fig2_as_res.png": "9efaeb83dff825a45bd48406e14008d38eb60c01e3dc499d5aa0764136e8d2eb",
     "fig3_bot_scatter.png": "25e1c989b7eeaa5b1cc051e5f73e7696e59449df512cfb1130ce8f99d3c83b32",
     "fig4_bot_10targets_mlp.png": "1bb60f02e2e54d66c4bb394d97dd455d57ea10464cf3d3f850e30b400cb8d32c",
-    "extra_m1_m1f.png": "d0dd0eda83d7d530858c3322a86a248f20a7b3c3767217684a659797ff3985eb",
 }
 FIGURE_VERSIONS = {"numpy": "2.5.4", "pandas": "3.1.1", "matplotlib": "3.11.2"}
 
@@ -90,12 +89,6 @@ def same_csv(a, b, tol=1e-9):
     return worst <= tol and one_nan == 0, f"{len(x)} rows, max |diff| {worst:.3g}" + (f", {one_nan} NaN mismatches" if one_nan else "")
 
 
-def shipped_report():
-    docs = sorted(SHIPPED_RESULTS.glob("seed_report_*.md"))
-    assert len(docs) == 1, docs
-    return docs[0]
-
-
 # ---------------------------------------------------------------- levels
 
 def figures():
@@ -111,20 +104,15 @@ def figures():
     for name, want in EXPECTED_PNG.items():
         p = PAPER / "outputs" / name
         ok = p.exists() and sha256(p) == want
-        where = "the paper's image" if not name.startswith("extra") else "the expected PNG (extra figure, not in the paper)"
-        report(f"figure {name}", ok, f"byte-identical to {where}" if ok else "")
+        report(f"figure {name}", ok, "byte-identical to the paper's image" if ok else "")
 
 
 def tables(results_dir):
-    """Tables 3-5 (paper/tables.py) and the AS/RES summary behind Figure 2 (paper/seed_report.py) from results_dir."""
+    """Tables 3-5 (paper/tables.py) from results_dir, compared with the shipped results/tables_iid.md."""
     CHECK_DIR.mkdir(parents=True, exist_ok=True)
     run([sys.executable, PAPER / "tables.py", "--results", results_dir, "--out", CHECK_DIR], PAPER)
     ok = (CHECK_DIR / "tables_iid.md").read_bytes() == (SHIPPED_RESULTS / "tables_iid.md").read_bytes()
     report("Tables 3-5: tables_iid.md", ok, "vs results/tables_iid.md")
-    out = CHECK_DIR / "seed_report_iid.md"
-    run([sys.executable, PAPER / "seed_report.py", out, "iid"], results_dir)
-    report("Figure 2 input: seed report (IID)", out.read_bytes() == shipped_report().read_bytes(),
-           f"vs results/{shipped_report().name}")
 
 
 def verify(work):

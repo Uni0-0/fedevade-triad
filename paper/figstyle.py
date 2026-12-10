@@ -327,7 +327,7 @@ def _text_collisions(fig) -> list[str]:
 
 
 def save(fig, stem: str, formats=("pdf", "svg"), close: bool = True) -> list[str]:
-    """Write `stem.pdf` (for \\includegraphics) and `stem.svg` (for preview).
+    """Write the figure as `stem.<ext>` for each format (the figures of this repository use PNG only).
 
     No `bbox_inches="tight"`: trimming to content changes the physical width
     and defeats building at the final size.

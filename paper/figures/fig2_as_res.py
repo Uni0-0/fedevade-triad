@@ -1,6 +1,6 @@
 """Figure 2: evasion success rate AS = |E|/|T| and indicator retention rate RES = |V|/|E| of target point M1,
 per attack, IID, (a) MLP and (b) 1D-CNN. Values = Table 3 and Table 5 "C3 passed" (fold mean ± SD of the per-fold insider mean).
-Input: inputs/result_tables_iid.md. Output: outputs/fig2_as_res.{png,pdf,svg}.
+Input: ../results/tables_iid.csv (written by tables.py). Output: outputs/fig2_as_res.png.
 """
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
@@ -48,4 +48,4 @@ fig.legend(handles=[Patch(color=OR, label="evasion success rate AS = |E|/|T|"),
                     Patch(color=BL, label="function retention rate RES = |V|/|E|")],
            loc="lower center", ncol=2, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 0.0))
 fig.subplots_adjust(bottom=0.25, wspace=0.42, right=0.93, top=0.94)
-st.save(fig, str(OUTPUTS / "fig2_as_res"), formats=("png", "pdf", "svg"))
+st.save(fig, str(OUTPUTS / "fig2_as_res"), formats=("png",))

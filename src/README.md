@@ -13,7 +13,6 @@ in `../docs/pipeline.md`; where each part of the paper is in the code is in `../
 | `s4_central.py` | 10 central candidate models, pick one MLP and one 1D-CNN | 5.1.2 |
 | `s5_fl_model.py` | federated training (FedAvg, K = 5) | 5.1.2 |
 | `s6_fl_k.py` | record K = 5 | |
-| `s7_attack_pilot.py` | timing pilot for s8 (not needed for the paper) | |
 | `s8_tables.py` | **the main attack**: 210 cells of FedEvade + TRIAD | 3, 4, 5.2, 5.4 |
 | `sup_rq2.py` | search without correction (M1N-M3N) | 5.3 |
 
@@ -80,5 +79,3 @@ python -u -m src.main configs\run_rq2.json     # sup_rq2
 N > 0. After s2 this is expected: the two "zero-std features in train" checks of folds 2 and 4 always fail (see
 `../docs/pipeline.md`); look at `work/results/<stage>_checks.json` for anything else.
 
-`scripts/run.ps1 [config]` sets the same variables, activates the conda environment named in `CONDA_ENV` (default
-`fedevade`) and runs `configs/run.json` by default. Without conda, use the commands above.

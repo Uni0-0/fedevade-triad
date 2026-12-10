@@ -1,6 +1,6 @@
-"""Regenerate the paper's result figures (Figures 2-4) and one extra figure that is not in the paper.
+"""Regenerate the paper's result figures (Figures 2-4) as PNG in outputs/.
 
-    python make_all.py              # figures only, from the snapshots in inputs/ (no raw results needed)
+    python make_all.py              # figures only, from inputs/ and ../results/tables_iid.csv (no raw results needed)
     python make_all.py --prepare    # first rebuild inputs/ from the raw experiment results (needs a new run in work/, or FEDEVADE_WORK)
     python make_all.py --check      # rebuild inputs/ into outputs/_check and compare with the snapshots (no overwrite)
 
@@ -11,8 +11,8 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-PREPARE = ["p1_m1_m1f_pairs", "p2_bot_feature_change", "p3_bot_10targets", "p5_result_tables"]
-FIGURES = ["fig2_as_res", "fig3_bot_scatter", "fig4_bot_10targets", "extra_m1_m1f"]
+PREPARE = ["p1_m1_m1f_pairs", "p2_bot_feature_change", "p3_bot_10targets"]
+FIGURES = ["fig2_as_res", "fig3_bot_scatter", "fig4_bot_10targets"]
 
 
 def run(folder, name, *args):

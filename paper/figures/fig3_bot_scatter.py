@@ -1,11 +1,10 @@
 """Figure 3: Bot, distance to the original x of the M1 stop point (x-axis) vs the M1F stop point (y-axis).
 
-One point per (fold, target) that is a indicator-retaining evasion (C1, C2, C3) under BOTH M1 and M1F, IID; the five
+One point per (fold, target) that is an indicator-retaining evasion (C1, C2, C3) under BOTH M1 and M1F, IID; the five
 insiders of a fold share targets, so distances are averaged over the insiders where the pair exists. Distance = l2 in
 the model-input scale (log1p + fold standardization), 12 sender-side features. Below the diagonal = M1F closer.
 Also prints the numbers quoted in Section 5.4 (n targets, share with M1F closer, Wilcoxon p, rank-biserial r).
-Input: inputs/m1_m1f_v_pairs_l2.csv. Output: outputs/fig3_bot_scatter.{png,pdf,svg}
-and outputs/fig3_bot_scatter_targets.csv (the plotted points).
+Input: inputs/m1_m1f_v_pairs_l2.csv. Output: outputs/fig3_bot_scatter.png.
 """
 import math
 
@@ -39,7 +38,6 @@ use_style()
 P = pd.read_csv(INPUTS / "m1_m1f_v_pairs_l2.csv")
 P = P[P.attack == "Bot"]
 T = P.groupby(["kind", "fold", "tid"])[["M1", "M1F"]].mean().reset_index()
-T.to_csv(OUTPUTS / "fig3_bot_scatter_targets.csv", index=False)
 lim = float(np.ceil(max(T.M1.max(), T.M1F.max()) * 2) / 2)
 fig, axes = plt.subplots(1, 2, figsize=(3.33, 1.85), sharex=True, sharey=True)
 for ax, (kind, label), letter in zip(axes, MODELS, "ab"):
@@ -59,4 +57,4 @@ for ax, (kind, label), letter in zip(axes, MODELS, "ab"):
     print(f"{label}: n = {len(g)}, M1F closer {below:.1f}%, Wilcoxon p = {p:.2e}, r = {rb:.2f}")
 axes[0].set_ylabel("d(M1F, x)")
 fig.subplots_adjust(left=0.13, right=0.98, top=0.9, bottom=0.2, wspace=0.12)
-save(fig, str(OUTPUTS / "fig3_bot_scatter"), formats=("png", "pdf", "svg"))
+save(fig, str(OUTPUTS / "fig3_bot_scatter"), formats=("png",))

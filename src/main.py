@@ -16,7 +16,6 @@ STAGES = {
     "s4": "src.s4_central",
     "s5": "src.s5_fl_model",
     "s6": "src.s6_fl_k",
-    "s7": "src.s7_attack_pilot",
     "s8": "src.s8_tables",
     "sup_rq2": "src.sup_rq2",
 }
