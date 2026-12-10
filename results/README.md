@@ -5,8 +5,8 @@ One folder per stage (`../docs/pipeline.md`); `reproduce.py attack` reuses the f
 | File | Used for |
 |---|---|
 | `tables.md`, `tables.csv` | **Tables 3-5**, the per-attack values of every target point, per-fold C1-C3 of M1 and M1F |
-| `s8_fedevade_triad/summary_all.csv` | Tables 3 and 5 (one row per cell × attack × method; columns: `../docs/code_map.md`) |
-| `s9_without_correction/summary_all.csv` | Table 4 |
+| `s8_fedevade_triad/summary.csv` | Tables 3 and 5 (one row per cell × attack × method; columns: `../docs/code_map.md`) |
+| `s9_without_correction/summary.csv` | Table 4 |
 | `s3_folds/data_composition.csv` | Section 5.1.1: rows and valid connections per label (PortScan: 147) |
 | `s3_folds/partition_stats.csv` | institution sizes and label skew; read by s7 and s8 |
 | `s4_consistency_rules/` | extra judges loaded by every attack cell |

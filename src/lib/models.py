@@ -40,3 +40,9 @@ def make_model(spec, n_in):
 
 def spec_name(spec):
     return f"mlp_L{spec['L']}_W{spec['W']}" if spec["kind"] == "mlp" else f"cnn_C{spec['C']}_F{spec['F']}"
+
+
+def central_name(name, k):
+    """file name (no extension) of a centrally trained model: spec name mlp_L2_W128, fold 0 -> mlp_f0_L2_W128"""
+    kind, arch = name.split("_", 1)
+    return f"{kind}_f{k}_{arch}"

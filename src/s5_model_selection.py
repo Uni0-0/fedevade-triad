@@ -13,7 +13,7 @@ import torch
 
 from src.lib.common import CKPT, RESULTS, Checker, write_json
 from src.lib.data import FOLDS, MAIN8
-from src.lib.models import make_model, spec_name
+from src.lib.models import central_name, make_model, spec_name
 from src.lib.partition import TEST, TRAIN, VAL
 from src.lib.runner import run_jobs
 from src.lib.train import EPOCHS, THR, fold_data, metrics_from_pred, scores, set_deterministic, train_central
@@ -29,7 +29,7 @@ LATE = int(0.9 * EPOCHS)
 
 
 def tag(spec, k, rep=False):
-    return f"f{k}_{spec_name(spec)}" + ("_rep" if rep else "")
+    return central_name(spec_name(spec), k) + ("_rep" if rep else "")
 
 
 def worker(cfg):
@@ -115,7 +115,7 @@ def run():
         y, lab = meta["y"].to_numpy(), meta["Label"].to_numpy()
         te = rs == TEST
         for kind, m in chosen.items():
-            c = torch.load(CK / f"f{k}_{m}.pt", map_location=dev)
+            c = torch.load(CK / f"{central_name(m, k)}.pt", map_location=dev)
             model = make_model(c["spec"], len(feat)).to(dev)
             model.load_state_dict(c["state_dict"])
             r = {"fold": k, "model": f"{kind}:{m}", "best_epoch": c["epoch"], "late_best_epoch": c["epoch"] > LATE}

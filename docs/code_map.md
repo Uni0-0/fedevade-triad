@@ -44,7 +44,7 @@ The code was written before the paper's final wording:
 
 ## Metrics (Section 5.1.3), computed in `paper/tables.py`
 
-| Paper | From `summary_all.csv` |
+| Paper | From `summary.csv` |
 |---|---|
 | AS = \|E\|/\|T\| (Table 3) | `success / caught` |
 | CVR = \|P \ E\|/\|P\| (Table 4, M1N-M3N) | `inv_c4 / passed` (without correction only `c4` can fail) |
@@ -55,7 +55,7 @@ Each rate is computed per run (model × fold × insider), averaged over the 5 in
 ± sample SD over the 5 folds (`fold_means`, `rate`). Runs with a zero denominator are left out (†: fewer than 5
 folds). "Total (8 attacks)" adds the counts of the 8 attacks within a run before dividing.
 
-## `summary_all.csv` columns
+## `summary.csv` columns
 
 One row per cell × attack × method (`results/s8_fedevade_triad/`: 13,440 rows; `results/s9_without_correction/`:
 same columns).

@@ -117,7 +117,7 @@ def merge_cells(ck, cells, out_dir):
         s.insert(1, "kind", kind_of[n])
         sms.append(s)
     sm = pd.concat(sms, ignore_index=True)
-    _write_csv(sm, out_dir / "summary_all.csv")
+    _write_csv(sm, out_dir / "summary.csv")
 
     nrows = sm.groupby("cell").size()
     bad_rows = [n for n in names if int(nrows.get(n, 0)) != len(MAIN8) * len(cj[n]["methods"])]

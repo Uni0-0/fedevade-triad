@@ -190,7 +190,7 @@ def coherence_table(Z, lab, proto, valid, rs, k, device, sidx):
             print(f"  f{k} {space}-d {a}: test attack pass {rows[-1]['test_attack_pass']:.3f}, "
                   f"benign TCP rejected {rows[-1]['benign_tcp_rejected']:.3f}, all benign rejected {rows[-1]['benign_all_rejected']:.3f}",
                   flush=True)
-    np.savez(CKPT / STAGE / f"coherence_cal_f{k}.npz", **cal)
+    np.savez(CKPT / STAGE / f"coherence_calibration_f{k}.npz", **cal)
     return pd.DataFrame(rows)
 
 
@@ -201,7 +201,7 @@ def rf_judge(X, lab, rs, k):
     tr = rs == TRAIN
     rf = RandomForestClassifier(n_estimators=100, max_depth=20, class_weight="balanced", n_jobs=N_JOBS, random_state=k)
     rf.fit(X[tr], y15[tr])
-    dump(rf, CKPT / STAGE / f"rf_f{k}.joblib", compress=3)
+    dump(rf, CKPT / STAGE / f"random_forest_f{k}.joblib", compress=3)
     te = rs == TEST
     pred = rf.predict(X[te])
     rec = {a: float((pred[y15[te] == a] == a).mean()) for a in MAIN8}

@@ -61,7 +61,7 @@ def merge_and_tabulate(ck, cells):
         s.insert(1, "kind", kind_of[c["name"]])
         sms.append(s)
     sm = pd.concat(sms, ignore_index=True)
-    _write_csv(sm, OUT / "summary_all.csv")
+    _write_csv(sm, OUT / "summary.csv")
 
     sane = sm[sm["method"].isin(METHODS_N)]
     ck.eq("no-repair methods change only the 12 sender features (inv_c2 == 0)", 0, int(sane["inv_c2"].sum()))

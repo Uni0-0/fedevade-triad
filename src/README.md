@@ -34,8 +34,8 @@ To attack the shipped models instead of training (s4-s7), copy their folders int
 New-Item -ItemType Directory -Force work\checkpoints, work\results | Out-Null
 Copy-Item -Recurse -Force checkpoints\s4_consistency_rules, checkpoints\s5_model_selection, checkpoints\s6_federated_training work\checkpoints\
 Copy-Item -Recurse -Force results\s4_consistency_rules, results\s5_model_selection, results\s6_federated_training, results\s7_institution_count work\results\
-python -u -m src.main configs\run_s8.json
-python -u -m src.main configs\run_s9.json
+python -u -m src.main configs\s8_fedevade_triad.json
+python -u -m src.main configs\s9_without_correction.json
 ```
 
 `main.py` exits with code 1 if any check failed; after `s3_folds` the two "zero-std features in train" checks always

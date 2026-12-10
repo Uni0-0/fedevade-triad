@@ -4,8 +4,8 @@
     python tables.py --out DIR       # write into DIR instead
 
 Inputs (IID rows only):
-    <results>/s8_fedevade_triad/summary_all.csv      search with correction, target points M1-M3 and M1F-M3F
-    <results>/s9_without_correction/summary_all.csv  search without correction, M1N-M3N
+    <results>/s8_fedevade_triad/summary.csv      search with correction, target points M1-M3 and M1F-M3F
+    <results>/s9_without_correction/summary.csv  search without correction, M1N-M3N
 
 Counts per run (one run = model x fold x insider; 5 folds x 5 insiders = 25 runs per model):
     T = caught         initially detected records
@@ -194,8 +194,8 @@ def main():
     ap.add_argument("--results", default=str(RESULTS), help="folder with s8_fedevade_triad/ and s9_without_correction/ (default: see paths.py)")
     ap.add_argument("--out", default=str(OUTPUTS))
     a = ap.parse_args()
-    s8 = load(os.path.join(a.results, "s8_fedevade_triad", "summary_all.csv"))
-    rq2 = load(os.path.join(a.results, "s9_without_correction", "summary_all.csv"))
+    s8 = load(os.path.join(a.results, "s8_fedevade_triad", "summary.csv"))
+    rq2 = load(os.path.join(a.results, "s9_without_correction", "summary.csv"))
     recs = build(s8, rq2)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "tables.md"), "w", encoding="utf-8", newline="\n") as f:

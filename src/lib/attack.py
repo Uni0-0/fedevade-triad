@@ -19,7 +19,7 @@ sys.path.insert(0, str(REPO / "src" / "lib" / "external"))
 
 from src.lib.coherence import ALPHA, nn_dist
 from src.lib.data import GROUPS, MAIN8, cond_name, load_features, load_meta, load_partition, load_scaler
-from src.lib.models import make_model, spec_name
+from src.lib.models import central_name, make_model, spec_name
 from src.lib.partition import TEST, TRAIN
 from src.lib.flow_rules import TCP, FlowRules, local_range
 from src.lib.train import THR
@@ -73,7 +73,7 @@ def env_name(env):
 def model_ckpt(kind, spec, fold, env, K):
     env = parse_env(env)
     if env == "central":
-        return CKPT / "s5_model_selection" / f"f{fold}_{spec_name(spec)}.pt"
+        return CKPT / "s5_model_selection" / f"{central_name(spec_name(spec), fold)}.pt"
     tag = f"{kind}_f{fold}_{cond_name(env)}_K{K}"
     if isinstance(env, str) and env.startswith("q"):
         stage = "s8_fedevade_triad"
@@ -172,10 +172,10 @@ class Cell:
         self.model.eval()
         self.ck_round = int(ck.get("round", ck.get("epoch", -1)))
 
-        self.cal = np.load(CKPT / "s4_consistency_rules" / f"coherence_cal_f{self.k}.npz")
+        self.cal = np.load(CKPT / "s4_consistency_rules" / f"coherence_calibration_f{self.k}.npz")
         self.reliable = json.loads((RESULTS / "s4_consistency_rules" / "coherence_reliable.json").read_text(encoding="utf-8"))
         from joblib import load as jl_load
-        self.rf = jl_load(CKPT / "s4_consistency_rules" / f"rf_f{self.k}.joblib")
+        self.rf = jl_load(CKPT / "s4_consistency_rules" / f"random_forest_f{self.k}.joblib")
         try:
             self.rf.set_params(n_jobs=int(os.environ.get("OMP_NUM_THREADS", "4")))
         except ValueError:

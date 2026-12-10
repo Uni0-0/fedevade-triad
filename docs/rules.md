@@ -106,7 +106,7 @@ x′ passes C2 only if all 49 rules and the value range hold (`c2 & c3 & c4 & ra
 Stage s4 (`src/s4_consistency_rules.py`) checks that every real flow of the dataset passes the rules and that deliberately broken
 flows fail them (`fixed_rule_table`, `mutation_test`). The rules are also written a second time in the constraint
 language of tabularbench (`FlowRules.tb_constraints`), and every attack cell records how often the two agree
-(`tb_n`, `tb_agree` in `results/s8_fedevade_triad/summary_all.csv`).
+(`tb_n`, `tb_agree` in `results/s8_fedevade_triad/summary.csv`).
 
 ## C3: the indicator rules F1-F6
 

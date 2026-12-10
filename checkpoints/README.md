@@ -3,8 +3,8 @@
 | Folder | Files |
 |---|---|
 | `s6_federated_training/` | the **federated global models** `{mlp,cnn}_f{fold}_{cond}_K5_best.pt` (40); the paper attacks the `iid` ones |
-| `s5_model_selection/` | the two chosen architectures trained centrally per fold (10) |
-| `s4_consistency_rules/` | extra judges (random forest, coherence calibration), not used for the paper's metrics |
+| `s5_model_selection/` | the two chosen architectures trained centrally per fold: `mlp_f{fold}_L2_W128.pt`, `cnn_f{fold}_C3_F32.pt` (10) |
+| `s4_consistency_rules/` | extra judges (`random_forest_f{fold}.joblib`, `coherence_calibration_f{fold}.npz`), not used for the paper's metrics |
 | `s3_folds/` | input scaling of each fold: `mean`, `std` of `log1p(x)` on the training part |
 
 Loading a model (experiment environment, repository folder):

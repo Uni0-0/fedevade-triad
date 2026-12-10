@@ -119,13 +119,13 @@ def tables(results_dir):
 
 def verify(work):
     res = work / "results"
-    for rel in ["s8_fedevade_triad/summary_all.csv", "s9_without_correction/summary_all.csv"]:
+    for rel in ["s8_fedevade_triad/summary.csv", "s9_without_correction/summary.csv"]:
         if (res / rel).exists():
             ok, detail = same_csv(res / rel, SHIPPED_RESULTS / rel)
             report(f"{rel} vs shipped", ok, detail)
         else:
             print(f"skip   {rel} (not in {res})")
-    if (res / "s8_fedevade_triad" / "summary_all.csv").exists():
+    if (res / "s8_fedevade_triad" / "summary.csv").exists():
         tables(res)
     if (res / "s8_fedevade_triad" / "cells").exists():
         rc = run([sys.executable, "figures.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
