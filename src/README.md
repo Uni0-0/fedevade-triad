@@ -15,14 +15,14 @@ in `../docs/pipeline.md`; where each part of the paper is in the code is in `../
 | `s6_fl_k.py` | record K = 5 | |
 | `s7_attack_pilot.py` | timing pilot for s8 (not needed for the paper) | |
 | `s8_tables.py` | **the main attack**: 210 cells of FedEvade + TRIAD | 3, 4, 5.2, 5.4 |
-| `sup_rq2.py` | search without repair (M1N-M3N) | 5.3 |
+| `sup_rq2.py` | search without correction (M1N-M3N) | 5.3 |
 
 `lib/`, shared code:
 
 | File | What it holds |
 |---|---|
-| `attack.py` | **one attack cell**: targets, goal points M1-M3 / M1F-M3F / M1N-M3N, line search, C1-C3, counts |
-| `rules2.py` | **C2**: the feature relations (`FlowRules`), repair (`project`), value ranges |
+| `attack.py` | **one attack cell**: targets, target points M1-M3 / M1F-M3F / M1N-M3N, line search, C1-C3, counts |
+| `rules2.py` | **C2**: the feature relations (`FlowRules`), correction (`project`), value ranges |
 | `rules3.py` | conformal coherence test (recorded, not a paper metric) |
 | `data.py` | attack list, the 12 sender-side features, attack groups, readers for the s2 outputs |
 | `partition.py` | connection-level split and client partitions |

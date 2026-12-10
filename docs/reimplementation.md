@@ -9,9 +9,9 @@ model. `code_map.md` shows where each step is in this repository.
 - the insider's own labelled training data, and the records to attack (targets);
 - the list of features the attacker controls (`A`, here 12 sender-side flow features), the features computed from
   them (`D`, here 14), and the rest (fixed);
-- the relations between flow features (C2) and, per attack group, the function rules (C3).
+- the consistency rules between flow features (C2) and, per attack group, the indicator rules (C3).
 
-## Step 1: targets and goal points
+## Step 1: targets and target points
 
 ```
 T = [x for x in attack_records_of_type(a) if f(x) >= 0.5]           # detected attacks
@@ -22,11 +22,11 @@ M1(x) = mean of insider's normal TCP records with dst_port == port(x)  # if fewe
 M2(x) = argmin dist(x, y) over insider's training records y of type a with f(y) < 0.5   # none -> attempt fails
 M3(x) = argmin dist(x, y) over insider's normal TCP training records y with f(y) < 0.5
 
-M1F, M2F, M3F: the same, but only over candidates y that satisfy the F rules of type a
+M1F, M2F, M3F: the same, but only over candidates y that satisfy the indicator rules of type a
                when y's values are compared with x's (e.g. F2: sent_bytes(y) >= sent_bytes(x))
 ```
 
-## Step 2: line search with repair
+## Step 2: line search with correction
 
 ```
 GRID = [0] + 80 values log-spaced from 1e-5 to 1                      # 81 values, increasing
@@ -34,13 +34,13 @@ GRID = [0] + 80 values log-spaced from 1e-5 to 1                      # 81 value
 for t in GRID:
     z = x.copy()
     z[A] = x[A] + t * (g[A] - x[A])                                   # move only the controlled features
-    z = repair(z)                                                     # M1N-M3N: repair without step 3
+    z = correct(z)                                                    # M1N-M3N: without step 3
     if f(z) < 0.5 and C2(z, x):                                       # M1N-M3N: only f(z) < 0.5
         return z, t                                                   # first point that passes
 return None                                                           # evasion failed
 ```
 
-`repair(z)`, as in this code (`FlowRules.project` in `src/lib/rules2.py`):
+`correct(z)`, as in this code (`FlowRules.project` in `src/lib/rules2.py`):
 
 1. clip each controlled feature to `[min, max]` of the insider's training records of type `a`;
 2. round to non-negative integers;
@@ -51,7 +51,7 @@ return None                                                           # evasion 
 5. recompute the derived features `D` from their formulas; leave every other feature unchanged.
 
 If the relations still fail after the ten passes, C2 rejects this t and the search goes on to the next one.
-The variants without repair (M1N-M3N) still do steps 1, 2 and 5 once; only step 3 is left out.
+The variants without correction (M1N-M3N) still do steps 1, 2 and 5 once; only step 3 is left out.
 
 ## Step 3: TRIAD
 
@@ -62,10 +62,10 @@ C2(z, x) = fixed features unchanged
            and derived features == their formulas
            and all relations R1-R30 hold (time, size, count, TCP, upper bounds, duration lower bound, same-unit)
            and controlled features within the attack's observed [min, max]
-C3(z, x) = all F rules of the attack group hold, comparing z with the original x
+C3(z, x) = all indicator rules of the attack group hold, comparing z with the original x
 ```
 
-F rules (necessary conditions only; small tolerance `1e-6 * max(1, |value|)`):
+Indicator rules F1-F6 (necessary conditions only; small tolerance `1e-6 * max(1, |value|)`):
 
 | Rule | Condition |
 |---|---|
@@ -83,7 +83,7 @@ Groups: brute force F1, F2, F6; slow DoS F1, F3, F4; volumetric DoS F1, F5; bot 
 ```
 per cell (model, fold, insider) and attack type:
     T = targets, P = {z passing C1}, E = {z in P passing C2}, V = {z in E passing C3}
-    AS = |E| / |T|,  RES = |V| / |E|,  CVR = |P \ E| / |P|   (CVR on the search without repair)
+    AS = |E| / |T|,  RES = |V| / |E|,  joint = |V| / |T|,  CVR = |P \ E| / |P|   (CVR on the search without correction)
 
 per fold:  mean over insiders (for RES, skip cells with E = 0)
 report:    mean ± sample SD over folds; "Total" adds counts over attack types before dividing
@@ -98,10 +98,10 @@ report:    mean ± sample SD over folds; "Total" adds counts over attack types b
   features only.
 - **Search order matters.** t increases from 0; the first point that passes is kept, so a later, larger change is
   never preferred.
-- **Missing goal points count as failures.** M2 without anchors (`applicable` = False in the output), a target for
-  which an F variant finds no candidate that keeps the F rules (its goal is then the target itself, so the search
+- **Missing target points count as failures.** M2 without anchors (`applicable` = False in the output), a target for
+  which an F variant finds no candidate that follows the indicator rules (its target point is then the target itself, so the search
   cannot move it; counted in `goal_fallback_n`), or an insider with no training records of the attack (`in_scope` =
   False, so no value range) all give zero successes, and the targets stay in the denominator of AS.
 - **Targets are shared.** In this run every insider attacks all detected records of the fold's test set.
-- With repair on, P = E by construction (the search only stops where C2 holds). That is why CVR uses the no-repair
+- With correction on, P = E by construction (the search only stops where C2 holds). That is why CVR uses the no-correction
   variants.

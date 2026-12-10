@@ -1,4 +1,4 @@
-"""inputs/bot_10targets_mlp_selection.csv and bot_10targets_mlp_values.csv: the ten Bot targets of Figure 5.
+"""inputs/bot_10targets_mlp_selection.csv and bot_10targets_mlp_values.csv: the ten Bot targets of Figure 4.
 
 Selection rule (fixed before plotting): MLP Bot targets in m1_m1f_v_pairs_l2.csv (one row per (fold, target),
 distance averaged over insiders) sorted by d(M1F, x) - d(M1, x); the targets at the 5th, 15th, ..., 95th percentiles.

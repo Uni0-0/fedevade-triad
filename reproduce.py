@@ -1,6 +1,6 @@
 """One entry point for reproducing the paper's results.
 
-    python reproduce.py figures   Figures 2-5 from the shipped snapshots; checks the PNGs against the paper's (CPU, ~1 min)
+    python reproduce.py figures   Figures 2-4 from the shipped inputs; checks the PNGs against the paper's (CPU, ~1 min)
     python reproduce.py tables    Tables 3-5 from the shipped s8 / sup_rq2 summaries; checks them (CPU, seconds)
     python reproduce.py attack    rebuild the data split (s0-s2) from data/raw, then rerun the attack (s8, sup_rq2) with
                                   the shipped models, then verify (GPU, many hours)
@@ -10,7 +10,7 @@
 Options:
     --work DIR    work folder of the experiment (default: work/)
     --raw DIR     folder with the CIC-IDS2017 files (default: data/raw; see data/README.md)
-    --no-rq2      attack / full: skip sup_rq2 (Table 5)
+    --no-rq2      attack / full: skip sup_rq2 (Table 4)
     --dry-run     attack / full: print what would run, run nothing
 
 Every check prints MATCH or DIFF; the exit code is 0 only if all checks match.
@@ -32,13 +32,13 @@ SHIPPED_CKPT = REPO / "checkpoints"       # models of the paper's run
 SHIPPED_RESULTS = REPO / "results"        # results of the paper's run
 CHECK_DIR = PAPER / "outputs" / "_check"  # where the checks write their files
 
-# SHA-256 of the PNGs: Figures 2, 4, 5 are the images in the submitted paper; Figure 3 is not in it.
+# SHA-256 of the PNGs: Figures 2-4 are the images in the paper; extra_m1_m1f is an extra figure that is not in it.
 # They are reproduced pixel-identically with the versions in requirements-paper.txt.
 EXPECTED_PNG = {
     "fig2_as_res.png": "9efaeb83dff825a45bd48406e14008d38eb60c01e3dc499d5aa0764136e8d2eb",
-    "fig3_m1_m1f.png": "d0dd0eda83d7d530858c3322a86a248f20a7b3c3767217684a659797ff3985eb",
-    "fig4_bot_scatter.png": "25e1c989b7eeaa5b1cc051e5f73e7696e59449df512cfb1130ce8f99d3c83b32",
-    "fig5_bot_10targets_mlp.png": "1bb60f02e2e54d66c4bb394d97dd455d57ea10464cf3d3f850e30b400cb8d32c",
+    "fig3_bot_scatter.png": "25e1c989b7eeaa5b1cc051e5f73e7696e59449df512cfb1130ce8f99d3c83b32",
+    "fig4_bot_10targets_mlp.png": "1bb60f02e2e54d66c4bb394d97dd455d57ea10464cf3d3f850e30b400cb8d32c",
+    "extra_m1_m1f.png": "d0dd0eda83d7d530858c3322a86a248f20a7b3c3767217684a659797ff3985eb",
 }
 FIGURE_VERSIONS = {"numpy": "2.5.4", "pandas": "3.1.1", "matplotlib": "3.11.2"}
 
@@ -91,7 +91,7 @@ def same_csv(a, b, tol=1e-9):
 
 
 def shipped_report():
-    docs = sorted(p for p in SHIPPED_RESULTS.glob("*.md") if p.name != "README.md")
+    docs = sorted(SHIPPED_RESULTS.glob("seed_report_*.md"))
     assert len(docs) == 1, docs
     return docs[0]
 
@@ -111,20 +111,20 @@ def figures():
     for name, want in EXPECTED_PNG.items():
         p = PAPER / "outputs" / name
         ok = p.exists() and sha256(p) == want
-        where = "the submitted paper's image" if name != "fig3_m1_m1f.png" else "the expected PNG (not in the submitted paper)"
+        where = "the paper's image" if not name.startswith("extra") else "the expected PNG (extra figure, not in the paper)"
         report(f"figure {name}", ok, f"byte-identical to {where}" if ok else "")
 
 
-def tables(results_dir, work_root):
-    """Tables 3-4 (seed report) and Table 5 (CVR) from results_dir; work_root is what paper/paths.py reads."""
+def tables(results_dir):
+    """Tables 3-5 (paper/tables.py) and the AS/RES summary behind Figure 2 (paper/seed_report.py) from results_dir."""
     CHECK_DIR.mkdir(parents=True, exist_ok=True)
+    run([sys.executable, PAPER / "tables.py", "--results", results_dir, "--out", CHECK_DIR], PAPER)
+    ok = (CHECK_DIR / "tables_iid.md").read_bytes() == (SHIPPED_RESULTS / "tables_iid.md").read_bytes()
+    report("Tables 3-5: tables_iid.md", ok, "vs results/tables_iid.md")
     out = CHECK_DIR / "seed_report_iid.md"
     run([sys.executable, PAPER / "seed_report.py", out, "iid"], results_dir)
-    report("Tables 3-4: seed report (IID)", out.read_bytes() == shipped_report().read_bytes(),
+    report("Figure 2 input: seed report (IID)", out.read_bytes() == shipped_report().read_bytes(),
            f"vs results/{shipped_report().name}")
-    run([sys.executable, "p4_rq2_cvr.py", "--out", CHECK_DIR], PAPER / "prepare", {"FEDEVADE_WORK": str(work_root)})
-    ok, detail = same_csv(CHECK_DIR / "rq2_cvr_iid.csv", PAPER / "inputs" / "rq2_cvr_iid.csv")
-    report("Table 5: rq2_cvr_iid.csv", ok, detail)
 
 
 def verify(work):
@@ -136,7 +136,7 @@ def verify(work):
         else:
             print(f"skip   {rel} (not in {res})")
     if (res / "s8" / "summary_all.csv").exists():
-        tables(res, work)
+        tables(res)
     if (res / "s8" / "cells").exists():
         rc = run([sys.executable, "make_all.py", "--check"], PAPER, {"FEDEVADE_WORK": str(work)}, check=False)
         report("figure inputs rebuilt from s8/cells (make_all.py --check)", rc == 0)
@@ -202,8 +202,7 @@ def main():
     if a.level == "figures":
         figures()
     elif a.level == "tables":
-        # paper/paths.py reads <FEDEVADE_WORK>/results when it holds s8/summary_all.csv: point it at the repository
-        tables(SHIPPED_RESULTS, REPO)
+        tables(SHIPPED_RESULTS)
     elif a.level == "verify":
         verify(work)
     else:

@@ -1,18 +1,18 @@
-"""Regenerate the paper's result figures (Figures 2-5).
+"""Regenerate the paper's result figures (Figures 2-4) and one extra figure that is not in the paper.
 
     python make_all.py              # figures only, from the snapshots in inputs/ (no raw results needed)
     python make_all.py --prepare    # first rebuild inputs/ from the raw experiment results (needs a new run in work/, or FEDEVADE_WORK)
     python make_all.py --check      # rebuild inputs/ into outputs/_check and compare with the snapshots (no overwrite)
 
-Figure 1 is a hand-drawn diagram and has no code.
+Figure 1 is a hand-drawn diagram and has no code. Tables 3-5: python tables.py
 """
 import pathlib
 import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-PREPARE = ["p1_m1_m1f_pairs", "p2_bot_feature_change", "p3_bot_10targets", "p4_rq2_cvr", "p5_result_tables"]
-FIGURES = ["fig2_as_res", "fig3_m1_m1f", "fig4_bot_scatter", "fig5_bot_10targets"]
+PREPARE = ["p1_m1_m1f_pairs", "p2_bot_feature_change", "p3_bot_10targets", "p5_result_tables"]
+FIGURES = ["fig2_as_res", "fig3_bot_scatter", "fig4_bot_10targets", "extra_m1_m1f"]
 
 
 def run(folder, name, *args):

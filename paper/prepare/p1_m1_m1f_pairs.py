@@ -1,8 +1,8 @@
-"""inputs/m1_m1f_v_pairs_l2.csv: targets that are function-preserving evasions (C1, C2, C3) under BOTH M1 and M1F.
+"""inputs/m1_m1f_v_pairs_l2.csv: targets that are indicator-retaining evasions (C1, C2, C3) under BOTH M1 and M1F.
 
 One row per (model, fold, insider, attack, target): distance to the original x of the M1 stop point (column M1) and
 of the M1F stop point (column M1F). Distance = the `l2` column the search code records (Euclidean, model-input scale
-= log1p + fold standardization, 12 sender-side features). Used by Figure 4 and for choosing the targets of Figure 5.
+= log1p + fold standardization, 12 sender-side features). Used by Figure 3 and for choosing the targets of Figure 4.
 Reads: WORK/results/s8/cells/<cell>_targets.csv (IID, both models, 5 folds x 5 insiders).
 """
 import pandas as pd

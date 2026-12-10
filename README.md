@@ -11,16 +11,20 @@ This README is written so that someone new to the topic can (1) check the paper'
 
 ## 1. The paper in five sentences
 
-1. Several organisations train one network intrusion detection model together with **federated learning** (FL); at
-   the end every organisation runs the same **global model** on its own network.
-2. A malicious **insider** at one of these organisations therefore holds an exact copy of the model the others use,
-   and can test, in private, how to change its attack traffic so that the model calls it normal (**FedEvade**).
-3. A changed record only matters if it could really appear on the network and still works as an attack, so the paper
-   judges every changed record with three checks, **TRIAD**: C1 the model calls it normal, C2 the flow features are
-   still consistent with each other, C3 the attack still does its job.
-4. On CIC-IDS2017 (8 attack types, 5 organisations, MLP and 1D-CNN models) the insider could evade detection for some
-   attack types but not others, and evasion that ignores C2 or C3 is mostly not a real threat.
-5. The numbers behind Tables 3-5 and Figures 2-5 all come from this repository.
+1. Several institutions train one network intrusion detection model together with **federated learning** (FL); at
+   the end every institution runs the same **global model** on its own network.
+2. A malicious **insider** at one of these institutions therefore holds an exact copy of the model the others use,
+   and can test, in private, how to change its attack traffic so that the model calls it benign (**FedEvade**).
+3. A modified record only matters if it could really appear on the network and still behaves as the attack, so the
+   paper judges every modified record with three checks, **TRIAD**: C1 the model calls it benign, C2 the flow features
+   are still consistent with each other, C3 the record keeps the behavior indicators of its attack type.
+4. On CIC-IDS2017 (8 attack types; 5 institutions with evenly spread, "IID", data; two model types, MLP and 1D-CNN)
+   the insider could evade while keeping C2, but how often depended strongly on the attack type (all 8 together:
+   5.2 % MLP, 1.5 % 1D-CNN); evasion without correction broke consistency in over 90 % of cases (92.9 % MLP, 94.5 % 1D-CNN); and for Bot,
+   only 20.6 % of the evasions kept their indicators when C3 was ignored (MLP), but when the direction of the change
+   was chosen to follow the indicator rules, 91.5 % (MLP) and 81.9 % (1D-CNN) of the detected Bot records passed all
+   three checks.
+5. The numbers behind Tables 3-5 and Figures 2-4 all come from this repository.
 
 New to the terms? Read [`docs/concepts.md`](docs/concepts.md) first (10 minutes, no code).
 
@@ -28,23 +32,27 @@ New to the terms? Read [`docs/concepts.md`](docs/concepts.md) first (10 minutes,
 
 ## 2. Quick start: check the paper's numbers (CPU, about 2 minutes)
 
+First get the repository: `git clone` it, or download it as a ZIP (on an anonymized page, use its download button)
+and unpack it. Then, in a terminal opened in the repository folder:
+
 ```
-git clone <this repository> && cd fedevade-triad
-python -m venv .venv
+python -m venv .venv                  # Python 3.14 (Windows: py -3.14 -m venv .venv)
 .venv\Scripts\activate                # Linux/macOS: source .venv/bin/activate
 pip install -r requirements-paper.txt
 
-python reproduce.py figures           # draws Figures 2-5 into paper/outputs/ and compares them with the paper
+python reproduce.py figures           # draws Figures 2-4 into paper/outputs/ and compares them with the paper
 python reproduce.py tables            # recomputes Tables 3-5 from the shipped results and compares them
 ```
 
 Every check prints `MATCH` or `DIFF`. Expected output:
 
 ```
-MATCH  figure fig2_as_res.png  (byte-identical to the submitted paper's image)
+MATCH  figure fig2_as_res.png  (byte-identical to the paper's image)
 ...
-MATCH  Tables 3-4: seed report (IID)  (vs results/seed_report_iid.md)
-MATCH  Table 5: rq2_cvr_iid.csv  (54 rows, max |diff| 2.84e-14)
+4/4 checks match
+MATCH  Tables 3-5: tables_iid.md  (vs results/tables_iid.md)
+MATCH  Figure 2 input: seed report (IID)  (vs results/seed_report_iid.md)
+2/2 checks match
 ```
 
 These two steps need no dataset and no GPU: they start from the results of the paper's run, which are included.
@@ -64,17 +72,18 @@ fedevade-triad/
 │
 ├── docs/                   explanations, no code
 │   ├── concepts.md         the ideas and terms of the paper in plain words
+│   ├── rules.md            all 49 consistency rules (C2) and the indicator rules F1-F6 (C3)
 │   ├── pipeline.md         the experiment step by step: what each stage reads, does and writes
 │   ├── code_map.md         where each part of the paper is in the code, and what the output columns mean
 │   └── reimplementation.md how to re-implement FedEvade and TRIAD, with pseudocode
 │
-├── src/                    the experiment (stages s0-s8 and sup_rq2), see src/README.md
+├── src/                    the experiment (stages s0-s8 and sup_rq2; s7 is a timing rehearsal, not needed), see src/README.md
 ├── configs/                which stages to run, and the expected sizes and hashes of the dataset
 ├── scripts/run.ps1         runs the stages of a config on Windows with conda, without the checks of reproduce.py
 ├── data/                   put the CIC-IDS2017 files here (not included), see data/README.md
 │
-├── checkpoints/            trained models and judges from the paper's run (25 MB)
-├── results/                results of the paper's run (summaries behind Tables 3-5), see results/README.md
+├── checkpoints/            trained models, judges and input scalers from the paper's run (19 MB)
+├── results/                results of the paper's run, and Tables 3-5 (tables_iid.md), see results/README.md
 ├── paper/                  code that turns results into the paper's figures and tables, see paper/README.md
 │
 └── work/                   created when you run the experiment: your own data, models and results (not in git)
@@ -85,6 +94,8 @@ Where to look for what:
 | I want to ... | Look at |
 |---|---|
 | understand the method without code | `docs/concepts.md` |
+| see every C2 and C3 rule | `docs/rules.md` |
+| see the per-attack values of every target point | `results/tables_iid.md` |
 | see how the experiment runs from raw data to tables | `docs/pipeline.md` |
 | find the code for M1, the line search, C2, C3, AS, ... | `docs/code_map.md` |
 | re-implement it on my own data or model | `docs/reimplementation.md` |
@@ -97,7 +108,7 @@ Where to look for what:
 
 | Level | Command | What it does | Needs | Time |
 |---|---|---|---|---|
-| 1. Figures | `python reproduce.py figures` | Figures 2-5 from the shipped snapshots; PNGs compared with the paper | CPU | ~1 min |
+| 1. Figures | `python reproduce.py figures` | Figures 2-4 from the small input files in `paper/inputs/`; PNGs compared with the paper | CPU | ~1 min |
 | 2. Tables | `python reproduce.py tables` | Tables 3-5 from the shipped results | CPU | seconds |
 | 3. Attack | `python reproduce.py attack` | rebuilds the data split from the raw data, reruns the whole attack with the shipped models, compares with the shipped results | data, 2 GPUs | many hours |
 | 4. Full | `python reproduce.py full` | everything from the raw data, including training all models | data, 2 GPUs | days |
@@ -135,14 +146,15 @@ Good to know:
 | Paper item | Produced by | Checked by |
 |---|---|---|
 | Figure 1 (overview) | hand-drawn | – |
-| Table 1 (49 C2 rules) | `src/lib/rules2.py` (`FlowRules`); checked on real flows in `src/s3_rulers.py` | – |
+| Table 1 (49 C2 rules; full list in `docs/rules.md`) | `src/lib/rules2.py` (`FlowRules`); checked on real flows in `src/s3_rulers.py` | – |
 | Table 2 (F1-F6 per attack group) | `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py` | – |
-| Tables 3-4 (AS, RES) | stage `s8` → `paper/seed_report.py` → `results/seed_report_iid.md` (last section) | `reproduce.py tables` |
-| Table 5 (CVR of M1N-M3N) | stage `sup_rq2` → `paper/prepare/p4_rq2_cvr.py` | `reproduce.py tables` |
-| Table 6 (summary) | values copied from Tables 3-5 | – |
+| Table 3 (AS, RQ1) | stage `s8` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| Table 4 (CVR of M1N-M3N, RQ2) | stage `sup_rq2` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| Table 5 (RES and C1-C3 passed, RQ3) | stage `s8` → `paper/tables.py` → `results/tables_iid.md` | `reproduce.py tables` |
+| per-attack values of M2, M3, M2F, M3F (promised in the paper) | `results/tables_iid.md`, section "Per-attack values for every target point" | `reproduce.py tables` |
 | Figure 2 (AS and RES of M1) | `paper/figures/fig2_as_res.py` | `reproduce.py figures` |
-| Figure 3 (M1 vs M1F; not placed as an image in the submitted version) | `paper/figures/fig3_m1_m1f.py` | `reproduce.py figures` |
-| Figures 4-5 (Bot case study) | `paper/figures/fig4_bot_scatter.py`, `fig5_bot_10targets.py` | `reproduce.py figures` |
+| Figures 3-4 (Bot case study) | `paper/figures/fig3_bot_scatter.py`, `fig4_bot_10targets.py` | `reproduce.py figures` |
+| extra figure, not in the paper (M1 vs M1F per attack) | `paper/figures/extra_m1_m1f.py` | `reproduce.py figures` |
 | Section 5.1.2 (model choice, test F1) | stages `s4`, `s5` (`results/s4/selected.json`, `results/s5/main_model.json`) | – |
 
 ---
@@ -152,7 +164,7 @@ Good to know:
 - Dataset: CIC-IDS2017 as corrected by Engelen et al. (2021). It is not redistributed here; see `data/README.md`.
 - `src/lib/external/` contains the needed parts of FedArtML, tabularbench and A2PM (all MIT), with their licenses;
   see its README.
-- The generated reports and tables (`results/seed_report_iid.md`, the `s8` Markdown tables) and some log messages are
-  in Korean. Their headings are kept as written because `paper/` reads them.
+- The report `results/seed_report_iid.md` and some log messages are in Korean. The report's headings are kept as
+  written because `paper/` reads them.
 - Not included: the dataset, the cleaned and split data, and the per-cell attack files of `s8` (about 20 GB). The
-  values that Figures 4-5 need from those files are in `paper/inputs/`.
+  values that Figures 3-4 need from those files are in `paper/inputs/`.

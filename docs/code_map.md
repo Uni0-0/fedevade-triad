@@ -15,24 +15,24 @@ the file (for example `def search` in `src/lib/attack.py`).
 | M1, same-port normal mean | `Cell.port_goals`, `Cell.goal_from`; `MIN_PORT = 30` | fallback: mean of all the insider's normal TCP training records |
 | M2, missed same-type attack (anchor) | `Cell.run`: `anc`, `goals["M2"]` | anchors = insider's training records of that attack with score < 0.5 |
 | M3, nearest model-normal record | `Cell.run`: `m3_rows`, `goals["M3"]` | insider's normal TCP training records with score < 0.5 |
-| M1F | `Cell.m1f_goal`, `Cell._mean_functional` | mean over the normal records that keep the F rules |
-| M2F, M3F | `Cell.nearest_functional` | nearest among the candidates that keep the F rules |
-| M1N-M3N (no repair) | `NOREPAIR`, `NOREPAIR_BASE`; `search(..., repair=False)` | same goal points as M1-M3 |
+| M1F | `Cell.m1f_goal`, `Cell._mean_functional` | mean over the normal records that follow the indicator rules |
+| M2F, M3F | `Cell.nearest_functional` | nearest among the candidates that follow the indicator rules |
+| M1N-M3N (correction off) | `NOREPAIR`, `NOREPAIR_BASE`; `search(..., repair=False)` | same target points as M1-M3 |
 | line search over 81 values of t | `GRID`, `Cell.search` | stops at the first t that passes C1 and C2 |
-| clip to range, round, repair | `FlowRules.project` → `FlowRules.fix_relations`, `FlowRules.recompute_B` in `src/lib/rules2.py` | the 14 derived features are recomputed in `recompute_B` |
+| clip to range, round, correction | `FlowRules.project` → `FlowRules.fix_relations`, `FlowRules.recompute_B` in `src/lib/rules2.py` | the 14 derived features are recomputed in `recompute_B` |
 | value range of each attack | `local_range` in `src/lib/rules2.py`, called in `Cell.run` | min/max of the insider's training records of that attack (checked against A2PM) |
 
 ## 2. TRIAD (paper section 4)
 
 | Paper | Code | Notes |
 |---|---|---|
-| C1 model passed | `Cell.search`: `self.probs(X) < THR` | |
-| C2 consistent flow | `FlowRules.ruler` in `src/lib/rules2.py` | returns **four** flags, see the warning below |
-| Table 1 rules R1-R30, TCP, bounds | `FlowRules.relation_checks` | `DUR_MAX = 120e6` μs, `PKT_MAX = 65535` |
+| C1 passing the model | `Cell.search`: `self.probs(X) < THR` | |
+| C2 flow-feature consistency | `FlowRules.ruler` in `src/lib/rules2.py` | returns **four** flags, see the warning below |
+| Table 1 rules R1-R30, TCP, bounds (full list: `rules.md`) | `FlowRules.relation_checks` | `DUR_MAX = 120e6` μs, `PKT_MAX = 65535` |
 | derived-feature formulas | `FlowRules.derived_ok`, `FlowRules.recompute_B` | |
 | C2 rules checked on real flows | `fixed_rule_table`, `mutation_test` in `src/s3_rulers.py` | every real flow must pass; broken flows must fail |
 | C2 cross-check with tabularbench | `FlowRules.tb_constraints`, `tb_checker` | agreement recorded as `tb_agree` / `tb_n` |
-| C3 function rules F1-F6 | `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py` | attack groups: `GROUPS` in `src/lib/data.py` |
+| C3 indicator rules F1-F6 | `FUNC_RULES` and `Cell.functional` in `src/lib/attack.py` | attack groups: `GROUPS` in `src/lib/data.py` |
 | F5 minimum rate | `Cell.run`: `rmin` | from all clients' training records of the fold, not only the insider's |
 
 > **Watch out: the names `c2`, `c3`, `c4` in the code are not the paper's C2 and C3.** `FlowRules.ruler` splits the
@@ -76,11 +76,12 @@ returns `I0`, `I1`, ...; those are not part of the paper's C2.
 | \|P\| (passed C1) | `passed` |
 | \|E\| (passed C1 and C2) | `success` = `passed & c2 & c3 & c4 & range` (in `Cell.run`) |
 | \|V\| (passed C1, C2 and C3) | `true_success` = `success & fn_ok` |
-| AS = \|E\| / \|T\| | `paper/seed_report.py`: `success / caught` |
-| RES = \|V\| / \|E\| | `paper/seed_report.py`: `true_success / success` |
-| CVR = \|P \ E\| / \|P\| | `paper/prepare/p4_rq2_cvr.py`: `inv_c4 / passed` for M1N-M3N. Without repair only `c4` can fail (`src/sup_rq2.py` checks that `inv_c2`, `inv_c3` and `inv_range` are 0), so this equals `invalid / passed` |
-| per-insider → per-fold mean → mean ± SD over folds | `paper/seed_report.py`, `paper/prepare/p4_rq2_cvr.py`. Cells with E = 0 are left out of RES; AS has no such guard because every IID cell has targets |
-| "Total (8 attacks)": add counts first, then divide | same files (`합계` rows) |
+| AS = \|E\| / \|T\| (Table 3) | `paper/tables.py`: `success / caught` |
+| RES = \|V\| / \|E\| (Table 5, C3 passed) | `paper/tables.py`: `true_success / success` |
+| joint rate \|V\| / \|T\| (Table 5, C1-C3 passed) | `paper/tables.py`: `true_success / caught` |
+| CVR = \|P \ E\| / \|P\| (Table 4) | `paper/tables.py`: `inv_c4 / passed` for M1N-M3N. Without correction only `c4` can fail (`src/sup_rq2.py` checks that `inv_c2`, `inv_c3` and `inv_range` are 0), so this equals `invalid / passed` |
+| per-insider → per-fold mean → mean ± SD over folds | `fold_means` and `rate` in `paper/tables.py`. Cells with a zero denominator are left out |
+| "Total (8 attacks)": add counts first, then divide | `runs` in `paper/tables.py` (`TOTAL`) |
 
 ## 4. Columns of `results/s8/summary_all.csv`
 
@@ -114,9 +115,9 @@ Why a row may have no attempt:
 | Column | Meaning |
 |---|---|
 | `in_scope` | the insider has training records of this attack (needed for the value range) |
-| `applicable`, `reason` | a goal point exists; if not, `reason` says why (`no_anchor`, `no_targets`, ...) |
+| `applicable`, `reason` | a target point exists; if not, `reason` says why (`no_anchor`, `no_targets`, ...) |
 | `anchors_available` | number of M2 anchors |
-| `m1_fallback_n`, `goal_fallback_n` | targets whose M1 used the all-port mean / whose F goal was not found |
+| `m1_fallback_n`, `goal_fallback_n` | targets whose M1 used the all-port mean / whose F target point was not found |
 
 Recorded but **not used in the paper**:
 
@@ -127,7 +128,7 @@ Recorded but **not used in the paper**:
 | `evasion_rate`, `true_rate`, `det_*` | pooled rates of this row (the paper averages per insider and fold instead) |
 | `t_median`, `l2_median`, `l0_median` | median step t, L2 and L0 change of the successes |
 | `tb_n`, `tb_agree` | agreement of C2 with tabularbench's checker |
-| methods `M4`, `M5` | M2 goal without constraints; M1 goal from all clients' data (not available to an insider) |
+| methods `M4`, `M5` | M2 target point without C2; M1 target point from all clients' data (not available to an insider) |
 
 ## 5. Data and models
 

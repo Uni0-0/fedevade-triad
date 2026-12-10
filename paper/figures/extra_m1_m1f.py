@@ -1,6 +1,6 @@
-"""Figure 3: AS (dashed, open circle) and RES (solid, square) of M1 vs M1F for Bot, slowloris, Slowhttptest and
-SSH-Patator, IID, MLP (top) and 1D-CNN (bottom). Values = Tables 3-4.
-Input: inputs/result_tables_iid.md. Output: outputs/fig3_m1_m1f.{png,pdf,svg}.
+"""Extra figure, not in the paper: AS (dashed, open circle) and RES (solid, square) of M1 vs M1F for Bot, slowloris, Slowhttptest and
+SSH-Patator, IID, MLP (top) and 1D-CNN (bottom). Values = the AS and RES summary (same values as Tables 3 and 5).
+Input: inputs/result_tables_iid.md. Output: outputs/extra_m1_m1f.{png,pdf,svg}.
 """
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -45,4 +45,4 @@ fig.legend(handles=[Line2D([], [], color=OR, ls="--", marker="o", mfc="white", l
                     Line2D([], [], color=BL, ls="-", marker="s", label="function retention rate RES")],
            loc="lower center", ncol=2, fontsize=6.5, frameon=False)
 fig.subplots_adjust(hspace=0.6, wspace=0.25, bottom=0.16, top=0.93)
-st.save(fig, str(OUTPUTS / "fig3_m1_m1f"), formats=("png", "pdf", "svg"))
+st.save(fig, str(OUTPUTS / "extra_m1_m1f"), formats=("png", "pdf", "svg"))

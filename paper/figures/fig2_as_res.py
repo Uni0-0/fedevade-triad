@@ -1,5 +1,5 @@
-"""Figure 2: evasion success rate AS = |E|/|T| and function retention rate RES = |V|/|E| of target point M1,
-per attack, IID, (a) MLP and (b) 1D-CNN. Values = Tables 3-4 (fold mean ± SD of the per-fold insider mean).
+"""Figure 2: evasion success rate AS = |E|/|T| and indicator retention rate RES = |V|/|E| of target point M1,
+per attack, IID, (a) MLP and (b) 1D-CNN. Values = Table 3 and Table 5 "C3 passed" (fold mean ± SD of the per-fold insider mean).
 Input: inputs/result_tables_iid.md. Output: outputs/fig2_as_res.{png,pdf,svg}.
 """
 import matplotlib.pyplot as plt

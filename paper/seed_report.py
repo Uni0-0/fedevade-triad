@@ -1,4 +1,4 @@
-"""Per-seed / per-insider AS and RES tables (source of the paper's Tables 3-4).
+"""Per-seed / per-insider AS and RES tables (the input of Figure 2; the paper's Tables 3-5 are written by tables.py).
 
 Reads s8/summary_all.csv (written by stage s8) and writes one Markdown report per condition.
 The "seed 0-4 summary" section at the end of the IID report is what paper/prepare/p5_result_tables.py copies.

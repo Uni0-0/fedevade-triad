@@ -19,8 +19,8 @@ data/raw/  (6 files of CIC-IDS2017)
    s6  number of clients K = 5 ──────────► results/s6/selected_K.json             (shipped)
    s7  attack pilot (timing only) ───────► results/s7                             (not needed for the paper)
    │
-   s8  FedEvade + TRIAD, 210 cells ──────► results/s8/summary_all.csv             (shipped)  ──► Tables 3-4, Figs 2-5
-   sup_rq2  search without repair ───────► results/sup_rq2/summary_all.csv        (shipped)  ──► Table 5
+   s8  FedEvade + TRIAD, 210 cells ──────► results/s8/summary_all.csv             (shipped)  ──► Tables 3, 5, Figs 2-4
+   sup_rq2  search without correction ───► results/sup_rq2/summary_all.csv        (shipped)  ──► Table 4
 ```
 
 `work/` is the experiment's own folder (set by `V6_ROOT`; `reproduce.py` uses `work/` in the repository).
@@ -105,17 +105,18 @@ Which stages each level runs:
   is a separate process (`python -m src.lib.attack '<json>'`); `src/lib/runner.py` runs them on the GPUs with a time
   limit and one retry.
 - **In each cell**, for each of the 8 attacks: find the targets (test records of that attack that the model detects),
-  build the goal points M1-M3 and M1F-M3F (plus M4, M5, which the paper does not use), run the line search with
-  repair, judge with C1-C3, and count.
+  build the target points M1-M3 and M1F-M3F (plus M4, M5, which the paper does not use), run the line search with
+  correction, judge with C1-C3, and count.
 - **Writes:** `results/s8/cells/` (per-cell files, about 20 GB, not shipped), `results/s8/summary_all.csv` (one row
   per cell × attack × method; shipped), `raw_*.csv`, and Markdown tables in `results/s8/tables/`. Those Markdown
   tables are a quick overview and **not** the paper's numbers (for example they count RES as 0 when E = 0, where the
   paper leaves such cells out).
-- **Then:** `paper/seed_report.py` turns `summary_all.csv` into Tables 3-4.
+- **Then:** `paper/tables.py` turns `summary_all.csv` into Tables 3 and 5 (`results/tables_iid.md`), and
+  `paper/seed_report.py` into the AS/RES summary that Figure 2 reads.
 
-## sup_rq2 · search without repair (`src/sup_rq2.py`) — paper 5.3
+## sup_rq2 · search without correction (`src/sup_rq2.py`) — paper 5.3
 
-- **Does:** the same cells for IID with M1N-M3N (no repair, stop at C1).
-- **Writes:** `results/sup_rq2/summary_all.csv` (shipped). `paper/prepare/p4_rq2_cvr.py` turns it into Table 5.
+- **Does:** the same cells for IID with M1N-M3N (correction turned off, stop at C1).
+- **Writes:** `results/sup_rq2/summary_all.csv` (shipped). `paper/tables.py` turns it into Table 4.
 - Note: `results/sup_rq2/rq2_c2_violation.csv` pools insiders before dividing and is **not** the paper's number; the
-  paper averages per insider and fold (`paper/inputs/rq2_cvr_iid.csv`).
+  paper averages per insider and fold (`results/tables_iid.md`, Table 4).

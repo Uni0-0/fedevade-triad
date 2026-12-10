@@ -1,4 +1,4 @@
-"""Read Tables 3-4 (AS and RES, IID) from inputs/result_tables_iid.md, the seed 0-4 summary tables written by seed_report.py. Figures 2 and 3 use these values verbatim; no other source and no other metric."""
+"""Read the AS and RES summary (IID) from inputs/result_tables_iid.md, the seed 0-4 summary tables written by seed_report.py. Figure 2 and the extra M1/M1F figure use these values verbatim; no other source and no other metric."""
 import pathlib
 import re
 import sys
