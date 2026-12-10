@@ -5,7 +5,7 @@
 | `s6_federated_training/` | the **federated global models** `{mlp,cnn}_f{fold}_{cond}_K5_best.pt` (40); the paper attacks the `iid` ones |
 | `s5_model_selection/` | the two chosen architectures trained centrally per fold: `mlp_f{fold}_L2_W128.pt`, `cnn_f{fold}_C3_F32.pt` (10) |
 | `s4_consistency_rules/` | extra judges (`random_forest_f{fold}.joblib`, `coherence_calibration_f{fold}.npz`), not used for the paper's metrics |
-| `s3_folds/` | input scaling of each fold: `mean`, `std` of `log1p(x)` on the training part |
+| `s3_folds/` | `scaler_f{fold}.json`: copy of the input scaling that s3 writes to `work/data/processed/`: `mean`, `std` of `log1p(x)` on the training part, feature order in `features` |
 
 Loading a model (experiment environment, repository folder):
 

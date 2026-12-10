@@ -27,5 +27,6 @@ data/
 Check them before a long run (Linux/macOS: `sha256sum data/raw/*`; Windows PowerShell:
 `Get-FileHash data\raw\*`).
 
-Stage `s1_raw_data` checks the sizes and the hash of `dataset.zip` against `configs/reference_data.json`; another
-folder can be given with `reproduce.py --raw DIR`.
+The hashes are those of the files used for the paper. Stage `s1_raw_data` checks the sizes and the hash of
+`dataset.zip` against `configs/reference_data.json`; the CSV hashes are for checking by hand. Another folder can be
+given with `reproduce.py --raw DIR` (or `FEDEVADE_RAW` when running `src.main`).

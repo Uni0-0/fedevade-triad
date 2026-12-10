@@ -20,11 +20,11 @@ The code was written before the paper's final wording:
 | Paper | Code |
 |---|---|
 | global model f, threshold τ = 0.5 | `Cell.probs`; `THR` in `src/lib/train.py` |
-| targets T (detected test records, same for all insiders) | `Cell.run`: `caught = p0 >= THR` |
+| targets T (detected test records; the same for all insiders because s8 and s9 set `shared_targets`) | `Cell.run`: `caught = p0 >= THR` |
 | 12 sender-side features A | `SENDER12` in `src/lib/data.py` |
 | M1 (same-port normal mean; < 30 records → all TCP normals) | `Cell.port_goals`, `MIN_PORT = 30` |
 | M2 (closest missed attack of the same type) | `Cell.run`: `anc`, `goals["M2"]` |
-| M3 (closest record f calls benign) | `Cell.run`: `m3_rows`, `goals["M3"]` |
+| M3 (closest TCP normal training record of the insider that f calls benign) | `Cell.run`: `m3_rows`, `goals["M3"]` |
 | M1F-M3F (only candidates that follow the indicator rules) | `Cell.m1f_goal`, `Cell.nearest_functional` |
 | line search, 81 values of t | `GRID`, `Cell.search` |
 | clipping, rounding, correction, derived features | `FlowRules.project`, `fix_relations`, `recompute_B` |
@@ -51,23 +51,24 @@ The code was written before the paper's final wording:
 | RES = \|V\|/\|E\| (Table 5, C3 passed) | `true_success / success` |
 | \|V\|/\|T\| (Table 5, C1-C3 passed) | `true_success / caught` |
 
-Each rate is computed per run (model × fold × insider), averaged over the 5 insiders of a fold, then reported as mean
+Each rate is computed per run (model × fold × insider), averaged over the insiders of a fold that have a value, then reported as mean
 ± sample SD over the 5 folds (`fold_means`, `rate`). Runs with a zero denominator are left out (†: fewer than 5
 folds). "Total (8 attacks)" adds the counts of the 8 attacks within a run before dividing.
 
 ## `summary.csv` columns
 
-One row per cell × attack × method (`results/s8_fedevade_triad/`: 13,440 rows; `results/s9_without_correction/`:
-same columns).
+One row per cell × attack × method. `results/s8_fedevade_triad/summary.csv`: 13,440 rows, methods M1-M3, M1F-M3F, M4,
+M5. `results/s9_without_correction/summary.csv`: 1,200 rows, the same columns, methods M1N-M3N, IID only.
 
 | Column | Meaning |
 |---|---|
-| `kind`, `env`, `fold`, `client` | `mlp`/`cnn`; `iid` (paper), `a1.0`/`a0.5`/`a0.1`, `central`; fold 0-4; insider 0-4 |
-| `attack`, `method` | one of the 8 attacks; `M1`-`M3`, `M1F`-`M3F`, `M1N`-`M3N` (`M4`, `M5`: not in the paper) |
+| `cell` | cell name, for example `mlp_f0_iid_K5_c0` |
+| `kind`, `env`, `fold`, `K`, `client` | `mlp`/`cnn`; `iid` (paper), `a1.0`/`a0.5`/`a0.1`, `central`; fold 0-4; K = 5 (1 for `central`); insider 0-4 (0 for `central`) |
+| `attack`, `method` | one of the 8 attacks; `M1`-`M3`, `M1F`-`M3F` (s8), `M1N`-`M3N` (s9); `M4`, `M5` (s8, not in the paper) |
 | `caught`, `passed`, `success`, `true_success` | \|T\|, \|P\|, \|E\|, \|V\| |
 | `invalid`, `inv_c2`, `inv_c3`, `inv_c4`, `inv_range` | \|P \ E\| and which part of C2 failed |
 | `fn_fail_F1` ... `fn_fail_F6` | of \|E\|, how many broke each indicator rule |
-| `applicable`, `reason` | whether a target point exists (for example `no_anchor` for M2) |
+| `applicable`, `reason` | whether the method was run; `reason` says why not (`no_targets`, `no_local_attack_train`, `no_anchor` for M2/M2F) |
 
 Other columns (`*_strict`, `coh*`, `tb_*`, `*_median`, ...) are recorded extra checks and statistics, not used in the
 paper.

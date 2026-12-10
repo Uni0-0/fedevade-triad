@@ -6,8 +6,11 @@ lists every rule as the code checks it. C2 consistency rules: `FlowRules` in `sr
 
 Notation: x is the original record (the target) and x′ the modified record that is judged. N = Total Fwd Packet
 (sent packets), L = Total Length of Fwd Packet (sent bytes), min/max = Fwd Packet Length Min/Max, IAT = the time
-between two sent packets (Fwd IAT Min/Max/Total), duration = Flow Duration. Times are in microseconds (μs). Every
-comparison allows a tolerance of 1e-6.
+between two sent packets (Fwd IAT Min/Max/Total), duration = Flow Duration. Times are in microseconds (μs). Comparisons
+allow a small tolerance: mostly 1e-6; R4 and R5 allow ±1 μs; R6, R11-R16 are exact; R20-R30 allow 1e-6 + 1e-6·|right
+side| (`relation_checks`).
+
+The code flags `c2`, `c3`, `c4` and `rg` named below are parts of check C2; they are not the checks C2 and C3.
 
 ## Which features may change
 
@@ -91,22 +94,25 @@ Lb, Nb = bytes and packets of the backward direction (fixed).
 | 48 | R29 | Same unit | Fwd Bytes/Bulk Avg ≤ L |
 | 49 | R30 | Same unit | Fwd Seg Size Min ≤ Fwd Header Length |
 
-R14-R17 and R20-R30 apply to TCP flows; each target is judged with its own protocol. For UDP flows the code uses
-U1-U3 instead (header length = 8 · N, no PSH flags, window = 0); they are not among the 49.
+R14-R17 and R20-R30 apply to TCP flows; each target is judged with its own protocol. For UDP flows R14-R17 are
+replaced by U1-U3 (header length = 8 · N, no PSH flags, window = 0; part of flag `c4`, not among the 49) and R20-R30 are
+not checked. All 8 attacks evaluated are TCP.
 
-### Value range (not counted among the 49): code flag `range`
+### Value range (not counted among the 49): code flag `rg`
 
 Each of the 12 sender-side features of x′ lies within the minimum and maximum of that feature over the insider's own
-training records of the same attack type (`local_range` in `src/lib/flow_rules.py`).
+valid (established-connection) training records of the same attack type (`local_range` in `src/lib/flow_rules.py`).
 
-x′ passes C2 only if all 49 rules and the value range hold (`c2 & c3 & c4 & range` in the code).
+x′ passes C2 only if all 49 rules and the value range hold (`c2 & c3 & c4 & rg` in the code).
 
 ### How the rules were checked
 
-Stage s4 (`src/s4_consistency_rules.py`) checks that every real flow of the dataset passes the rules and that deliberately broken
-flows fail them (`fixed_rule_table`, `mutation_test`). The rules are also written a second time in the constraint
+Stage s4 (`src/s4_consistency_rules.py`) checks that every real validation and test flow (valid connections; benign TCP/UDP flows and
+the 8 attacks; sent bytes > 0 only for the attacks) passes the rules, and that deliberately broken flows fail them (`fixed_rule_table`, `mutation_test`). The rules are also written a second time in the constraint
 language of tabularbench (`FlowRules.tb_constraints`), and every attack cell records how often the two agree
-(`tb_n`, `tb_agree` in `results/s8_fedevade_triad/summary.csv`).
+(`tb_n`, `tb_agree` in `results/s8_fedevade_triad/summary.csv`). The `*_strict` columns there come from an extra check
+with relations mined from the data (`results/s4_consistency_rules/f*_invariants.json`); they are not used for the
+paper's tables.
 
 ## C3: the indicator rules F1-F6
 
@@ -119,7 +125,7 @@ the original x, or with values observed in training records of the same attack.
 | F2 | L(x′) ≥ L(x) | sent bytes do not decrease (login attempts, bot messages) |
 | F3 | duration(x′) ≥ duration(x) | the connection is held at least as long (slow DoS) |
 | F4 | Fwd Packets/s(x′) ≤ Fwd Packets/s(x) | the sending rate does not increase (slow DoS) |
-| F5 | Fwd Packets/s(x′) ≥ the lowest Fwd Packets/s of this attack in the training data of **all** institutions in the fold | requests are still sent fast (volumetric DoS) |
+| F5 | Fwd Packets/s(x′) ≥ the lowest Fwd Packets/s of this attack in the valid training records of **all** institutions in the fold | requests are still sent fast (volumetric DoS) |
 | F6 | duration(x′) ≤ duration(x) | the connection is not longer (brute force retries quickly) |
 
 | Attack group | Attacks | Rules |

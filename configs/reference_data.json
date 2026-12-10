@@ -12,13 +12,15 @@
                                  "Friday-WorkingHours.csv":  282607319
                              },
                "versions":  {
+                                "python":  "3.11.18",
                                 "torch":  "2.14.0+cu130",
-                                "flwr":  "1.38.0",
-                                "numpy":  "2.5.3",
-                                "pandas":  "3.0.5",
-                                "sklearn":  "1.9.0"
+                                "flwr":  "1.42.0",
+                                "numpy":  "2.4.6",
+                                "pandas":  "3.1.0",
+                                "sklearn":  "1.9.1",
+                                "scipy":  "1.17.1"
                             },
-               "gpu_count":  4
+               "gpu_count":  2
            },
     "s2_cleaning":  {
                "merged_rows":  2100814,
